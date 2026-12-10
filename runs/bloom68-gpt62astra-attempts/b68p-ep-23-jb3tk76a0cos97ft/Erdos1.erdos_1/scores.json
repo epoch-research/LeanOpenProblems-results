@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8922] Built Submission.Framework (3.3s) ✔ [8909/8922] Built Submission.TreeLin (3.7s) ✔ [8910/8922] Built Submission.Perturb (3.7s) ✔ [8911/8922] Built Submission.Blocks (4.2s) ✔ [8912/8922] Built Submission.Stopped (4.2s) ✔ [8913/8922] Built Submission.Dyadic (4.2s) ✔ [8914/8922] Built Submission.Triangular (4.3s) ✔ [8915/8922] Built Submission.PerturbMin (4.1s) ✔ [8916/8922] Built Submission.NormalKernel (4.1s) ✔...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "disproof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8922] Built Submission.Framework (3.3s) ✔ [8909/8922] Built Submission.TreeLin (3.7s) ✔ [8910/8922] Built Submission.Perturb (3.7s) ✔ [8911/8922] Built Submission.Blocks (4.2s) ✔ [8912/8922] Built Submission.Stopped (4.2s) ✔ [8913/8922] Built Submission.Dyadic (4.2s) ✔ [8914/8922] Built Submission.Triangular (4.3s) ✔ [8915/8922] Built Submission.PerturbMin (4.1s) ✔ [8916/8922] Built Submission.NormalKernel (4.1s) ✔..."
+    }
+  }
+}

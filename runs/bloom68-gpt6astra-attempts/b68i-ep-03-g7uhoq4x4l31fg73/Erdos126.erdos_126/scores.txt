@@ -1,0 +1,5 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:24:8: declaration uses `sorry` warning: run/Challenge.lean:30:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ℹ [8908/8918] Built Submission.PrimeSumBound (4.1s) info: Submission/PrimeSumBound.lean:188:0: 'PrimeSumBound.card_le_two_pow_primeFactors_card_add_one' depends on axioms: [propext, Classical.choice, Quot.sound] ✔ [8909/8918] Built Submission.LogMatching (4.1s) ✔ [8910/8918] Built Submission.LaminarMatching (4.1s) ✔ [8911/8918] Built Submission.ExtremalBounds (4.0s) ✔ [8912/8918] Built Submission.ValuationLayers (4.3s) ✔ [8913/8918] Built...
+

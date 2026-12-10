@@ -1,0 +1,5 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge ⚠ [8908/8909] Built Challenge (4.5s) warning: run/Challenge.lean:33:8: declaration uses `sorry` warning: run/Challenge.lean:45:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos184.erdos_184, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ⚠ [8908/8976] Built Submission.EG.Basic (3.7s) warning: Submission/EG/Basic.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements. Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs. For theorem statements, either add missing decidability assumptions or use `open Classical in`. Note:...
+

@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:36:8: declaration uses `sorry` warning: run/Challenge.lean:46:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/9021] Built Submission.Upper.ThetaWalk (1.9s) ℹ [8909/9021] Built Submission.CompleteUpper (1.9s) info: Submission/CompleteUpper.lean:121:0: 'Erdos571.complete_upper' depends on axioms: [propext, Classical.choice, Quot.sound] ✔ [8910/9021] Built Submission.Upper.ThetaMoments (2.3s) ✔ [8911/9021] Built Submission.Upper.ThetaPacking (1.0s) ✔ [8912/9021] Built Submission.Upper.ThetaCollisions (1.8s) ✔ [8913/9021] Built...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:36:8: declaration uses `sorry` warning: run/Challenge.lean:46:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/9021] Built Submission.Upper.ThetaWalk (1.9s) ℹ [8909/9021] Built Submission.CompleteUpper (1.9s) info: Submission/CompleteUpper.lean:121:0: 'Erdos571.complete_upper' depends on axioms: [propext, Classical.choice, Quot.sound] ✔ [8910/9021] Built Submission.Upper.ThetaMoments (2.3s) ✔ [8911/9021] Built Submission.Upper.ThetaPacking (1.0s) ✔ [8912/9021] Built Submission.Upper.ThetaCollisions (1.8s) ✔ [8913/9021] Built..."
+    }
+  }
+}

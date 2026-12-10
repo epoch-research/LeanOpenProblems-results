@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.4s) warning: run/Challenge.lean:36:8: declaration uses `sorry` warning: run/Challenge.lean:46:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8930] Built Submission.Core (3.5s) ✔ [8909/8930] Built Submission.PathCore (3.5s) ⚠ [8910/8930] Built Submission.Interfaces (3.8s) warning: Submission/Interfaces.lean:43:26: Variable name `hi` is not explicitly referenced. Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning: [apply] _hi Note: This linter can be disabled with `set_option...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.4s) warning: run/Challenge.lean:36:8: declaration uses `sorry` warning: run/Challenge.lean:46:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8930] Built Submission.Core (3.5s) ✔ [8909/8930] Built Submission.PathCore (3.5s) ⚠ [8910/8930] Built Submission.Interfaces (3.8s) warning: Submission/Interfaces.lean:43:26: Variable name `hi` is not explicitly referenced. Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning: [apply] _hi Note: This linter can be disabled with `set_option..."
+    }
+  }
+}

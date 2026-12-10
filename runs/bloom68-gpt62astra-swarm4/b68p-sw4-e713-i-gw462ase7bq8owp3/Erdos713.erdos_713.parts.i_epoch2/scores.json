@@ -1,0 +1,13 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Swarm of 4: 2 members' work passes (prover-2, prover-3). Stop reason: submitted. | Member | Status | Result | Claim | Stage | Checker | | --- | --- | --- | --- | --- | --- | | prover-1 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-2 | cancelled | CORRECT | called `submit_proof(claim=\"disproof\")` | comparator | Your solution is okay! | | prover-3 | submitted | CORRECT | called `submit_proof(claim=\"disproof\")` | comparator | Your solution is okay! | | prover-4 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' |",
+    "metadata": {
+      "passed": [
+        "prover-2",
+        "prover-3"
+      ],
+      "members": "Key removed from summary (> 1k)"
+    }
+  }
+}

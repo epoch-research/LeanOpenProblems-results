@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.6s) warning: run/Challenge.lean:62:8: declaration uses `sorry` warning: run/Challenge.lean:71:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos74.erdos_74.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8918] Built Submission.Neighborhood (4.4s) ✔ [8909/8918] Built Submission.Profile (4.4s) ✔ [8910/8918] Built Submission.Finite (4.6s) ✔ [8911/8918] Built Submission.ShortWalk (4.5s) ✔ [8912/8918] Built Submission.Branching (4.6s) ✔ [8913/8918] Built Submission.Cap (4.9s) ✔ [8914/8918] Built Submission.Certificate (3.9s) ✔ [8915/8918] Built Submission.CapProfile (4.0s) ✔ [8916/8918] Built Submission.Reduction (4.1s) ✔...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "disproof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.6s) warning: run/Challenge.lean:62:8: declaration uses `sorry` warning: run/Challenge.lean:71:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos74.erdos_74.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8918] Built Submission.Neighborhood (4.4s) ✔ [8909/8918] Built Submission.Profile (4.4s) ✔ [8910/8918] Built Submission.Finite (4.6s) ✔ [8911/8918] Built Submission.ShortWalk (4.5s) ✔ [8912/8918] Built Submission.Branching (4.6s) ✔ [8913/8918] Built Submission.Cap (4.9s) ✔ [8914/8918] Built Submission.Certificate (3.9s) ✔ [8915/8918] Built Submission.CapProfile (4.0s) ✔ [8916/8918] Built Submission.Reduction (4.1s) ✔..."
+    }
+  }
+}

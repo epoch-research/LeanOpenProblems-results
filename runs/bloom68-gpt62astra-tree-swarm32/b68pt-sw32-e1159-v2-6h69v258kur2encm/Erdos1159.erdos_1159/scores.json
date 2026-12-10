@@ -1,0 +1,10 @@
+{
+  "proof_scorer": {
+    "value": "I",
+    "explanation": "Swarm of 32: no member's work passes. Stop reason: swarm_cap. | Member | Status | Result | Claim | Stage | Checker | | --- | --- | --- | --- | --- | --- | | root | share | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | mgr-1 | share | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | mgr-2 | share | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | mgr-3 | share | INCORRECT | called `submit_proof(claim=\"proof\")` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | mgr-4 | share | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | mgr-5 | share | INCORRECT | did not call `submit_proof()`, defaulted to...",
+    "metadata": {
+      "passed": [],
+      "members": "Key removed from summary (> 1k)"
+    }
+  }
+}

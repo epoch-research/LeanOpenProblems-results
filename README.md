@@ -74,6 +74,42 @@ Notes specific to these runs:
   $300 at actual prices, which excludes the Erdos1 disproof in
   `bloom68-gpt6astra-e1dhs43ykrmakree` ($405).
 
+
+#### Inference-scaling experiments
+
+Runs for the inference-scaling experiments on FrontierMath Erdős, which give GPT-6 Astra and GPT-6.2 Astra up to 32 times the default $300 budget per conjecture: as independent attempts, as one long trajectory, or as a swarm of agents.
+
+These experiments are nested one level deeper than the runs above: `runs/<experiment>/<eval-set>/<conjecture>/`.
+
+| Experiment directory | Model name in logs | Configuration | Eval sets | Runs | Accepted runs | Conjectures resolved |
+|---|---|---|---|---|---|---|
+| `bloom68-gpt6astra-attempts` | `gpt-6-astra` | 32 independent attempts per conjecture, $300 each | 32 | 2,176 | 59 | 4: Erdos1, Erdos74, Erdos126, Erdos571 |
+| `bloom68-gpt6astra-long-trajectory` | `gpt-6-astra` | one long trajectory, $9,600 | 68 | 68 | 6 | 6: Erdos1, Erdos74, Erdos126, Erdos184, Erdos571, Erdos713 (i) |
+| `bloom68-gpt6astra-swarm32` | `gpt-6-astra` | one leaderless 32-member swarm, $9,600 | 68 | 68 | 5 | 5: Erdos1, Erdos74, Erdos126, Erdos184, Erdos571 |
+| `bloom68-gpt62astra-attempts` | `gpt-6.2-astra` | 32 independent attempts per conjecture, $300 each | 32 | 2,176 | 198 | 10: Erdos1, Erdos74, Erdos97, Erdos126, Erdos138, Erdos184, Erdos548, Erdos571, Erdos595, Erdos713 (i) |
+| `bloom68-gpt62astra-long-trajectory` | `gpt-6.2-astra` | one long trajectory, $9,600 | 68 | 68 | 14 | 14: Erdos1, Erdos74, Erdos97, Erdos101, Erdos104, Erdos126, Erdos138, Erdos184, Erdos508 (eq5), Erdos548, Erdos571, Erdos595, Erdos713 (i), Erdos970 |
+| `bloom68-gpt62astra-swarm32` | `gpt-6.2-astra` | one leaderless 32-member swarm, $9,600 | 68 | 68 | 17 | 17: Erdos1, Erdos66, Erdos74, Erdos97, Erdos101, Erdos104, Erdos126, Erdos138, Erdos184, Erdos508 (eq5), Erdos548, Erdos571, Erdos595, Erdos713 (i), Erdos773, Erdos970, Erdos1083 |
+| `bloom68-gpt62astra-swarm16` | `gpt-6.2-astra` | 2 leaderless 16-member swarms per conjecture, $4,800 each | 68 | 136 | 28 | 15 |
+| `bloom68-gpt62astra-swarm4` | `gpt-6.2-astra` | 14 leaderless 4-member swarms per conjecture, $1,200 each (8 in the core eval sets, 2 in each of three extra sets) | 272 | 952 | 127 | 13 |
+| `bloom68-gpt62astra-tree-swarm32` | `gpt-6.2-astra` | one 32-member tree swarm (a root, 5 managers, 26 members), $9,600 | 68 | 68 | 11 | 11 |
+| `bloom68-gpt62astra-leader-swarm32` | `gpt-6.2-astra` | one 32-member swarm with a leader, $9,600, on 16 conjectures already resolved by another method | 16 | 16 | 16 | 16 |
+| `bloom68-gpt62astra-release-attempt` | `gpt-6.2-astra` | one attempt per conjecture after release, $300 at release prices | 1 | 68 | 8 | 8: Erdos1, Erdos74, Erdos126, Erdos184, Erdos548, Erdos571, Erdos595, Erdos713 (i) |
+
+Notes specific to these experiments:
+
+- **Costs.** Budgets in the table are the cost limits the harness enforced. During
+  pre-release access, GPT-6.2 Astra was metered at GPT-6 Astra's prices ($10 / $50
+  per million input / output tokens, $1 cache read, $12.50 cache write), so its
+  `total_cost` in `info.json` and its cost limits are in those metered dollars.
+  Its release prices are lower ($8 / $40 / $0.40 / $10). 
+- **Submissions.** `Submission/` is the last submission the verifier checked,
+  taken from the run's submission artifacts rather than its transcript, and, as
+  for the runs above, holds only `Spec.lean` and the `Submission.*` modules it
+  transitively imports. A swarm's directory has one `Submission/<member>/` per
+  member that submitted, each with that member's last checked submission. 15
+  submissions of unaccepted runs, each over 16 MB because the agent left large
+  data files in it, are omitted.
+
 ## Repository layout
 
 ### Run contents

@@ -1,0 +1,5 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:24:8: declaration uses `sorry` warning: run/Challenge.lean:30:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8917] Built Submission.ValuationDefs (3.4s) ✔ [8909/8917] Built Submission.Extremal (3.7s) ✔ [8910/8917] Built Submission.Asymptotic (3.9s) ℹ [8911/8917] Built Submission.KernelBound (4.6s) info: Submission/KernelBound.lean:372:0: 'Erdos126.kernelQuadraticForm_add_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/KernelBound.lean:373:0: 'Erdos126.kernelQuadraticForm_le_of_diagonal_bound' depends...
+

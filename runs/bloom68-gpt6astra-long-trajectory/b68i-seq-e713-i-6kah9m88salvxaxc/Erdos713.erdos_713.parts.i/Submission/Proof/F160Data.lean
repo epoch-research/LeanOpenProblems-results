@@ -1,0 +1,90 @@
+import Submission.Proof.Finite713Basics
+
+/-! Literal F160, pinned SHA-256 9e933fc0eb5506938c9c1b9fab3de4ae2d17e0a05a6de2a76762de61329e954d. -/
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+set_option Elab.async false
+open Finite713
+namespace F160
+theorem of_all {α : Type*} (xs : List α) (P : α → Prop) [DecidablePred P]
+    (h : xs.all (fun x => decide (P x)) = true) : ∀ x ∈ xs, P x := by
+  simpa only [List.all_eq_true, decide_eq_true_eq] using h
+
+def sourceEdges : List (Fin 160 × Fin 160) :=
+  [(0, 8), (0, 9), (0, 10), (0, 27), (0, 65), (1, 8), (1, 46), (1, 47), (1, 48), (1, 86), (2, 27), (2, 28), (2, 29), (2, 46), (2, 103), (3, 10), (3, 105), (3, 122), (3, 123), (3, 124), (3, 141), (4, 29), (4, 84), (4, 85), (4, 86), (4, 122), (5, 48), (5, 65), (5, 66), (5, 67), (5, 143), (6, 67), (6, 84), (6, 103), (6, 104), (6, 105), (7, 141), (7, 142), (7, 143), (8, 11), (8, 13), (8, 16), (9, 11), (9, 19), (10, 19), (10, 21), (10, 24), (11, 12), (11, 14), (11, 17), (12, 15), (12, 18), (13, 14), (14, 15), (16, 17), (17, 18), (19, 20), (19, 22), (19, 25), (20, 23), (20, 26), (21, 22), (22, 23), (24, 25), (25, 26), (27, 30), (27, 32), (27, 35), (28, 30), (28, 38), (29, 38), (29, 40), (29, 43), (30, 31), (30, 33), (30, 36), (31, 34), (31, 37), (32, 33), (33, 34), (35, 36), (36, 37), (38, 39), (38, 41), (38, 44), (39, 42), (39, 45), (40, 41), (41, 42), (43, 44), (44, 45), (46, 49), (46, 51), (46, 54), (47, 49), (47, 57), (48, 57), (48, 59), (48, 62), (49, 50), (49, 52), (49, 55), (50, 53), (50, 56), (51, 52), (52, 53), (54, 55), (55, 56), (57, 58), (57, 60), (57, 63), (58, 61), (58, 64), (59, 60), (60, 61), (62, 63), (63, 64), (65, 68), (65, 70), (65, 73), (66, 68), (66, 76), (67, 76), (67, 78), (67, 81), (68, 69), (68, 71), (68, 74), (69, 72), (69, 75), (70, 71), (71, 72), (73, 74), (74, 75), (76, 77), (76, 79), (76, 82), (77, 80), (77, 83), (78, 79), (79, 80), (81, 82), (82, 83), (84, 87), (84, 89), (84, 92), (85, 87), (85, 95), (86, 95), (86, 97), (86, 100), (87, 88), (87, 90), (87, 93), (88, 91), (88, 94), (89, 90), (90, 91), (92, 93), (93, 94), (95, 96), (95, 98), (95, 101), (96, 99), (96, 102), (97, 98), (98, 99), (100, 101), (101, 102), (103, 106), (103, 108), (103, 111), (104, 106), (104, 114), (105, 114), (105, 116), (105, 119), (106, 107), (106, 109), (106, 112), (107, 110), (107, 113), (108, 109), (109, 110), (111, 112), (112, 113), (114, 115), (114, 117), (114, 120), (115, 118), (115, 121), (116, 117), (117, 118), (119, 120), (120, 121), (122, 125), (122, 127), (122, 130), (123, 125), (123, 133), (124, 133), (124, 135), (124, 138), (125, 126), (125, 128), (125, 131), (126, 129), (126, 132), (127, 128), (128, 129), (130, 131), (131, 132), (133, 134), (133, 136), (133, 139), (134, 137), (134, 140), (135, 136), (136, 137), (138, 139), (139, 140), (141, 144), (141, 146), (141, 149), (142, 144), (142, 152), (143, 152), (143, 154), (143, 157), (144, 145), (144, 147), (144, 150), (145, 148), (145, 151), (146, 147), (147, 148), (149, 150), (150, 151), (152, 153), (152, 155), (152, 158), (153, 156), (153, 159), (154, 155), (155, 156), (157, 158), (158, 159)]
+def upper : Fin 160 → List (Fin 160) :=
+  fun i => (if i.val < 80 then (if i.val < 40 then (if i.val < 20 then (if i.val < 10 then (if i.val < 5 then (if i.val < 2 then (if i.val < 1 then [8, 9, 10, 27, 65] else [8, 46, 47, 48, 86]) else (if i.val < 3 then [27, 28, 29, 46, 103] else (if i.val < 4 then [10, 105, 122, 123, 124, 141] else [29, 84, 85, 86, 122]))) else (if i.val < 7 then (if i.val < 6 then [48, 65, 66, 67, 143] else [67, 84, 103, 104, 105]) else (if i.val < 8 then [141, 142, 143] else (if i.val < 9 then [11, 13, 16] else [11, 19])))) else (if i.val < 15 then (if i.val < 12 then (if i.val < 11 then [19, 21, 24] else [12, 14, 17]) else (if i.val < 13 then [15, 18] else (if i.val < 14 then [14] else [15]))) else (if i.val < 17 then (if i.val < 16 then [] else [17]) else (if i.val < 18 then [18] else (if i.val < 19 then [] else [20, 22, 25]))))) else (if i.val < 30 then (if i.val < 25 then (if i.val < 22 then (if i.val < 21 then [23, 26] else [22]) else (if i.val < 23 then [23] else (if i.val < 24 then [] else [25]))) else (if i.val < 27 then (if i.val < 26 then [26] else []) else (if i.val < 28 then [30, 32, 35] else (if i.val < 29 then [30, 38] else [38, 40, 43])))) else (if i.val < 35 then (if i.val < 32 then (if i.val < 31 then [31, 33, 36] else [34, 37]) else (if i.val < 33 then [33] else (if i.val < 34 then [34] else []))) else (if i.val < 37 then (if i.val < 36 then [36] else [37]) else (if i.val < 38 then [] else (if i.val < 39 then [39, 41, 44] else [42, 45])))))) else (if i.val < 60 then (if i.val < 50 then (if i.val < 45 then (if i.val < 42 then (if i.val < 41 then [41] else [42]) else (if i.val < 43 then [] else (if i.val < 44 then [44] else [45]))) else (if i.val < 47 then (if i.val < 46 then [] else [49, 51, 54]) else (if i.val < 48 then [49, 57] else (if i.val < 49 then [57, 59, 62] else [50, 52, 55])))) else (if i.val < 55 then (if i.val < 52 then (if i.val < 51 then [53, 56] else [52]) else (if i.val < 53 then [53] else (if i.val < 54 then [] else [55]))) else (if i.val < 57 then (if i.val < 56 then [56] else []) else (if i.val < 58 then [58, 60, 63] else (if i.val < 59 then [61, 64] else [60]))))) else (if i.val < 70 then (if i.val < 65 then (if i.val < 62 then (if i.val < 61 then [61] else []) else (if i.val < 63 then [63] else (if i.val < 64 then [64] else []))) else (if i.val < 67 then (if i.val < 66 then [68, 70, 73] else [68, 76]) else (if i.val < 68 then [76, 78, 81] else (if i.val < 69 then [69, 71, 74] else [72, 75])))) else (if i.val < 75 then (if i.val < 72 then (if i.val < 71 then [71] else [72]) else (if i.val < 73 then [] else (if i.val < 74 then [74] else [75]))) else (if i.val < 77 then (if i.val < 76 then [] else [77, 79, 82]) else (if i.val < 78 then [80, 83] else (if i.val < 79 then [79] else [80]))))))) else (if i.val < 120 then (if i.val < 100 then (if i.val < 90 then (if i.val < 85 then (if i.val < 82 then (if i.val < 81 then [] else [82]) else (if i.val < 83 then [83] else (if i.val < 84 then [] else [87, 89, 92]))) else (if i.val < 87 then (if i.val < 86 then [87, 95] else [95, 97, 100]) else (if i.val < 88 then [88, 90, 93] else (if i.val < 89 then [91, 94] else [90])))) else (if i.val < 95 then (if i.val < 92 then (if i.val < 91 then [91] else []) else (if i.val < 93 then [93] else (if i.val < 94 then [94] else []))) else (if i.val < 97 then (if i.val < 96 then [96, 98, 101] else [99, 102]) else (if i.val < 98 then [98] else (if i.val < 99 then [99] else []))))) else (if i.val < 110 then (if i.val < 105 then (if i.val < 102 then (if i.val < 101 then [101] else [102]) else (if i.val < 103 then [] else (if i.val < 104 then [106, 108, 111] else [106, 114]))) else (if i.val < 107 then (if i.val < 106 then [114, 116, 119] else [107, 109, 112]) else (if i.val < 108 then [110, 113] else (if i.val < 109 then [109] else [110])))) else (if i.val < 115 then (if i.val < 112 then (if i.val < 111 then [] else [112]) else (if i.val < 113 then [113] else (if i.val < 114 then [] else [115, 117, 120]))) else (if i.val < 117 then (if i.val < 116 then [118, 121] else [117]) else (if i.val < 118 then [118] else (if i.val < 119 then [] else [120])))))) else (if i.val < 140 then (if i.val < 130 then (if i.val < 125 then (if i.val < 122 then (if i.val < 121 then [121] else []) else (if i.val < 123 then [125, 127, 130] else (if i.val < 124 then [125, 133] else [133, 135, 138]))) else (if i.val < 127 then (if i.val < 126 then [126, 128, 131] else [129, 132]) else (if i.val < 128 then [128] else (if i.val < 129 then [129] else [])))) else (if i.val < 135 then (if i.val < 132 then (if i.val < 131 then [131] else [132]) else (if i.val < 133 then [] else (if i.val < 134 then [134, 136, 139] else [137, 140]))) else (if i.val < 137 then (if i.val < 136 then [136] else [137]) else (if i.val < 138 then [] else (if i.val < 139 then [139] else [140]))))) else (if i.val < 150 then (if i.val < 145 then (if i.val < 142 then (if i.val < 141 then [] else [144, 146, 149]) else (if i.val < 143 then [144, 152] else (if i.val < 144 then [152, 154, 157] else [145, 147, 150]))) else (if i.val < 147 then (if i.val < 146 then [148, 151] else [147]) else (if i.val < 148 then [148] else (if i.val < 149 then [] else [150])))) else (if i.val < 155 then (if i.val < 152 then (if i.val < 151 then [151] else []) else (if i.val < 153 then [153, 155, 158] else (if i.val < 154 then [156, 159] else [155]))) else (if i.val < 157 then (if i.val < 156 then [156] else []) else (if i.val < 158 then [158] else (if i.val < 159 then [159] else []))))))))
+theorem edges_table : sourceEdges = enumerateEdges upper := by decide +kernel
+
+def graph : SimpleGraph (Fin 160) := edgeGraph sourceEdges
+instance : DecidableRel graph.Adj := inferInstanceAs (DecidableRel (edgeGraph sourceEdges).Adj)
+theorem adj_table (a b : Fin 160) : graph.Adj a b ↔ a ≠ b ∧ (b ∈ upper a ∨ a ∈ upper b) :=
+  edgeGraph_adj_table sourceEdges upper edges_table a b
+def sourceSide : Fin 160 → Bool :=
+  fun i => (if i.val < 80 then (if i.val < 40 then (if i.val < 20 then (if i.val < 10 then (if i.val < 5 then true else (if i.val < 7 then true else (if i.val < 8 then true else false))) else (if i.val < 15 then (if i.val < 12 then (if i.val < 11 then false else true) else (if i.val < 13 then false else (if i.val < 14 then true else false))) else (if i.val < 17 then true else (if i.val < 18 then false else true)))) else (if i.val < 30 then (if i.val < 25 then (if i.val < 22 then (if i.val < 21 then false else true) else (if i.val < 23 then false else true)) else (if i.val < 27 then (if i.val < 26 then false else true) else false)) else (if i.val < 35 then (if i.val < 32 then (if i.val < 31 then true else false) else (if i.val < 33 then true else (if i.val < 34 then false else true))) else (if i.val < 37 then (if i.val < 36 then true else false) else (if i.val < 38 then true else (if i.val < 39 then true else false)))))) else (if i.val < 60 then (if i.val < 50 then (if i.val < 45 then (if i.val < 42 then (if i.val < 41 then true else false) else (if i.val < 43 then true else (if i.val < 44 then true else false))) else (if i.val < 47 then (if i.val < 46 then true else false) else (if i.val < 48 then false else (if i.val < 49 then false else true)))) else (if i.val < 55 then (if i.val < 52 then (if i.val < 51 then false else true) else (if i.val < 53 then false else true)) else (if i.val < 57 then (if i.val < 56 then false else true) else (if i.val < 58 then true else (if i.val < 59 then false else true))))) else (if i.val < 70 then (if i.val < 65 then (if i.val < 62 then (if i.val < 61 then false else true) else (if i.val < 63 then true else (if i.val < 64 then false else true))) else (if i.val < 67 then false else (if i.val < 68 then false else (if i.val < 69 then true else false)))) else (if i.val < 75 then (if i.val < 72 then (if i.val < 71 then true else false) else (if i.val < 73 then true else (if i.val < 74 then true else false))) else (if i.val < 77 then true else (if i.val < 78 then false else (if i.val < 79 then true else false))))))) else (if i.val < 120 then (if i.val < 100 then (if i.val < 90 then (if i.val < 85 then (if i.val < 82 then true else (if i.val < 83 then false else (if i.val < 84 then true else false))) else (if i.val < 87 then false else (if i.val < 88 then true else (if i.val < 89 then false else true)))) else (if i.val < 95 then (if i.val < 92 then (if i.val < 91 then false else true) else (if i.val < 93 then true else (if i.val < 94 then false else true))) else (if i.val < 97 then (if i.val < 96 then true else false) else (if i.val < 98 then true else (if i.val < 99 then false else true))))) else (if i.val < 110 then (if i.val < 105 then (if i.val < 102 then (if i.val < 101 then true else false) else (if i.val < 103 then true else false)) else (if i.val < 107 then (if i.val < 106 then false else true) else (if i.val < 108 then false else (if i.val < 109 then true else false)))) else (if i.val < 115 then (if i.val < 112 then true else (if i.val < 113 then false else true)) else (if i.val < 117 then (if i.val < 116 then false else true) else (if i.val < 118 then false else true))))) else (if i.val < 140 then (if i.val < 130 then (if i.val < 125 then (if i.val < 122 then (if i.val < 121 then false else true) else false) else (if i.val < 127 then (if i.val < 126 then true else false) else (if i.val < 128 then true else (if i.val < 129 then false else true)))) else (if i.val < 135 then (if i.val < 132 then (if i.val < 131 then true else false) else (if i.val < 133 then true else (if i.val < 134 then true else false))) else (if i.val < 137 then (if i.val < 136 then true else false) else (if i.val < 138 then true else (if i.val < 139 then true else false))))) else (if i.val < 150 then (if i.val < 145 then (if i.val < 142 then (if i.val < 141 then true else false) else (if i.val < 143 then false else (if i.val < 144 then false else true))) else (if i.val < 147 then (if i.val < 146 then false else true) else (if i.val < 148 then false else true))) else (if i.val < 155 then (if i.val < 152 then (if i.val < 151 then false else true) else (if i.val < 153 then true else (if i.val < 154 then false else true))) else (if i.val < 157 then (if i.val < 156 then false else true) else (if i.val < 158 then true else (if i.val < 159 then false else true))))))))
+theorem source_edges_loopless : ∀ e ∈ sourceEdges, e.1 ≠ e.2 := of_all _ _ (by decide +kernel)
+theorem source_edges_nodup : (sourceEdges.map (fun e => s(e.1,e.2))).Nodup :=
+  edge_nodup_of_chain sourceEdges (by decide +kernel)
+theorem literal_graph_identity : graph = edgeGraph sourceEdges := rfl
+theorem sourceEdges_length : sourceEdges.length = 247 := rfl
+theorem source_order : Fintype.card (Fin 160) = 160 := rfl
+theorem source_edgecard : graph.edgeFinset.card = 247 :=
+  edgeGraph_edgecard sourceEdges source_edges_loopless source_edges_nodup
+theorem source_two_le_edgecard : 2 ≤ graph.edgeFinset.card := by rw [source_edgecard]; decide
+theorem source_bipartite : graph.IsBipartite :=
+  edgeGraph_bipartite sourceSide (of_all _ _ (by decide +kernel))
+theorem source_shore_sizes :
+    (Finset.univ.filter (fun v => sourceSide v = true)).card = 88 ∧
+    (Finset.univ.filter (fun v => sourceSide v = false)).card = 72 := by decide +kernel
+
+local instance fastSourceAdj : DecidableRel graph.Adj := fun a b => decidable_of_iff _ (adj_table a b).symm
+
+def namedPoint (p : Fin 8) : Fin 160 := p.castLE (by decide)
+def point (p : Fin 7) : Fin 160 := p.castLE (by decide)
+def port : Fin 8 → Fin 3 → Fin 160 :=
+  ![![8, 9, 10], ![27, 28, 29], ![46, 47, 48], ![65, 66, 67], ![84, 85, 86], ![103, 104, 105], ![122, 123, 124], ![141, 142, 143]]
+def anchor : Fin 8 → Fin 160 :=
+  ![0, 2, 1, 5, 4, 6, 3, 7]
+def lockVerts : Fin 8 → Fin 2 → Fin 9 → Fin 160 :=
+  ![![![8, 11, 12, 13, 14, 15, 16, 17, 18], ![10, 19, 20, 21, 22, 23, 24, 25, 26]], ![![27, 30, 31, 32, 33, 34, 35, 36, 37], ![29, 38, 39, 40, 41, 42, 43, 44, 45]], ![![46, 49, 50, 51, 52, 53, 54, 55, 56], ![48, 57, 58, 59, 60, 61, 62, 63, 64]], ![![65, 68, 69, 70, 71, 72, 73, 74, 75], ![67, 76, 77, 78, 79, 80, 81, 82, 83]], ![![84, 87, 88, 89, 90, 91, 92, 93, 94], ![86, 95, 96, 97, 98, 99, 100, 101, 102]], ![![103, 106, 107, 108, 109, 110, 111, 112, 113], ![105, 114, 115, 116, 117, 118, 119, 120, 121]], ![![122, 125, 126, 127, 128, 129, 130, 131, 132], ![124, 133, 134, 135, 136, 137, 138, 139, 140]], ![![141, 144, 145, 146, 147, 148, 149, 150, 151], ![143, 152, 153, 154, 155, 156, 157, 158, 159]]]
+def outer (l : Fin 8) (side : Fin 2) : Fin 160 := port l (if side = 0 then 0 else 2)
+
+theorem lock_certificates : ∀ l side, LockCertificate graph (lockVerts l side) := by decide +kernel
+/-- Endpoint a, private middle b, external port B, external named point p.
+Both private locks are disjoint from their named anchor p. -/
+theorem primitive_certificates : ∀ l side,
+    lockVerts l side 0 = outer l side ∧
+    (∀ i, lockVerts l side i ≠ anchor l) ∧
+    graph.Adj (outer l side) (lockVerts l side 1) ∧
+    graph.Adj (lockVerts l side 1) (port l 1) ∧
+    graph.Adj (port l 1) (anchor l) ∧ graph.Adj (anchor l) (outer l side) := by decide +kernel
+
+theorem different_lines : ∀ l m, l ≠ m → Distinct4 (port l 0) (port l 1) (port l 2) (port m 0) := by decide +kernel
+theorem named_point_outside_line : ∀ l p, Distinct4 (port l 0) (port l 1) (port l 2) (namedPoint p) := by decide +kernel
+theorem point_outside_line : ∀ l p, Distinct4 (port l 0) (port l 1) (port l 2) (point p) := by decide +kernel
+theorem point_injective : Function.Injective point := by
+  intro p q h; exact Fin.ext (congrArg (fun x : Fin 160 => x.val) h)
+
+/-- Incidences of the actual shared BinaryPolarity.H2. -/
+def Inc (p : Fin 7) (l : Fin 8) : Prop :=
+  BinaryPolarity.H2Inc (p.castLE (by decide)) (Fin.natAdd 7 l)
+instance : DecidableRel Inc := fun p l => inferInstanceAs
+  (Decidable (BinaryPolarity.H2Inc (p.castLE (by decide)) (Fin.natAdd 7 l)))
+def incidentPort : Fin 7 → Fin 8 → Fin 3 :=
+  ![![0, 0, 0, 0, 0, 0, 0, 0], ![0, 0, 0, 0, 2, 0, 0, 0], ![0, 0, 0, 0, 0, 0, 0, 0], ![2, 0, 0, 0, 0, 2, 0, 0], ![0, 2, 0, 0, 0, 0, 0, 0], ![0, 0, 2, 0, 0, 0, 0, 2], ![0, 0, 0, 2, 0, 0, 0, 0]]
+theorem original_incidence_edges : ∀ p l, Inc p l → graph.Adj (point p) (port l (incidentPort p l)) := by decide +kernel
+
+def h2Tag : Fin 15 → Fin 7 ⊕ Fin 8 :=
+  ![.inl 0, .inl 1, .inl 2, .inl 3, .inl 4, .inl 5, .inl 6,
+    .inr 0, .inr 1, .inr 2, .inr 3, .inr 4, .inr 5, .inr 6, .inr 7]
+theorem h2Tag_injective : Function.Injective h2Tag := by decide +kernel
+def taggedInc : (Fin 7 ⊕ Fin 8) → (Fin 7 ⊕ Fin 8) → Prop
+  | .inl p, .inr l => Inc p l
+  | .inr l, .inl p => Inc p l
+  | _, _ => False
+instance : DecidableRel taggedInc := by
+  intro a b; cases a <;> cases b <;> dsimp [taggedInc] <;> infer_instance
+theorem h2Tag_edges : ∀ i j, BinaryPolarity.H2.Adj i j → taggedInc (h2Tag i) (h2Tag j) := by decide +kernel
+end F160

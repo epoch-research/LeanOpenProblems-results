@@ -1,0 +1,5 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:44:8: declaration uses `sorry` warning: run/Challenge.lean:56:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos241.erdos_241, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ℹ [8908/8915] Built Submission.BoseChowla (4.2s) info: Submission/BoseChowla.lean:210:0: 'BoseChowla.multiset_eq_of_prod_sub_eq' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/BoseChowla.lean:211:0: 'BoseChowla.exists_b3_of_minpoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/BoseChowla.lean:212:0: 'BoseChowla.exists_b3_prime' depends on axioms: [propext,...
+

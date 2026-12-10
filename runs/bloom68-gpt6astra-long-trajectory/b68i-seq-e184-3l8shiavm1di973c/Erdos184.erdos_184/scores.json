@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:33:8: declaration uses `sorry` warning: run/Challenge.lean:45:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos184.erdos_184, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/9153] Built Submission.FiniteMarginalLaw (2.1s) ✔ [8909/9153] Built Submission.ProtectedRotationPaths (2.0s) ✔ [8910/9153] Built Submission.EdgePathExpansion (2.2s) ✔ [8911/9153] Built Submission.StarWindowMatrixOrder (2.2s) ✔ [8912/9153] Built Submission.ProtectedRotationWeights (3.6s) ⚠ [8913/9153] Built Submission.StarWindowFiniteKernel (1.8s) warning: Submission/StarWindowFiniteKernel.lean:18:25: please avoid 'open (scoped)...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:33:8: declaration uses `sorry` warning: run/Challenge.lean:45:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos184.erdos_184, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/9153] Built Submission.FiniteMarginalLaw (2.1s) ✔ [8909/9153] Built Submission.ProtectedRotationPaths (2.0s) ✔ [8910/9153] Built Submission.EdgePathExpansion (2.2s) ✔ [8911/9153] Built Submission.StarWindowMatrixOrder (2.2s) ✔ [8912/9153] Built Submission.ProtectedRotationWeights (3.6s) ⚠ [8913/9153] Built Submission.StarWindowFiniteKernel (1.8s) warning: Submission/StarWindowFiniteKernel.lean:18:25: please avoid 'open (scoped)..."
+    }
+  }
+}

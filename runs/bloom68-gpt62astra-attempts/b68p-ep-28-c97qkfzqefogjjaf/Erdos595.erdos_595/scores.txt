@@ -1,0 +1,5 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:34:8: declaration uses `sorry` warning: run/Challenge.lean:45:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos595.erdos_595, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8913] Built Submission.CombSpec (3.5s) ✔ [8909/8913] Built Submission.ER (3.7s) ✔ [8910/8913] Built Submission.Comb (3.7s) ✔ [8911/8913] Built Submission.Arrow (3.9s) ✔ [8912/8913] Built Submission.Star (3.7s) ⚠ [8913/8913] Built Submission.Spec (3.2s) warning: Submission/Spec.lean:60:8: declaration uses `sorry` Build completed successfully (8913 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind,...
+

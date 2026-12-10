@@ -1,0 +1,42 @@
+import Submission.ECore
+
+/-! ## Size of a common p-adic cluster -/
+
+namespace E126
+
+/-- An energy estimate: each prime can pay at most `B.card * H` in the negative
+direction. A positive contribution of `t` from one prime on every ordered
+pair therefore bounds the number of vertices in the cluster. -/
+theorem cluster_card {B S : Finset ℕ} {p : ℕ} {H t : ℝ} (hp : p ∈ S) (ht : 0 < t)
+    (hW₁ : ∀ z∈B.offDiag, t ≤ W p z.1 z.2)
+    (hW₂ : ∀ z∈B.offDiag, (∑ q∈S, W q z.1 z.2) ≤ 0)
+    (hW₃ : ∀ q∈S, - (B.card:ℝ) * H ≤ ∑ z∈B.offDiag, W q z.1 z.2)
+    (hH : 0 ≤ H) : ((B.card : ℝ) - 1) * t ≤ S.card * H := by
+  classical
+  let E (q : ℕ) : ℝ := ∑ z ∈ B.offDiag, W q z.1 z.2
+  change ∀ q ∈ S, - (B.card:ℝ) * H ≤ E q at hW₃
+  have hEneg : (∑ q ∈ S, E q) ≤ 0 := by
+    simp only [E, Finset.sum_comm (s := S)]
+    exact Finset.sum_nonpos hW₂
+  have hEp : (B.offDiag.card:ℝ) * t ≤ E p := by
+    calc
+      _ = ∑ _z ∈ B.offDiag, t := by simp
+      _ ≤ _ := Finset.sum_le_sum hW₁
+  have hIso := Finset.single_le_sum (f := fun q => E q + (B.card:ℝ) * H)
+    (fun q hq => by linarith [hW₃ q hq]) hp
+  simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] at hIso
+  have hoff (hm : 1 ≤ B.card) : (B.offDiag.card:ℝ) = B.card * (B.card - 1 : ℝ) := by
+    have hw : B.card * 1 ≤ B.card * B.card := Nat.mul_le_mul_left B.card hm
+    rw [Finset.offDiag_card, Nat.cast_sub (by simpa using hw), Nat.cast_mul]
+    ring
+  by_cases hm : B.card = 0
+  · simpa [hm] using (show -t ≤ (S.card:ℝ) * H by
+      exact (neg_nonpos.mpr ht.le).trans (mul_nonneg (Nat.cast_nonneg _) hH))
+  · have hmp : (0:ℝ) < B.card := by exact_mod_cast Nat.pos_of_ne_zero hm
+    rw [hoff (by omega)] at hEp
+    have hmH := mul_nonneg hmp.le hH
+    have hh : (B.card:ℝ) * ((B.card - 1 : ℝ) * t) ≤ B.card * ((S.card:ℝ) * H) := by
+      nlinarith only [hEp,hIso,hEneg,hmH]
+    exact le_of_mul_le_mul_left hh hmp
+
+end E126

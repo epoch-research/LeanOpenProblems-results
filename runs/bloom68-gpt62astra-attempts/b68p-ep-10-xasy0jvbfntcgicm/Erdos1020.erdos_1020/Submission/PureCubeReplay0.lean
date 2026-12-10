@@ -1,0 +1,65 @@
+import Submission.PureCubePrices
+import Submission.PureCubeRoots
+import Submission.PureCubeJoin
+
+/-! Gap-split proof fragments. Each fork starts at its given lower/upper masks
+and each diagonal and price in its prefix is replayed by the kernel. -/
+namespace Erdos1020.Blocks.Cube.Pure
+set_option maxRecDepth 32768
+set_option maxHeartbeats 40000000
+set_option Elab.async false
+private def t1 : Cert := (.batch 1 0x4004004006 .done)
+theorem root0 : GoodAt (start 0) := goodAt_replay prices_ok (by decide +kernel : replay prices t1 (start 0))
+private def t2 : Cert := (.batch 1 0x4004004006 .done)
+theorem root1 : GoodAt (start 1) := goodAt_replay prices_ok (by decide +kernel : replay prices t2 (start 1))
+private def t3 : Cert := (.batch 1 0x4004004006 .done)
+theorem root2 : GoodAt (start 2) := goodAt_replay prices_ok (by decide +kernel : replay prices t3 (start 2))
+private def t4 : Cert := (.batch 1 0x4004004006 .done)
+theorem root3 : GoodAt (start 3) := goodAt_replay prices_ok (by decide +kernel : replay prices t4 (start 3))
+private def t5 : Cert := (.batch 1 0x4004004002 .done)
+theorem root4 : GoodAt (start 4) := goodAt_replay prices_ok (by decide +kernel : replay prices t5 (start 4))
+private def t6 : Cert := (.batch 1 0x400403803a .done)
+theorem root5 : GoodAt (start 5) := goodAt_replay prices_ok (by decide +kernel : replay prices t6 (start 5))
+theorem root6 : GoodAt (start 6) := goodAt_replay prices_ok (by decide +kernel : replay prices .done (start 6))
+private def t7 : Cert := (.batch 8 0x100e00e001a8d2850a54f1233da35d063cdfd4004038038002 .done)
+theorem root7 : GoodAt (start 7) := goodAt_replay prices_ok (by decide +kernel : replay prices t7 (start 7))
+private def t8 : Cert := (.batch 49 0x4004004006b257482e15d08b257082e15c08ed4004004db4db65d27781749dc82755ce5b03955cf1a43c574cd9833574d98c366c95d34b25d472355ce0e26355cc88d6c95cb0c96c95ca4cc6e17498c36e1748cc66e1b2570d15db25d073a1b257500100102202294c99f466570a5dc6964d18f49367124dc9c400400403c03e .done)
+theorem root8 : GoodAt (start 8) := goodAt_replay prices_ok (by decide +kernel : replay prices t8 (start 8))
+private def t9 : Cert := (.batch 1 0x4080080082 .done)
+theorem root9 : GoodAt (start 9) := goodAt_replay prices_ok (by decide +kernel : replay prices t9 (start 9))
+private def t10 : Cert := (.split 83 (.batch 3 0x4080004006ad53442b54c10 .done) (.batch 6 0x1020001001a788d502360db850834004080080082 .done))
+private def t11 : Cert := (.batch 15 0x4081cf55067913741e57613681d9ae13592e04d58136690cd0ae43193d1b843162e1434004080080082 .done)
+private def t12 : Cert := (.split 237 (.batch 5 0x2d1690cb45a032d15a400408003803a (.split 174 (.split 163 (.batch 18 0x1020001001a4de910a37a041e90010200017d1a8cd9603668de470c65e5001020229229978e5d03964de1189a433428de018784004080080082 .done) (.split 250 t10 t11)) (.batch 34 0x1020001001a4ce9503a64dd920937c253297c64dd820935d90010206dd37794cd9a0366e14d188a5334229b8532d319b853062e15340040801908b666137d1997813661e1b4135a04d9643382599843362d10c68434004080080082 .done))) (.batch 32 0x533c790f1532d760b5a6533c32553400425c12c13279137c299791e631e51e6e1748cc66e10010970210219b04de86c574a9ccb44a979136e04d9c433a2714362974cce46295d400425c03803a (.split 250 (.batch 9 0x425c004006532d642954d30a55c432354c908d400425c12c12ea5530c295700c .done) (.batch 42 0x1097001001a8df510a37d04369a35f50010973664e09788de05e23751d88db07c23662d54d38b55e4320d78e0835e3520dd8b0837c2636583761d1d9837c1a3957c6d54c38b55e033a15e400425c2684eab8235e355236994ce4ac53362b1b5532a331b560de478836e1b44c6d400425c12c12e .done))))
+theorem root12 : GoodAt (start 12) := goodAt_replay prices_ok (by decide +kernel : replay prices t12 (start 12))
+private def t13 : Cert := (.batch 20 0x10010010019ccbb848e73c9239cf18732e64239cc908e73181cd0010010010019f0ae848b7c8922df2187c2b6125df124a37c4622df0848b7c1522df048977c0928df018 .done)
+private def t14 : Cert := (.split 115 (.batch 12 0x10010010019ccbb848e73c9239cf18732e642b1cd249d7346239cc908e7318239cc54ac7309275cc18 .done) (.split 240 (.batch 22 0x10010010019e4bb949d3ad92d4bb58b55eca1d8ae94973a992d4ae58b55b8a2d578a0c36d56c88cc40040040040065e2b6525cb9649d2b562759d288e5b252399c648b6d162759c28 .done) (.split 204 (.batch 9 0x4004004006762ba525cea64b52b962d56e28b25b252d56c88b2671928de458 .done) (.batch 11 0x4004004006792ee5274eb64b52ed62d57b28b55e282e17894ac76192e1b458c34004004004006 .done))))
+private def t15 : Cert := (.batch 10 0x5e2bf02396f305e2bb02396e305e2b702c96d30b55e432396cc0b25b0c2d5780c (.split 245 (.batch 15 0x40040040065e2be0238af508e5bc828d7b085e2ba0238ae508e5b882b16e085e2b6028d7920ac5b422396c80a35e082b16c08 .done) (.split 221 (.batch 15 0x4004004006762be02c8af448b76c82c99f08762ba022dda20b867821d8ad80b22b542c99d20b8674222dd880b267082e19c08 .done) (.split 215 (.batch 15 0x4004004006792ee0239e720b26dc21e4ba80b82e91239e620b86d821e4b980b82e512c9b520b86d42239e480b26d082e1b408 .done) (.split 124 t13 t14)))))
+theorem root23 : GoodAt (start 23) := goodAt_replay prices_ok (by decide +kernel : replay prices t15 (start 23))
+private def t16 : Cert := (.batch 32 0x10010010019e4bb90b51fd82c93f18792ea41d87e84b51f982e0ba54c76d47e48b84f892d53e18761f612d47d481f6e13c84b24f182a93c54b54f1213d0010010010019e4bb84b52ed2239e724792e642d4b960b82e552b1d924b86d46239e490ac76092e1b418 .done)
+private def t17 : Cert := (.batch 33 0x40040040064f3ae41e47f84b51fd82c87f48b24fc92c93f184f3aa41d87e84b51f98238de54376d47e48b84f892d53e18791f641d87d84b21f582a87d54b51f5207dac7349275cd18b24f242e13c84b24f182a93c54b54f1213dac7309275cc18734004004004006 .done)
+private def t18 : Cert := (.batch 36 0x5e2bf01d83fa0790fe5178cf88b20fd92c83f588e5bcc2d57b28b25bc3178aec0760fa81d83e945b3ca22e03e64b50f962396e30b55b8a2d57a0c5e2b70178cda05e2b6516cf188972e59274ad58b25b4c2759d28b55e432396cc0b55e282396c94b55b222399c648b6d162c96c309d670a2d5780c (.split 245 (.batch 21 0x4004004006ae5bc02b96e00ae5b402b96c00ae40040040040065e2be02a83f508e5bc828d7b085e2ba02a83e508e5b882b16e085e2b6028d7920ac5b422396c80a35e082b16c08 .done) (.split 221 (.batch 15 0x4004004006762be02c8af448b76c82c99f08762ba022dda20b867821d8ad80b22b542c99d20b8674222dd880b267082e19c08 .done) (.split 125 (.batch 15 0x40040040067d2be022df7208b7dc525df7087d2ba022df620977d821f4ad80977d4825df5088b7d2022df450977d0825df408 .done) (.split 211 t16 t17)))))
+theorem root24 : GoodAt (start 24) := goodAt_replay prices_ok (by decide +kernel : replay prices t18 (start 24))
+private def t19 : Cert := (.batch 31 0x4004004006ad5bc02b56e00ad5b40279ac00f640040040040066e17f02d83f509e33d12791f30b96ec52d94f0c6e17b02d83e509b3c912791e30b66b852d9720c6e1770278cd509b3c512d94d309e6b452d9710c9e47302e5b850b66b112d94c309e6b052d9700c .done)
+theorem root25 : GoodAt (start 25) := goodAt_replay prices_ok (by decide +kernel : replay prices t19 (start 25))
+private def t20 : Cert := (.batch 13 0x4004004006b61fd02d93f109e6bc12d87e40b64f84279ae04b61f50279ad109e6b412d93c409e6b04279ac04 .done)
+theorem root26 : GoodAt (start 26) := goodAt_replay prices_ok (by decide +kernel : replay prices t20 (start 26))
+private def t21 : Cert := (.batch 5 0x4004004006aa5fc02a97e00aa5f402a97c00 .done)
+theorem root27 : GoodAt (start 27) := goodAt_replay prices_ok (by decide +kernel : replay prices t21 (start 27))
+private def t22 : Cert := (.batch 5 0x4004004006ae5bc02b96e00ae5b402b96c00 .done)
+theorem root28 : GoodAt (start 28) := goodAt_replay prices_ok (by decide +kernel : replay prices t22 (start 28))
+private def t23 : Cert := (.batch 5 0x4004004006ae5bc02b96e00ae5b402b96c00 .done)
+theorem root29 : GoodAt (start 29) := goodAt_replay prices_ok (by decide +kernel : replay prices t23 (start 29))
+private def t24 : Cert := (.batch 5 0x4004004006ae57c02b95e00ae57402b95c00 .done)
+theorem root30 : GoodAt (start 30) := goodAt_replay prices_ok (by decide +kernel : replay prices t24 (start 30))
+private def t25 : Cert := (.batch 5 0x4004004006af55c02bd5600af55402bd5400 .done)
+theorem root31 : GoodAt (start 31) := goodAt_replay prices_ok (by decide +kernel : replay prices t25 (start 31))
+private def t26 : Cert := (.batch 5 0x4004004006af55c02bd5600af55402bd5400 .done)
+theorem root32 : GoodAt (start 32) := goodAt_replay prices_ok (by decide +kernel : replay prices t26 (start 32))
+private def t27 : Cert := (.batch 5 0x4004004006ab56c02ad5a00ab56402ad5800 .done)
+theorem root33 : GoodAt (start 33) := goodAt_replay prices_ok (by decide +kernel : replay prices t27 (start 33))
+private def t28 : Cert := (.batch 5 0x4004004006ab55c02ad5600ab55402ad5400 .done)
+theorem root34 : GoodAt (start 34) := goodAt_replay prices_ok (by decide +kernel : replay prices t28 (start 34))
+private def t29 : Cert := (.batch 5 0x4004004006aa55c02a95600aa55402a95400 .done)
+theorem root35 : GoodAt (start 35) := goodAt_replay prices_ok (by decide +kernel : replay prices t29 (start 35))
+end Erdos1020.Blocks.Cube.Pure
+

@@ -1,0 +1,76 @@
+import Submission.E97Lift
+/-! # Lifting the local distance identities to radially supported factors -/
+open Filter Topology
+namespace E97D
+private theorem geomZ_zero (x H : ℝ) : geomZ 0 x H = 1 := by apply Complex.ext <;> simp [geomZ]
+private theorem cont_geomZ {x H : ℝ → ℝ} (hx : ContinuousAt x 0) (hH : ContinuousAt H 0) :
+    ContinuousAt (fun t => geomZ t (x t) (H t)) 0 := by
+  simp only [geomZ, Complex.mk_eq_add_mul_I]; fun_prop
+private theorem sep_geomZ {xa xb ha hb : ℝ → ℝ} (hxa : ContinuousAt xa 0)
+    (hxb : ContinuousAt xb 0) (hha : ContinuousAt ha 0) (hhb : ContinuousAt hb 0)
+    (hgap : hb 0 - ha 0 < (xb 0 - xa 0)^2/2) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), ((geomZ t (xb t) (hb t))/(geomZ t (xa t) (ha t))).re < 1 := by
+  let err := fun t : ℝ => (hb t - ha t) - (xb t - xa t)^2/2 +
+    t^2 * (ha t - (xa t)^2/2) * ((hb t - (xb t)^2/2) - (ha t - (xa t)^2/2))
+  have hcont : ContinuousAt err 0 := by dsimp [err]; fun_prop
+  have h0 : err 0 < 0 := by simpa [err, sub_neg] using hgap
+  have hsmall : ∀ᶠ t in 𝓝[>] (0 : ℝ), err t < 0 :=
+    (hcont.tendsto.eventually_lt_const h0).filter_mono nhdsWithin_le_nhds
+  have hne0 : (fun t => geomZ t (xa t) (ha t)) 0 ≠ 0 := by simp [geomZ_zero]
+  have hn : ∀ᶠ t in 𝓝[>] (0 : ℝ), geomZ t (xa t) (ha t) ≠ 0 :=
+    ((cont_geomZ hxa hha).eventually_ne hne0).filter_mono nhdsWithin_le_nhds
+  filter_upwards [hsmall,hn,self_mem_nhdsWithin (s := Set.Ioi (0:ℝ))] with t ht hn hpos
+  change 0 < t at hpos
+  rw [Complex.div_re, ← add_div, div_lt_one (Complex.normSq_pos.mpr hn), Complex.normSq_apply]
+  have hm := mul_neg_of_pos_of_neg (sq_pos_of_pos hpos) ht
+  dsimp [geomZ, err] at hm ⊢
+  linarith only [hm]
+
+theorem factor_exists {n : ℕ} (m : Model n) {eps : ℝ} (he : 0 < eps) : Nonempty (Factor n m.c m.dst eps) := by
+  classical
+  choose xl hl hxc hhc hxv hhv hcircles using lift_edge m
+  let X : E97Label n → ℝ → ℝ := Sum.elim (fun i _ => m.x (anc i)) (fun u => xl u.1 u.2)
+  let H : E97Label n → ℝ → ℝ := Sum.elim (fun i _ => m.H (anc i)) (fun u => hl u.1 u.2)
+  let z := fun (a : E97Label n) (t : ℝ) => geomZ t (X a t) (H a t)
+  let R2 := fun (i : Fin n) (t : ℝ) => (1+m.c)^2 + 2*(1+m.c)*t^2*(m.V i + m.c*m.H (anc i))
+  have hX (a : E97Label n) : ContinuousAt (X a) 0 := by
+    cases a with | inl i => exact continuousAt_const | inr u => exact hxc u.1 u.2
+  have hH (a : E97Label n) : ContinuousAt (H a) 0 := by
+    cases a with | inl i => exact continuousAt_const | inr u => exact hhc u.1 u.2
+  have hX0 (a) : X a 0 = m.x a := by cases a with | inl i => rfl | inr u => exact hxv u.1 u.2
+  have hH0 (a) : H a 0 = m.H a := by cases a with | inl i => rfl | inr u => exact hhv u.1 u.2
+  have hzc (a) : ContinuousAt (z a) 0 := cont_geomZ (hX a) (hH a)
+  have hz0 (a) : z a 0 = 1 := geomZ_zero _ _
+  have enear : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ a, ‖z a t - 1‖ < eps := by
+    refine eventually_all.mpr fun a => ?_
+    have hh : ContinuousAt (fun t => ‖z a t - 1‖) 0 := by fun_prop (disch := exact hzc a)
+    exact hh.tendsto.eventually_lt_const (by simpa [hz0] using he)
+  have ene : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ a, z a t ≠ 0 := by
+    exact eventually_all.mpr fun a => (hzc a).eventually_ne (by simp [hz0])
+  have erpos : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ i, 0 < R2 i t := by
+    refine eventually_all.mpr fun i => ?_
+    have hh : ContinuousAt (R2 i) 0 := by dsimp [R2]; fun_prop
+    exact hh.tendsto.eventually_const_lt (by simp [R2]; positivity [m.hc])
+  have ecir : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ i s,
+      Complex.normSq (z (fil i s) t + (m.c:ℂ)* z (anc i) t) = R2 i t ∧
+      Complex.normSq (z (fil i s) t + (m.c:ℂ)* z (anc (m.dst i s)) t) = (1+m.c)^2*Complex.normSq (z (fil i s) t) :=
+    eventually_all.mpr fun i => eventually_all.mpr fun s => hcircles i s
+  have esep : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ a b, a ≠ b → ((z b t)/(z a t)).re < 1 := by
+    refine eventually_all.mpr fun a => eventually_all.mpr fun b => ?_
+    by_cases h : a = b
+    · exact Filter.Eventually.of_forall fun t hc => (hc h).elim
+    · apply (sep_geomZ (hX a) (hX b) (hH a) (hH b) ?_).mono
+      · exact fun t h1 _ => h1
+      · rw [hH0, hH0, hX0, hX0]
+        exact (le_abs_self _).trans_lt (m.support a b h)
+  have et : ∀ᶠ t in 𝓝[>] (0 : ℝ), Nonempty (Factor n m.c m.dst eps) := by
+    filter_upwards [enear.filter_mono nhdsWithin_le_nhds, ene.filter_mono nhdsWithin_le_nhds,
+      erpos.filter_mono nhdsWithin_le_nhds, ecir.filter_mono nhdsWithin_le_nhds, esep] with t hnear hne hpos hcir hs
+    refine ⟨{z := fun a => z a t, znear := hnear, zne := hne, support := hs,
+             R := fun i => Real.sqrt (R2 i t), Rpos := fun i => Real.sqrt_pos.2 (hpos i),
+             direct := ?_, inverse := ?_}⟩
+    · intro i s; rw [Complex.norm_def,(hcir i s).1]
+    · intro i s
+      rw [Complex.norm_def, (hcir i s).2, Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq (by linarith [m.hc]), Complex.norm_def]
+  exact et.exists.choose_spec
+end E97D

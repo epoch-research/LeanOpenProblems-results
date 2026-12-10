@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "I",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.9s) warning: run/Challenge.lean:44:8: declaration uses `sorry` warning: run/Challenge.lean:56:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos241.erdos_241, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8920] Built Submission.Tauberian.Laplace (4.9s) ✔ [8909/8920] Built Submission.Basic (5.3s) ℹ [8910/8920] Built Submission.BoseChowla (5.2s) info: Submission/BoseChowla.lean:326:0: 'BoseChowla.multiset_eq_of_prod_shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/BoseChowla.lean:327:0: 'BoseChowla.cubic_prod_unique' depends on axioms: [propext, Classical.choice, Quot.sound] info:...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.9s) warning: run/Challenge.lean:44:8: declaration uses `sorry` warning: run/Challenge.lean:56:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos241.erdos_241, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8920] Built Submission.Tauberian.Laplace (4.9s) ✔ [8909/8920] Built Submission.Basic (5.3s) ℹ [8910/8920] Built Submission.BoseChowla (5.2s) info: Submission/BoseChowla.lean:326:0: 'BoseChowla.multiset_eq_of_prod_shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/BoseChowla.lean:327:0: 'BoseChowla.cubic_prod_unique' depends on axioms: [propext, Classical.choice, Quot.sound] info:..."
+    }
+  }
+}

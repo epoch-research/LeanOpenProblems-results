@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8914] Built Submission.WalkBase (3.4s) ✔ [8909/8914] Built Submission.Carry (4.3s) ✔ [8910/8914] Built Submission.Flow (4.3s) ✔ [8911/8914] Built Submission.BinarySet (4.3s) ✔ [8912/8914] Built Submission.HighChance (4.5s) ✔ [8913/8914] Built Submission.Potential (4.5s) ⚠ [8914/8914] Built Submission.Spec (3.4s) warning: Submission/Spec.lean:34:8: declaration uses `sorry` Build completed successfully (8914 jobs). Exporting...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "disproof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8914] Built Submission.WalkBase (3.4s) ✔ [8909/8914] Built Submission.Carry (4.3s) ✔ [8910/8914] Built Submission.Flow (4.3s) ✔ [8911/8914] Built Submission.BinarySet (4.3s) ✔ [8912/8914] Built Submission.HighChance (4.5s) ✔ [8913/8914] Built Submission.Potential (4.5s) ⚠ [8914/8914] Built Submission.Spec (3.4s) warning: Submission/Spec.lean:34:8: declaration uses `sorry` Build completed successfully (8914 jobs). Exporting..."
+    }
+  }
+}

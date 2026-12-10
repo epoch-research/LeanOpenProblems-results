@@ -1,0 +1,5 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:25:8: declaration uses `sorry` warning: run/Challenge.lean:37:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos829.erdos_829, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ℹ [8908/8914] Built Submission.CubeReduction (3.0s) info: Submission/CubeReduction.lean:309:0: 'CubeReduction.representation_certificate' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/CubeReduction.lean:310:0: 'CubeReduction.sum_mem_admissibleSums' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/CubeReduction.lean:311:0: 'CubeReduction.half_sums_representation' depends on axioms:...
+

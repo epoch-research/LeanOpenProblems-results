@@ -1,0 +1,203 @@
+import Submission.BlockDefs
+
+/-! # Localization to retained packets
+
+Keep the missing link and any `j` packets, and enumerate their union in increasing
+order. This transports both shiftedness and the first-missing-link condition. The
+local gaps correspond to precisely the original gaps contained in the retained support.
+-/
+
+namespace Erdos1020.Blocks
+open Finset Shift
+
+variable {m n r s : ℕ}
+
+/-- Pullback of the supported edges along a vertex embedding. -/
+private def pullFamily (f : Fin n ↪ Fin m) (F : Family m) : Family n :=
+  univ.filter fun e => e.map f ∈ F
+
+private lemma mem_pullFamily {f : Fin n ↪ Fin m} {F : Family m} {e : Finset (Fin n)} :
+    e ∈ pullFamily f F ↔ e.map f ∈ F := by simp [pullFamily]
+
+private lemma image_pullFamily (f : Fin n ↪ Fin m) (F : Family m) :
+    (pullFamily f F).image (map f) = F.filter (· ⊆ univ.map f) := by
+  ext b
+  constructor
+  · intro hb
+    obtain ⟨e, he, rfl⟩ := mem_image.mp hb
+    exact mem_filter.mpr ⟨mem_pullFamily.mp he, map_subset_map.mpr (subset_univ e)⟩
+  · intro hb
+    obtain ⟨hbF, hbS⟩ := mem_filter.mp hb
+    obtain ⟨e, _, rfl⟩ := subset_map_iff.mp hbS
+    exact mem_image.mpr ⟨e, mem_pullFamily.mpr hbF, rfl⟩
+
+private lemma shifted_pullFamily (q : Fin n ↪o Fin m) {F : Family m} (hs : IsShifted F) :
+    IsShifted (pullFamily q.toEmbedding F) := by
+  intro e he i j hij hj hi
+  apply mem_pullFamily.mpr
+  rw [map_insert, map_erase]
+  exact hs (mem_pullFamily.mp he) (q.strictMono hij) ((mem_map' _).mpr hj)
+    (fun h => hi ((mem_map' _).mp h))
+
+private lemma earlier_map (q : Fin n ↪o Fin m) {a w : Finset (Fin n)} (h : Earlier a w) :
+    Earlier (a.map q.toEmbedding) (w.map q.toEmbedding) := by
+  obtain ⟨hc, x, hxa, hxw, hxy⟩ := h
+  refine ⟨by simpa only [card_map] using hc, q x, (mem_map' _).mpr hxa,
+    fun h => hxw ((mem_map' _).mp h), ?_⟩
+  intro z hz hza
+  obtain ⟨y, hy, rfl⟩ := mem_map.mp hz
+  exact q.strictMono (hxy y hy (fun h => hza ((mem_map' _).mpr h)))
+
+variable {L C B P : Family m} {W : Finset (Fin m)}
+
+private lemma support_card {j : ℕ} (hl : Layers r s L C) (hp : Packets r s L C B W)
+    (hP : P ⊆ B) (hj : P.card = j) : (W ∪ P.biUnion id).card = r*j + (r-1) := by
+  have hd := hp.apart.subset (coe_subset.mpr hP)
+  have hW : Disjoint W (P.biUnion id) :=
+    (disjoint_biUnion_right ..).mpr fun b hb => hp.avoid b (hP hb)
+  have hnum : (∑ b ∈ P, (id b).card) = P.card * r :=
+    sum_const_nat (fun b hb => hl.coreSize b (hp.old (hP hb)))
+  rw [card_union_of_disjoint hW, card_biUnion hd, hp.defectSize, hnum, hj, Nat.mul_comm j r,
+    Nat.add_comm]
+
+private lemma disjoint_remaining (hp : Packets r s L C B W) (hP : P ⊆ B) {b : Finset (Fin m)}
+    (hb : b ∈ B \ P) : Disjoint (W ∪ P.biUnion id) b := by
+  obtain ⟨hbB, hbP⟩ := mem_sdiff.mp hb
+  refine disjoint_union_left.mpr ⟨hp.avoid _ hbB, (disjoint_biUnion_left ..).mpr ?_⟩
+  intro e he
+  exact hp.apart (hP he) hbB (fun h => hbP (h ▸ he))
+
+/-- A forbidden completion on the support extends to one on all vertices by
+adjoining exactly the discarded packets. -/
+private lemma layers_pull (q : Fin n ↪o Fin m)
+    (hq : univ.map q.toEmbedding = W ∪ P.biUnion id) (hl : Layers r s L C)
+    (hp : Packets r s L C B W) (hP : P ⊆ B) :
+    Layers r P.card (pullFamily q.toEmbedding L) (pullFamily q.toEmbedding C) where
+  linkSize e he := by simpa only [card_map] using hl.linkSize _ (mem_pullFamily.mp he)
+  coreSize e he := by simpa only [card_map] using hl.coreSize _ (mem_pullFamily.mp he)
+  shiftL := shifted_pullFamily q hl.shiftL
+  shiftC := shifted_pullFamily q hl.shiftC
+  extend a ha e hae hc := mem_pullFamily.mpr (hl.extend _ (mem_pullFamily.mp ha) _
+    (map_subset_map.mpr hae) (by simpa only [card_map] using hc))
+  block a ha M hM hc hd havoid := by
+    let f := q.toEmbedding
+    let N := M.image (map f)
+    -- At rank zero `W` and every link edge would both be empty, contrary to `missing`.
+    have hr : r ≠ 0 := by
+      rintro rfl
+      have ha₀ : a.map f = ∅ := card_eq_zero.mp (hl.linkSize _ (mem_pullFamily.mp ha))
+      have hW₀ : W = ∅ := card_eq_zero.mp hp.defectSize
+      apply hp.missing
+      rw [hW₀, ← ha₀]
+      exact mem_pullFamily.mp ha
+    have outside (e : Finset (Fin n)) {b} (hb : b ∈ B \ P) : Disjoint (e.map f) b := by
+      apply disjoint_of_subset_left (map_subset_map.mpr (subset_univ e))
+      rw [show univ.map f = _ from hq]
+      exact disjoint_remaining hp hP hb
+    have hN : N ⊆ C := by
+      intro b hb
+      obtain ⟨e, he, rfl⟩ := mem_image.mp hb
+      exact mem_pullFamily.mp (hM he)
+    have apartN : (N : Set (Finset (Fin m))).PairwiseDisjoint id := by
+      intro b hb c hc hne
+      obtain ⟨e, he, rfl⟩ := mem_image.mp hb
+      obtain ⟨t, ht, rfl⟩ := mem_image.mp hc
+      exact (disjoint_map f).mpr (hd he ht (fun h => hne (congrArg (map f) h)))
+    have hsep : Disjoint N (B \ P) := by
+      apply disjoint_left.mpr
+      intro b hb hrest
+      obtain ⟨e, _, rfl⟩ := mem_image.mp hb
+      have hempty := (disjoint_self_iff_empty _).mp (outside e hrest)
+      apply hr
+      simpa only [hempty, card_empty] using (hl.coreSize _ (hp.old (mem_sdiff.mp hrest).1)).symm
+    apply hl.block _ (mem_pullFamily.mp ha) (N ∪ (B \ P))
+    · exact union_subset hN (sdiff_subset.trans hp.old)
+    · rw [card_union_of_disjoint hsep, show N.card = M.card from
+        card_image_of_injective _ (map_injective f), hc, Nat.add_comm,
+        card_sdiff_add_card_eq_card hP, hp.size]
+    · rw [coe_union]
+      refine apartN.union (hp.apart.subset (coe_subset.mpr sdiff_subset)) ?_
+      intro b hb c hc _
+      obtain ⟨e, _, rfl⟩ := mem_image.mp hb
+      exact outside e hc
+    · intro b hb
+      rcases mem_union.mp hb with hb | hb
+      · obtain ⟨e, he, rfl⟩ := mem_image.mp hb
+        exact (disjoint_map f).mpr (havoid _ he)
+      · exact outside a hb
+
+private lemma map_vertices (f : Fin n ↪ Fin m) (Q : Family n) :
+    (Q.biUnion id).map f = (Q.image (map f)).biUnion id := by
+  simp only [map_eq_image, biUnion_image, image_biUnion, id_eq]
+
+private lemma packets_pull (q : Fin n ↪o Fin m)
+    (hq : univ.map q.toEmbedding = W ∪ P.biUnion id) {w : Finset (Fin n)}
+    (hw : w.map q.toEmbedding = W)
+    (hQ : (pullFamily q.toEmbedding P).image (map q.toEmbedding) = P)
+    (hp : Packets r s L C B W) (hP : P ⊆ B) :
+    Packets r P.card (pullFamily q.toEmbedding L) (pullFamily q.toEmbedding C)
+      (pullFamily q.toEmbedding P) w where
+  defectSize := by simpa only [← hw, card_map] using hp.defectSize
+  missing h := hp.missing (hw ▸ mem_pullFamily.mp h)
+  early a ha := mem_pullFamily.mpr (hp.early _ (hw ▸ earlier_map q ha))
+  old _ he := mem_pullFamily.mpr (hp.old (hP (mem_pullFamily.mp he)))
+  size := (card_image_of_injective _ (map_injective q.toEmbedding)).symm.trans (congrArg card hQ)
+  apart := by
+    intro a ha b hb hab
+    exact (disjoint_map _).mp (hp.apart (hP (mem_pullFamily.mp ha)) (hP (mem_pullFamily.mp hb))
+      ((map_injective q.toEmbedding).ne hab))
+  avoid b hb := (disjoint_map _).mp (by rw [hw]; exact hp.avoid _ (hP (mem_pullFamily.mp hb)))
+  cover := by
+    apply map_injective q.toEmbedding
+    rw [map_union, hw, hq, map_vertices, hQ]
+
+/-- On a supported edge the discarded packets contribute nothing to the width. -/
+theorem width_on_packet_support (hp : Packets r s L C B W) (hP : P ⊆ B) {e : Finset (Fin m)}
+    (he : e ⊆ W ∪ P.biUnion id) : width P e = width B e := by
+  unfold width
+  congr 1
+  ext b
+  simp only [mem_filter]
+  refine ⟨fun hb => ⟨hP hb.1, hb.2⟩, fun hb => ⟨?_, hb.2⟩⟩
+  by_contra hbP
+  exact hb.2 (disjoint_of_subset_right he (disjoint_remaining hp hP (mem_sdiff.mpr ⟨hb.1, hbP⟩)).symm)
+
+private lemma width_image_map (f : Fin n ↪ Fin m) (Q : Family n) (e : Finset (Fin n)) :
+    width (Q.image (map f)) (e.map f) = width Q e := by
+  simp only [width, filter_image, disjoint_map, card_image_of_injective _ (map_injective f)]
+
+private lemma count_pull (f : Fin n ↪ Fin m) (F : Family m) {Q : Family n}
+    (hQ : Q.image (map f) = P) (i : ℕ) :
+    count (pullFamily f F) Q i = count (F.filter (· ⊆ univ.map f)) P i := by
+  have hw (e : Finset (Fin n)) : width P (e.map f) = width Q e := by rw [← hQ, width_image_map]
+  simp only [count, ← image_pullFamily f F, filter_image, hw,
+    card_image_of_injective _ (map_injective f)]
+
+private lemma gaps_pull (f : Fin n ↪ Fin m) (C : Family m) :
+    gaps r (pullFamily f C) = pullFamily f (gaps r C) := by
+  ext e
+  simp only [gaps, mem_sdiff, Trace.mem_layer, mem_pullFamily, card_map]
+
+/-- Apply a rank-`r`, width-`j` row in the inherited order on `W` and `j` packets. -/
+theorem row_localize {m r s j a b d : ℕ} (L C B : Family m) (W : Finset (Fin m))
+    (hl : Layers r s L C) (hp : Packets r s L C B W) (P : Family m) (hP : P ⊆ B)
+    (hj : P.card = j) (h : Row r j a b d) :
+    a*count (L.filter (· ⊆ W ∪ P.biUnion id)) P j + b*count (L.filter (· ⊆ W ∪ P.biUnion id)) P (j-1) ≤
+      d*count ((gaps r C).filter (· ⊆ W ∪ P.biUnion id)) P j := by
+  let S := W ∪ P.biUnion id
+  let q : Fin (r*j+(r-1)) ↪o Fin m := S.orderEmbOfFin (support_card hl hp hP hj)
+  have hq : univ.map q.toEmbedding = S := S.map_orderEmbOfFin_univ _
+  have hW : W ⊆ univ.map q.toEmbedding := by rw [hq]; exact subset_union_left
+  obtain ⟨w, _, hw⟩ := subset_map_iff.mp hW
+  have hQ : (pullFamily q.toEmbedding P).image (map q.toEmbedding) = P := by
+    rw [image_pullFamily, hq]
+    exact filter_true_of_mem fun b hb => (subset_biUnion_of_mem id hb).trans subset_union_right
+  have hl' := layers_pull q hq hl hp hP
+  have hp' := packets_pull q hq hw.symm hQ hp hP
+  rw [hj] at hl' hp'
+  have counts (F : Family m) (i : ℕ) :
+      count (pullFamily q.toEmbedding F) (pullFamily q.toEmbedding P) i = count (F.filter (· ⊆ S)) P i := by
+    simpa only [hq] using count_pull q.toEmbedding F hQ i
+  simpa only [gaps_pull, counts] using h _ _ _ w hl' hp'
+
+end Erdos1020.Blocks

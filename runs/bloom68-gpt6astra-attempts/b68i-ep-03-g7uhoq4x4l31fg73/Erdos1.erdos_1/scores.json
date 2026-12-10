@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8918] Built Submission.Core (3.2s) ✔ [8909/8918] Built Submission.ApproxBinary (4.2s) ✔ [8910/8918] Built Submission.Walk (4.4s) ✔ [8911/8918] Built Submission.ApproxSmith (4.5s) ✔ [8912/8918] Built Submission.TreeMatrix (5.3s) ✔ [8913/8918] Built Submission.ApproxCofactor (3.5s) ✔ [8914/8918] Built Submission.ApproxNorm (3.7s) ✔ [8915/8918] Built Submission.ApproxLimit (3.8s) ✔ [8916/8918] Built Submission.Approximation...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "disproof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8918] Built Submission.Core (3.2s) ✔ [8909/8918] Built Submission.ApproxBinary (4.2s) ✔ [8910/8918] Built Submission.Walk (4.4s) ✔ [8911/8918] Built Submission.ApproxSmith (4.5s) ✔ [8912/8918] Built Submission.TreeMatrix (5.3s) ✔ [8913/8918] Built Submission.ApproxCofactor (3.5s) ✔ [8914/8918] Built Submission.ApproxNorm (3.7s) ✔ [8915/8918] Built Submission.ApproxLimit (3.8s) ✔ [8916/8918] Built Submission.Approximation..."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:24:8: declaration uses `sorry` warning: run/Challenge.lean:30:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ⚠ [8908/8913] Built Submission.Base (3.3s) warning: Submission/Base.lean:3:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file. Note: This linter can be disabled with `set_option linter.style.moduleDocstring false` ✔ [8909/8913] Built Submission.Growth (4.0s) ✔ [8910/8913] Built Submission.Arithmetic (4.0s) ⚠ [8911/8913] Built Submission.Local (4.5s) warning: Submission/Local.lean:13:5:...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:24:8: declaration uses `sorry` warning: run/Challenge.lean:30:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ⚠ [8908/8913] Built Submission.Base (3.3s) warning: Submission/Base.lean:3:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file. Note: This linter can be disabled with `set_option linter.style.moduleDocstring false` ✔ [8909/8913] Built Submission.Growth (4.0s) ✔ [8910/8913] Built Submission.Arithmetic (4.0s) ⚠ [8911/8913] Built Submission.Local (4.5s) warning: Submission/Local.lean:13:5:..."
+    }
+  }
+}

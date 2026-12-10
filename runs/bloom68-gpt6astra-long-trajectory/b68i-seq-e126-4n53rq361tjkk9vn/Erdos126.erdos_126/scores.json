@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:24:8: declaration uses `sorry` warning: run/Challenge.lean:30:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ℹ [8908/8917] Built Submission.Elementary (4.2s) info: Submission/Elementary.lean:197:0: 'Erdos126.elementary_bound' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [8909/8917] Built Submission.Asymptotic (4.3s) info: Submission/Asymptotic.lean:125:0: 'Erdos126.tendsto_div_log_of_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/Asymptotic.lean:126:0:...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.3s) warning: run/Challenge.lean:24:8: declaration uses `sorry` warning: run/Challenge.lean:30:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ℹ [8908/8917] Built Submission.Elementary (4.2s) info: Submission/Elementary.lean:197:0: 'Erdos126.elementary_bound' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [8909/8917] Built Submission.Asymptotic (4.3s) info: Submission/Asymptotic.lean:125:0: 'Erdos126.tendsto_div_log_of_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound] info: Submission/Asymptotic.lean:126:0:..."
+    }
+  }
+}

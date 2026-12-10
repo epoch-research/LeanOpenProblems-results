@@ -1,0 +1,98 @@
+import Submission.LayerPSD
+import Submission.KernelUpper
+/-! Exceptional neighborhoods for the signed congruence kernel. -/
+namespace Erdos126.Poly
+open Finset Real Classical
+private def blevel (q : ℕ) (B : Finset ℕ) : ℝ := ∑ a ∈ B, ∑ b ∈ B, lev q a b
+private lemma blevel_eq_sq (q x : ℕ) (B : Finset ℕ)
+    (hx : ¬ q ∣ 2*x) (hflat : ∀ a ∈ B, q ∣ x+a) : blevel q B = (B.card:ℝ)^2 := by
+  have hl (a : ℕ) (ha : a ∈ B) (b : ℕ) (hb : b ∈ B) : lev q a b = 1 := by
+    have had := hflat a ha
+    have hbd := hflat b hb
+    have hsame : Nat.ModEq q a b := Nat.ModEq.add_left_cancel' x <|
+      (Nat.modEq_zero_iff_dvd.mpr had).trans (Nat.modEq_zero_iff_dvd.mpr hbd).symm
+    have hop : ¬ q ∣ a+b := by
+      intro hab
+      apply hx
+      have h : q ∣ 2*x + (a+b) := by
+        rw [show 2*x + (a+b) = (x+a)+(x+b) by ring]; exact dvd_add had hbd
+      exact (Nat.dvd_add_left hab).1 h
+    simp [lev, hsame, hop]
+  calc
+    _ = ∑ a ∈ B, ∑ _b ∈ B, (1:ℝ) := by
+      apply sum_congr rfl; intro a ha; apply sum_congr rfl; intro b hb; exact hl a ha b hb
+    _ = _ := by simp [sq]
+
+lemma exceptional_card_bound (A S : Finset ℕ) (M x p : ℕ) (E : ℝ)
+    (hpos : ∀ a ∈ A, 0 < a) (hM : ∀ a ∈ A, a ≤ M)
+    (hx : x ∈ A) (hp : p ∈ S) (hS : ∀ q ∈ S, Nat.Prime q) (hE : 0 < E)
+    (hs : ∀ a∈A, ∀ b∈A, a≠b → (a+b).primeFactors ⊆ S) :
+    ((A.filter (fun b => wt p (2*x) + E < wt p (x+b))).card:ℝ) * E ≤ (S.card:ℝ) * ht M := by
+  let B := A.filter (fun b => wt p (2*x) + E < wt p (x+b))
+  change (B.card:ℝ) * E ≤ _
+  have hB : B ⊆ A := filter_subset _ _
+  have h0 := hpos x hx
+  have hMpos : 0 < M := lt_of_lt_of_le h0 (hM _ hx)
+  have hH : 0 < ht M := log_pos (by exact_mod_cast (show 1 < 2*M by omega))
+  by_cases hne : B.Nonempty
+  swap
+  · rw [not_nonempty_iff_eq_empty.mp hne, card_empty, Nat.cast_zero, zero_mul]
+    positivity
+  have hp' := hS p hp
+  have hlp : 0 < log (p:ℝ) := log_pos (by exact_mod_cast hp'.one_lt)
+  have hBp : 0 < (B.card:ℝ) := by exact_mod_cast (card_pos.mpr hne)
+  obtain ⟨bmin, hb, hmin⟩ := B.exists_min_image (fun b => (x+b).factorization p) hne
+  let s : ℕ := (2*x).factorization p
+  let t : ℕ := (x+bmin).factorization p
+  have hgap : (s:ℝ)*log p + E < (t:ℝ)*log p := (mem_filter.mp hb).2
+  have hst : s ≤ t := by
+    by_contra! ht
+    have := mul_le_mul_of_nonneg_right (show (t:ℝ) ≤ s by exact_mod_cast ht.le) hlp.le
+    linarith
+  have htcut : t ≤ cut p M := by
+    apply factor_le_cut _ _ _ hp' (by omega)
+    have h1 := hM bmin (hB hb); have h2 := hM x hx; omega
+  have hlarge (i : ℕ) (hi : i ∈ Ico s t) : blevel (p^(i+1)) B = (B.card:ℝ)^2 := by
+    obtain ⟨hi1, hi2⟩ := mem_Ico.mp hi
+    apply blevel_eq_sq _ x _
+    · rw [hp'.pow_dvd_iff_le_factorization (show 2*x ≠ 0 by omega)]
+      change ¬ i+1 ≤ s
+      omega
+    · intro b hb'
+      rw [hp'.pow_dvd_iff_le_factorization (show x+b ≠ 0 by omega)]
+      exact le_trans (show i+1 ≤ t by omega) (hmin b hb')
+  have hlevels : ↑(t-s) * (B.card:ℝ)^2 ≤ ∑ i ∈ range (cut p M), blevel (p^(i+1)) B := by
+    calc
+      _ = ∑ _i ∈ Ico s t, (B.card:ℝ)^2 := by simp
+      _ = ∑ i ∈ Ico s t, blevel (p^(i+1)) B := sum_congr rfl fun i hi => (hlarge i hi).symm
+      _ ≤ _ := by
+        apply sum_le_sum_of_subset_of_nonneg
+        · intro i hi; exact mem_range.mpr (lt_of_lt_of_le (mem_Ico.mp hi).2 htcut)
+        · intro i _ _; exact layer_nonneg _ (pow_pos hp'.pos _) B
+  have hbudget' : energy B p M ≤ (B.card:ℝ) * (S.card:ℝ) * ht M :=
+    (single_le_sum (s := S) (f := fun q => energy B q M) (fun q hq ↦ energy_nonneg B q M (hS q hq)) hp).trans
+      (energy_upper B S M hMpos (fun b hb ↦ ⟨hpos b (hB hb), hM b (hB hb)⟩) hS
+        (fun a ha b hb ↦ hs a (hB ha) b (hB hb)))
+  have htotal := (mul_le_mul_of_nonneg_right hlevels hlp.le).trans (energy_layers B p M ▸ hbudget')
+  have hgb : E ≤ ((t-s : ℕ):ℝ) * log p := by rw [Nat.cast_sub hst]; linarith
+  apply (mul_le_mul_iff_right₀ hBp).mp
+  calc
+    _ ≤ (B.card:ℝ) * ((B.card:ℝ) * (((t-s:ℕ):ℝ) * log p)) := by gcongr
+    _ = ((t-s : ℕ):ℝ) * (B.card:ℝ)^2 * log p := by ring
+    _ ≤ _ := by simpa only [mul_assoc] using htotal
+
+lemma bad_card (A S : Finset ℕ) (M K p x : ℕ)
+    (hpos : ∀ a ∈ A, 0 < a) (hM : ∀ a ∈ A, a ≤ M) (hK : 0 < K)
+    (hx : x ∈ A) (hp : p ∈ S) (hS : ∀ q ∈ S, Nat.Prime q)
+    (hs : ∀ a∈A, ∀ b∈A, a≠b → (a+b).primeFactors ⊆ S) :
+    (A.filter (Exc M K p x)).card ≤ S.card*K := by
+  have hK' : 0 < (K:ℝ) := by exact_mod_cast hK
+  have hMp : 0 < M := lt_of_lt_of_le (hpos x hx) (hM _ hx)
+  have hH : 0 < ht M := log_pos (by exact_mod_cast (show 1 < 2*M by omega))
+  have h := exceptional_card_bound A S M x p (ht M / K) hpos hM hx hp hS (div_pos hH hK') hs
+  let n := (A.filter (Exc M K p x)).card
+  change (n:ℝ) * (ht M / (K:ℝ)) ≤ _ at h
+  rw [← mul_div_assoc, div_le_iff₀ hK'] at h
+  have h' : (n:ℝ) * ht M ≤ ((S.card:ℝ) * K) * ht M := by linarith
+  exact_mod_cast (mul_le_mul_iff_left₀ hH).mp h'
+end Erdos126.Poly

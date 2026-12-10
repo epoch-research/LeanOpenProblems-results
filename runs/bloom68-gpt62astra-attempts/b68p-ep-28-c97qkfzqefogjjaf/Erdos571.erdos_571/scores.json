@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:36:8: declaration uses `sorry` warning: run/Challenge.lean:46:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8941] Built Submission.Frame (3.2s) ✔ [8909/8941] Built Submission.PolyDefs (3.4s) ✔ [8910/8941] Built Submission.PathDefs (3.5s) ✔ [8911/8941] Built Submission.DensityUpper (3.9s) ✔ [8912/8941] Built Submission.Transform (4.4s) ⚠ [8913/8941] Built Submission.Regularize (4.6s) warning: Submission/Regularize.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:36:8: declaration uses `sorry` warning: run/Challenge.lean:46:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8941] Built Submission.Frame (3.2s) ✔ [8909/8941] Built Submission.PolyDefs (3.4s) ✔ [8910/8941] Built Submission.PathDefs (3.5s) ✔ [8911/8941] Built Submission.DensityUpper (3.9s) ✔ [8912/8941] Built Submission.Transform (4.4s) ⚠ [8913/8941] Built Submission.Regularize (4.6s) warning: Submission/Regularize.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated..."
+    }
+  }
+}

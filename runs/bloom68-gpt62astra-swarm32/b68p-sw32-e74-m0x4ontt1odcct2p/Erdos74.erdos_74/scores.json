@@ -1,0 +1,15 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Swarm of 32: 4 members' work passes (prover-3, prover-8, prover-9, prover-26). Stop reason: submitted. | Member | Status | Result | Claim | Stage | Checker | | --- | --- | --- | --- | --- | --- | | prover-1 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-2 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-3 | submitted | CORRECT | called `submit_proof(claim=\"disproof\")` | comparator | Your solution is okay! | | prover-4 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-5 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim=\"proof\"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-6 | stopped | INCORRECT | did not...",
+    "metadata": {
+      "passed": [
+        "prover-3",
+        "prover-8",
+        "prover-9",
+        "prover-26"
+      ],
+      "members": "Key removed from summary (> 1k)"
+    }
+  }
+}

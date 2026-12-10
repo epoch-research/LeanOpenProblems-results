@@ -1,0 +1,283 @@
+import FormalConjecturesUtil
+
+/-! Finite rational-or-real-twin recovery for unit circles in an ordered coordinate field. -/
+namespace Erdos104.RealLens
+
+abbrev Pt (K : Type*) := K × K
+
+variable {K : Type*} [Field K]
+
+def normSq (v : Pt K) : K := v.1^2 + v.2^2
+def distSq (p q : Pt K) : K := (p.1-q.1)^2 + (p.2-q.2)^2
+def Inc (p q : Pt K) : Prop := distSq p q = 1
+def Based (s : Subfield K) (p : Pt K) : Prop := p.1 ∈ s ∧ p.2 ∈ s
+def flip (a b q : Pt K) : Pt K := (a.1+b.1-q.1,a.2+b.2-q.2)
+def det3 (a b c : Pt K) : K := (b.1-a.1)*(c.2-a.2) - (b.2-a.2)*(c.1-a.1)
+
+theorem inc_comm {p q : Pt K} : Inc p q ↔ Inc q p := by
+  unfold Inc distSq; constructor <;> intro h <;> linear_combination h
+
+private theorem lineq {a b c : Pt K} (h : Inc a c) (h' : Inc b c) :
+    2 * (b.1-a.1) * (c.1-a.1) + 2 * (b.2-a.2) * (c.2-a.2) = distSq b a := by
+  unfold Inc distSq at *; linear_combination h - h'
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem distSq_ne_zero {a b : Pt K} (h : a ≠ b) : distSq a b ≠ 0 := by
+  unfold distSq
+  intro e
+  have e₁ : a.1-b.1=0 := by nlinarith [sq_nonneg (a.2-b.2), sq_nonneg (a.1-b.1)]
+  have e₂ : a.2-b.2=0 := by nlinarith [sq_nonneg (a.2-b.2), sq_nonneg (a.1-b.1)]
+  exact h (Prod.ext (sub_eq_zero.mp e₁) (sub_eq_zero.mp e₂))
+
+/-- Three distinct points on an actual unit circle give an invertible circumcenter system. -/
+theorem det3_ne_zero {a b c o : Pt K} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (ha : Inc a o) (hb : Inc b o) (hc : Inc c o) : det3 a b c ≠ 0 := by
+  intro he
+  let ux := b.1-a.1
+  let uy := b.2-a.2
+  let vx := c.1-a.1
+  let vy := c.2-a.2
+  let ox := o.1-a.1
+  let oy := o.2-a.2
+  have he' : ux*vy-uy*vx=0 := he
+  have Eu : 2*ux*ox+2*uy*oy=ux^2+uy^2 := lineq ha hb
+  have Ev : 2*vx*ox+2*vy*oy=vx^2+vy^2 := lineq ha hc
+  have hu : ux^2+uy^2 ≠ 0 := distSq_ne_zero hab.symm
+  have hv : vx^2+vy^2 ≠ 0 := distSq_ne_zero hac.symm
+  have Hd : (ux^2+uy^2)*((ux*vx+uy*vy)-(vx^2+vy^2))=0 := by
+    linear_combination (ux^2+uy^2)*Ev - (ux*vx+uy*vy)*Eu + (2*uy*ox - 2*ux*oy)*he'
+  have Hd' := sub_eq_zero.mp ((mul_eq_zero.mp Hd).resolve_left hu)
+  have Hn : (vx^2+vy^2)*((vx^2+vy^2)-(ux^2+uy^2))=0 := by
+    linear_combination -(vx^2+vy^2+(ux*vx+uy*vy))*Hd' - (ux*vy-uy*vx)*he'
+  have Hn' := sub_eq_zero.mp ((mul_eq_zero.mp Hn).resolve_left hv)
+  apply distSq_ne_zero hbc
+  change (b.1-c.1)^2+(b.2-c.2)^2=0
+  have hfin : (ux-vx)^2+(uy-vy)^2=0 := by linear_combination -Hn' - 2*Hd'
+  dsimp [ux,vx,uy,vy] at hfin
+  linear_combination hfin
+
+/-- Rational recovery from three pinned centers, using the two differenced linear equations. -/
+theorem based_of_three {s : Subfield K} {a b c o : Pt K}
+    (ha : Based s a) (hb : Based s b) (hc : Based s c)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (e1 : Inc a o) (e2 : Inc b o) (e3 : Inc c o) : Based s o := by
+  let ux := b.1-a.1
+  let uy := b.2-a.2
+  let vx := c.1-a.1
+  let vy := c.2-a.2
+  let d := ux*vy-uy*vx
+  let U := ux^2+uy^2
+  let V := vx^2+vy^2
+  have hd : d ≠ 0 := det3_ne_zero hab hac hbc e1 e2 e3
+  have hd' : 2*d ≠ 0 := mul_ne_zero two_ne_zero hd
+  have ex : 2*ux*(o.1-a.1)+2*uy*(o.2-a.2)=U := lineq e1 e2
+  have ey : 2*vx*(o.1-a.1)+2*vy*(o.2-a.2)=V := lineq e1 e3
+  have hx : o.1 = a.1 + (U*vy-V*uy)/(2*d) := by
+    field_simp [hd']; dsimp [d]; linear_combination vy*ex-uy*ey
+  have hy : o.2 = a.2 + (ux*V-vx*U)/(2*d) := by
+    field_simp [hd']; dsimp [d]; linear_combination ux*ey-vx*ex
+  have hux := s.sub_mem hb.1 ha.1
+  have huy := s.sub_mem hb.2 ha.2
+  have hvx := s.sub_mem hc.1 ha.1
+  have hvy := s.sub_mem hc.2 ha.2
+  have hu : U ∈ s := s.add_mem (s.pow_mem hux 2) (s.pow_mem huy 2)
+  have hv : V ∈ s := s.add_mem (s.pow_mem hvx 2) (s.pow_mem hvy 2)
+  have h2d : 2*d ∈ s := s.mul_mem (ofNat_mem s 2) (s.sub_mem (s.mul_mem hux hvy) (s.mul_mem huy hvx))
+  exact ⟨hx ▸ s.add_mem ha.1 (s.div_mem (s.sub_mem (s.mul_mem hu hvy) (s.mul_mem hv huy)) h2d),
+         hy ▸ s.add_mem ha.2 (s.div_mem (s.sub_mem (s.mul_mem hux hv) (s.mul_mem hvx hu)) h2d)⟩
+
+/-- Three noncoincident witness circles determine the guest. -/
+theorem eq_of_three {a b c o z : Pt K}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (e1 : Inc a o) (e2 : Inc b o) (e3 : Inc c o)
+    (e1' : Inc a z) (e2' : Inc b z) (e3' : Inc c z) : o = z := by
+  let ux := b.1-a.1
+  let uy := b.2-a.2
+  let vx := c.1-a.1
+  let vy := c.2-a.2
+  have hd : 2*(ux*vy-uy*vx) ≠ 0 := mul_ne_zero two_ne_zero (det3_ne_zero hab hac hbc e1 e2 e3)
+  have hb : 2*ux*(o.1-z.1)+2*uy*(o.2-z.2)=0 := by
+    dsimp [ux,uy]; linear_combination lineq e1 e2 - lineq e1' e2'
+  have hc : 2*vx*(o.1-z.1)+2*vy*(o.2-z.2)=0 := by
+    dsimp [vx,vy]; linear_combination lineq e1 e3 - lineq e1' e3'
+  apply Prod.ext <;> apply sub_eq_zero.mp <;> apply (mul_eq_zero.mp _).resolve_left hd
+  · linear_combination vy*hb-uy*hc
+  · linear_combination ux*hc-vx*hb
+
+/-- Real unit lens. The one coefficient `t` changes sign under the lens involution and its
+square is in the field generated by the two endpoints. -/
+theorem parametrise {a b q : Pt K} (hab : a ≠ b) (ha : Inc a q) (hb : Inc b q) :
+    ∃ t : K, q.1=(a.1+b.1)/2-t*(b.2-a.2) ∧ q.2=(a.2+b.2)/2+t*(b.1-a.1) ∧
+      t^2=1/distSq b a-1/4 := by
+  let ux := b.1-a.1
+  let uy := b.2-a.2
+  let x := q.1-(a.1+b.1)/2
+  let y := q.2-(a.2+b.2)/2
+  have hu : ux^2+uy^2 ≠ 0 := distSq_ne_zero hab.symm
+  have H : ux*x+uy*y=0 := by
+    dsimp [ux,uy,x,y]; unfold Inc distSq at ha hb; linear_combination (ha-hb)/2
+  let t := (ux*y-uy*x)/(ux^2+uy^2)
+  have htx : x= -t*uy := by
+    dsimp [t]; field_simp [hu]; linear_combination ux*H
+  have hty : y= t*ux := by
+    dsimp [t]; field_simp [hu]; linear_combination uy*H
+  have he : (x+ux/2)^2+(y+uy/2)^2=1 := by
+    dsimp [x,y,ux,uy]; unfold Inc distSq at ha; linear_combination ha
+  have hN : t^2*(ux^2+uy^2)=1-(ux^2+uy^2)/4 := by
+    rw [htx,hty] at he; linear_combination he
+  refine ⟨t,?_,?_,?_⟩
+  · change q.1= (a.1+b.1)/2-t*uy; dsimp [x] at htx; linear_combination htx
+  · change q.2= (a.2+b.2)/2+t*ux; dsimp [y] at hty; linear_combination hty
+  · change t^2=1/(ux^2+uy^2)-1/4; field_simp [hu]; linear_combination 4*hN
+
+/-- All real intersections of a binary lens lie in the two-element reflection orbit. -/
+theorem lens_dichotomy {a b q r : Pt K} (hab : a ≠ b)
+    (ha : Inc a q) (hb : Inc b q) (ha' : Inc a r) (hb' : Inc b r) :
+    r = q ∨ r = flip a b q := by
+  obtain ⟨t,hx,hy,ht⟩ := parametrise hab ha hb
+  obtain ⟨u,hx',hy',hu⟩ := parametrise hab ha' hb'
+  rcases sq_eq_sq_iff_eq_or_eq_neg.1 (hu.trans ht.symm) with rfl|hu'
+  · exact .inl (Prod.ext (hx'.trans hx.symm) (hy'.trans hy.symm))
+  · refine .inr (Prod.ext ?_ ?_) <;> simp only [flip, hx', hy', hx, hy, hu'] <;> ring
+
+/-- All finitely many square roots that occur in the actual real instance lie in one
+finite Galois intermediate field, without any assumption that `K` itself is algebraic. -/
+theorem galois_of_squares {I : Type*} [Finite I] (F : Subfield K) (t : I → K)
+    (ht : ∀ i, (t i)^2 ∈ F) : ∃ L : IntermediateField F K,
+    (∀ i, t i ∈ L) ∧ FiniteDimensional F L ∧ IsGalois F L := by
+  classical
+  let P (i : I) : Polynomial F := Polynomial.X^2 - Polynomial.C ⟨(t i)^2, ht i⟩
+  let E (i : I) := IntermediateField.adjoin F ((P i).rootSet K)
+  have hsp (i) : ((P i).map (algebraMap F K)).Splits := by
+    have eqn : (P i).map (algebraMap F K) = (Polynomial.X - Polynomial.C (t i)) *
+        (Polynomial.X + Polynomial.C (t i)) := by
+      simp only [P, Polynomial.map_sub,Polynomial.map_pow,Polynomial.map_X,Polynomial.map_C]
+      change Polynomial.X^2-Polynomial.C ((t i)^2) = _
+      rw [map_pow]; ring
+    rw [eqn]; exact (Polynomial.Splits.X_sub_C _).mul (Polynomial.Splits.X_add_C _)
+  have sp (i) : Polynomial.IsSplittingField F (E i) (P i) :=
+    IntermediateField.adjoin_rootSet_isSplittingField (hsp i)
+  have fin (i) : FiniteDimensional F (E i) := Polynomial.IsSplittingField.finiteDimensional _ (P i)
+  have nor (i) : Normal F (E i) := Normal.of_isSplittingField (P i)
+  let L := ⨆ i, E i
+  have : FiniteDimensional F L := by dsimp [L]; infer_instance
+  have : Normal F L := by dsimp [L]; infer_instance
+  refine ⟨L, ?_, inferInstance, IsGalois.mk⟩
+  intro i
+  apply le_iSup E i
+  apply IntermediateField.subset_adjoin
+  apply Polynomial.mem_rootSet.mpr
+  refine ⟨Polynomial.X_pow_sub_C_ne_zero (by norm_num : 0 < 2) _, ?_⟩
+  simp only [P, map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C]
+  exact sub_self _
+
+/-- The algebraic inclusion acting on two real coordinates. -/
+def mapPt {L M : Type*} [Field L] [Field M] (f : L →+* M) (p : Pt L) : Pt M := (f p.1, f p.2)
+
+private theorem inc_map {L M : Type*} [Field L] [Field M] (f : L →+* M) {p q : Pt L}
+    (h : Inc p q) : Inc (mapPt f p) (mapPt f q) := by
+  simpa only [Inc,distSq,mapPt,map_add,map_pow,map_sub,map_one] using congrArg f h
+
+private def restrictPt (F : Subfield K) (p : Pt K) (hp : Based F p) : Pt F :=
+  (⟨_,hp.1⟩,⟨_,hp.2⟩)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem inc_restrict {F : Subfield K} {p q : Pt K}
+    (hp : Based F p) (hq : Based F q) (h : Inc p q) : Inc (restrictPt F p hp) (restrictPt F q hq) := by
+  apply Subtype.ext; exact h
+
+/-- Application of an automorphism of an intermediate coordinate field, evaluated back in `K`. -/
+private def conjPt {F : Subfield K} (L : IntermediateField F K) (g : Gal(L/F)) (p : Pt K)
+    (hp : Based L.toSubfield p) : Pt K :=
+  mapPt (L.val.toRingHom.comp g.toRingHom) (restrictPt L.toSubfield p hp)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem conjPt_base {F : Subfield K} {L : IntermediateField F K}
+    (g : Gal(L/F)) {p : Pt K} (hp : Based F p) (hL : Based L.toSubfield p) :
+    conjPt L g p hL = p := by
+  apply Prod.ext
+  · exact congrArg ((↑) : L → K) (g.commutes (⟨p.1,hp.1⟩ : F))
+  · exact congrArg ((↑) : L → K) (g.commutes (⟨p.2,hp.2⟩ : F))
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem exists_moving {F : Subfield K} {L : IntermediateField F K}
+    [IsGalois F L] [FiniteDimensional F L]
+    {c : Pt K} (hc : Based L.toSubfield c) (hc' : ¬ Based F c) :
+    ∃ g : Gal(L/F), conjPt L g c hc ≠ c := by
+  by_contra! fixed
+  apply hc'
+  have mem (x : K) (hx : x ∈ L) (hf : ∀ g : Gal(L/F), ↑(g (⟨x,hx⟩ : L)) = x) : x ∈ F := by
+    have hf' : ∀ g : Gal(L/F), g (⟨x,hx⟩ : L) = ⟨x,hx⟩ := fun g => Subtype.ext (hf g)
+    obtain ⟨y,hy⟩ := (IsGalois.mem_range_algebraMap_iff_fixed _).mpr hf'
+    have hy' : (y : K) = x := congrArg ((↑) : L → K) hy
+    exact hy' ▸ y.2
+  exact ⟨mem _ hc.1 (fun g => congrArg Prod.fst (fixed g)),
+         mem _ hc.2 (fun g => congrArg Prod.snd (fixed g))⟩
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem based_mono {F : Subfield K} (L : IntermediateField F K) {a : Pt K}
+    (ha : Based F a) : Based L.toSubfield a :=
+  ⟨L.algebraMap_mem (⟨a.1,ha.1⟩ : F),L.algebraMap_mem (⟨a.2,ha.2⟩ : F)⟩
+
+/-- Either the guest is defined over the pinned seed subfield, or a *single actual real twin*
+works at all but two of its clean marks. No assumption is made on algebraicity of the
+ambient extension or on the sign pattern of the lens roots. -/
+theorem rational_or_twin {I : Type*} (T : Finset I) (hT : 2 < T.card) (F : Subfield K)
+    (a b q : I → Pt K) (c : Pt K) (hab : ∀ i ∈ T, a i ≠ b i)
+    (ha : ∀ i ∈ T, Based F (a i)) (hb : ∀ i ∈ T, Based F (b i))
+    (e₁ : ∀ i ∈ T, Inc (a i) (q i)) (e₂ : ∀ i ∈ T, Inc (b i) (q i))
+    (ec : ∀ i ∈ T, Inc (q i) c) (hq : Set.InjOn q (↑T : Set I)) :
+    Based F c ∨ ∃ c' : Pt K, c' ≠ c ∧ ∃ S : Finset I, S ⊆ T ∧ S.card ≤ 2 ∧
+      ∀ i ∈ T, i ∉ S → Inc (flip (a i) (b i) (q i)) c' := by
+  classical
+  by_cases hcF : Based F c
+  · exact .inl hcF
+  right
+  choose t hx hy ht using fun i : T => parametrise (hab i i.2) (e₁ i i.2) (e₂ i i.2)
+  have hsq (i : T) : (t i)^2 ∈ F := by
+    rw [ht i]; apply F.sub_mem _ (F.div_mem F.one_mem (ofNat_mem F 4))
+    exact F.div_mem F.one_mem (F.add_mem (F.pow_mem (F.sub_mem (hb _ i.2).1 (ha _ i.2).1) 2)
+      (F.pow_mem (F.sub_mem (hb _ i.2).2 (ha _ i.2).2) 2))
+  obtain ⟨L,htL,hin,his⟩ := galois_of_squares F t hsq
+  have haL (i) (hi : i ∈ T) := based_mono L (ha i hi)
+  have hbL (i) (hi : i ∈ T) := based_mono L (hb i hi)
+  have hqL (i) (hi : i ∈ T) : Based L.toSubfield (q i) := by
+    let j : T := ⟨i,hi⟩
+    constructor
+    · rw [show (q i).1 = _ from hx j]
+      exact L.sub_mem (L.div_mem (L.add_mem (haL i hi).1 (hbL i hi).1) (ofNat_mem L 2))
+        (L.mul_mem (htL j) (L.sub_mem (hbL i hi).2 (haL i hi).2))
+    · rw [show (q i).2 = _ from hy j]
+      exact L.add_mem (L.div_mem (L.add_mem (haL i hi).2 (hbL i hi).2) (ofNat_mem L 2))
+        (L.mul_mem (htL j) (L.sub_mem (hbL i hi).1 (haL i hi).1))
+  obtain ⟨u,v,w,hu,hv,hw,huv,huw,hvw⟩ := Finset.two_lt_card_iff.1 hT
+  have hcL := based_of_three (hqL u hu) (hqL v hv) (hqL w hw) (fun h => huv (hq hu hv h))
+    (fun h => huw (hq hu hw h)) (fun h => hvw (hq hv hw h)) (ec u hu) (ec v hv) (ec w hw)
+  obtain ⟨g,hg⟩ := exists_moving hcL hcF
+  let c' := conjPt L g c hcL
+  let r (i) (hi : i ∈ T) := conjPt L g (q i) (hqL i hi)
+  let fg := L.val.toRingHom.comp g.toRingHom
+  have er₁ (i) (hi : i ∈ T) : Inc (a i) (r i hi) := by
+    rw [← conjPt_base g (ha i hi) (haL i hi)]
+    exact inc_map fg (inc_restrict (haL i hi) (hqL i hi) (e₁ i hi))
+  have er₂ (i) (hi : i ∈ T) : Inc (b i) (r i hi) := by
+    rw [← conjPt_base g (hb i hi) (hbL i hi)]
+    exact inc_map fg (inc_restrict (hbL i hi) (hqL i hi) (e₂ i hi))
+  have erc (i) (hi : i ∈ T) : Inc (r i hi) c' :=
+    inc_map fg (inc_restrict (hqL i hi) hcL (ec i hi))
+  let S := T.filter fun i => Inc (q i) c'
+  refine ⟨c',hg,S,Finset.filter_subset ..,?_,?_⟩
+  · by_contra! too_many
+    obtain ⟨i,j,k,hi,hj,hk,hij,hik,hjk⟩ := Finset.two_lt_card_iff.1 too_many
+    obtain ⟨it,fi⟩ := Finset.mem_filter.mp hi
+    obtain ⟨jt,fj⟩ := Finset.mem_filter.mp hj
+    obtain ⟨kt,fk⟩ := Finset.mem_filter.mp hk
+    exact hg (eq_of_three (fun h => hij (hq it jt h)) (fun h => hik (hq it kt h))
+      (fun h => hjk (hq jt kt h)) fi fj fk (ec i it) (ec j jt) (ec k kt))
+  · intro i hi hn
+    rcases lens_dichotomy (hab i hi) (e₁ i hi) (e₂ i hi) (er₁ i hi) (er₂ i hi) with e|e
+    · exact False.elim (hn (Finset.mem_filter.mpr ⟨hi,e ▸ erc i hi⟩))
+    · exact e ▸ erc i hi
+
+end Erdos104.RealLens

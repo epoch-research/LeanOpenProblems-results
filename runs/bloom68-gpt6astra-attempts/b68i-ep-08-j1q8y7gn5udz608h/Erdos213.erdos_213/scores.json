@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "I",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:27:8: declaration uses `sorry` warning: run/Challenge.lean:31:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos213.erdos_213, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8910] Built Submission.CommonScale (3.7s) ℹ [8909/8910] Built Submission.FiniteConfigurations (5.7s) info: Submission/FiniteConfigurations.lean:352:0: 'Erdos213.FiniteConfigurations.sevenCoords_injective' depends on axioms: [propext] info: Submission/FiniteConfigurations.lean:353:0: 'Erdos213.FiniteConfigurations.seven_area_certificate' depends on axioms: [propext] info: Submission/FiniteConfigurations.lean:354:0:...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "proof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.2s) warning: run/Challenge.lean:27:8: declaration uses `sorry` warning: run/Challenge.lean:31:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos213.erdos_213, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8910] Built Submission.CommonScale (3.7s) ℹ [8909/8910] Built Submission.FiniteConfigurations (5.7s) info: Submission/FiniteConfigurations.lean:352:0: 'Erdos213.FiniteConfigurations.sevenCoords_injective' depends on axioms: [propext] info: Submission/FiniteConfigurations.lean:353:0: 'Erdos213.FiniteConfigurations.seven_area_certificate' depends on axioms: [propext] info: Submission/FiniteConfigurations.lean:354:0:..."
+    }
+  }
+}

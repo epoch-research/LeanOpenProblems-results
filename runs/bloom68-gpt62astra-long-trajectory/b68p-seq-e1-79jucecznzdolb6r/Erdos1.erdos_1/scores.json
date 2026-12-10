@@ -1,0 +1,11 @@
+{
+  "proof_scorer": {
+    "value": "C",
+    "explanation": "Building Challenge ⚠ [8908/8909] Built Challenge (4.4s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8916] Built Submission.Block (3.4s) ✔ [8909/8916] Built Submission.TransferSeed (4.0s) ✔ [8910/8916] Built Submission.TransferEncode (4.1s) ✔ [8911/8916] Built Submission.Assemble (4.3s) ✔ [8912/8916] Built Submission.Compose (5.2s) ✔ [8913/8916] Built Submission.TwinKernel (5.3s) ✔ [8914/8916] Built Submission.Transfer (3.4s) ✔ [8915/8916] Built Submission.Twin (3.7s) ⚠ [8916/8916] Built Submission.Spec (3.7s) warning:...",
+    "metadata": {
+      "stage": "comparator",
+      "claim": "disproof",
+      "verifier_output": "Building Challenge ⚠ [8908/8909] Built Challenge (4.4s) warning: run/Challenge.lean:29:8: declaration uses `sorry` warning: run/Challenge.lean:43:8: declaration uses `sorry` Build completed successfully (8909 jobs). Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge Building Submission.Spec ✔ [8908/8916] Built Submission.Block (3.4s) ✔ [8909/8916] Built Submission.TransferSeed (4.0s) ✔ [8910/8916] Built Submission.TransferEncode (4.1s) ✔ [8911/8916] Built Submission.Assemble (4.3s) ✔ [8912/8916] Built Submission.Compose (5.2s) ✔ [8913/8916] Built Submission.TwinKernel (5.3s) ✔ [8914/8916] Built Submission.Transfer (3.4s) ✔ [8915/8916] Built Submission.Twin (3.7s) ⚠ [8916/8916] Built Submission.Spec (3.7s) warning:..."
+    }
+  }
+}

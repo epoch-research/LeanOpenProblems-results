@@ -1,0 +1,4 @@
+=== SCORES ===
+proof_scorer: C
+  Swarm of 4: 1 members' work passes (prover-4). Stop reason: submitted. | Member | Status | Result | Claim | Stage | Checker | | --- | --- | --- | --- | --- | --- | | prover-1 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim="proof"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-2 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim="proof"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-3 | stopped | INCORRECT | did not call `submit_proof()`, defaulted to `claim="proof"` | comparator | uncaught exception: Illegal axiom detected: 'sorryAx' | | prover-4 | submitted | CORRECT | called `submit_proof(claim="proof")` | comparator | Your solution is okay! |
+

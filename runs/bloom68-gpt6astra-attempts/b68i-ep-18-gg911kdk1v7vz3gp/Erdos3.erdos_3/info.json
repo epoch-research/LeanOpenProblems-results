@@ -1,0 +1,20 @@
+{
+  "id": "Erdos3.erdos_3",
+  "epoch": 1,
+  "uuid": "cbKDeFQbSxHGSZEkUdeYBu",
+  "target": "",
+  "error": null,
+  "limit": "cost",
+  "model_usage": {
+    "epoch/gpt-6-astra": {
+      "input_tokens": 84369,
+      "output_tokens": 2703412,
+      "total_tokens": 85623446,
+      "input_tokens_cache_write": 7065350,
+      "input_tokens_cache_read": 75770315,
+      "reasoning_tokens": 1873706,
+      "total_cost": 300.1014799999994
+    }
+  },
+  "oeis_id": null
+}
