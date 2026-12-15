@@ -1,0 +1,24 @@
+{
+  "id": "Erdos1020.erdos_1020",
+  "epoch": 1,
+  "uuid": "R5sfnYrCXSFA3kSstdvmDD",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "custom",
+    "limit": 30.0,
+    "reason": "Repeated text limit reached: 30 consecutive turns with no tool call and identical text; limit: 30"
+  },
+  "model_usage": {
+    "epoch/claude-fable-5-2": {
+      "input_tokens": 938,
+      "output_tokens": 2858867,
+      "total_tokens": 67508890,
+      "input_tokens_cache_write": 10822938,
+      "input_tokens_cache_read": 53826147,
+      "reasoning_tokens": 2398982,
+      "total_cost": 291.69599174999985
+    }
+  },
+  "oeis_id": null
+}

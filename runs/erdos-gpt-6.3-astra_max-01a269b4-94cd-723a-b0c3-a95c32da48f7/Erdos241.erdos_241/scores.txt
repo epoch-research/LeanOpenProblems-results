@@ -1,0 +1,28 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (113s)
+  warning: run/Challenge.lean:44:8: declaration uses `sorry`
+  warning: run/Challenge.lean:56:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos241.erdos_241, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8918] Built Submission.Packing (3.8s)
+  ✔ [8909/8918] Built Submission.Boundary (4.0s)
+  ✔ [8910/8918] Built Submission.Kernel (6.7s)
+  ✔ [8911/8918] Built Submission.PrimePowers (3.3s)
+  ✔ [8912/8918] Built Submission.Bose (3.4s)
+  ✔ [8913/8918] Built Submission.Shifts (4.1s)
+  ✔ [8914/8918] Built Submission.PairFourier (3.4s)
+  ✔ [8915/8918] Built Submission.Dilations (4.2s)
+  ✔ [8916/8918] Built Submission.Tangent (35s)
+  ✔ [8917/8918] Built Submission.Moment (3.5s)
+  ⚠ [8918/8918] Built Submission.Spec (4.4s)
+  warning: Submission/Spec.lean:237:8: declaration uses `sorry`
+  warning: Submission/Spec.lean:249:8: declaration uses `sorry`
+  Build completed successfully (8918 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos241.erdos_241, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  
+  uncaught exception: Illegal axiom detected: 'sorryAx'
+

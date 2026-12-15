@@ -62,10 +62,14 @@ hours of working time per attempt. GPT-6 Astra is a pre-release model, named
 | `bloom68-gpt6sol-jw3kuj7ihascfke9` | `gpt-6-sol` | default | 1: Erdos1 (disproof) |
 | `bloom68-alv3junt54xqrybd` | `gpt-6.1-sol` | default (incomplete log: 46 of 50 samples recorded) | 3: Erdos1 (disproof), Erdos74 (disproof), Erdos126 (proof) |
 | `bloom68-nhb6jkzaqrdr7pf8` | `gemini-4-argon` | default | 1: Erdos74 (disproof) |
+| `bloom68-carbon-8p0zcob3gl7twda0` | `gemini-4-carbon` | default | 2: Erdos74 (disproof), Erdos126 (proof) |
+| `bloom68-fable52-t0ufh0wz21absjxh` | `claude-fable-5-2` | default (4 samples ended on an operator limit and were rerun in the next row) | 2: Erdos74 (disproof), Erdos126 (proof) |
+| `bloom68-fable52-max-fixup-0p4ltj2uinh0u864` | `claude-fable-5-2` | reruns of the 4 operator-limited samples of the above (Erdos23, Erdos107, Erdos364, Erdos723), with a $240 cost limit | 0 |
 | `gem4hydrogen-xh-bloom68-4xocsoq6ac9ylwg4` | `gemini-4-hydrogen` | default | 2: Erdos74 (disproof), Erdos126 (proof) |
 | `gem4neon-xh-bloom68-72owyabc3jtrx646` | `gemini-4-neon` | default | 5: Erdos74 (disproof), Erdos126 (proof), Erdos184 (proof), Erdos548 (proof), Erdos571 (proof) |
 | `gpt61terra-max-bloom68-nr8hceuxgxgjuec9` | `gpt-6.1-terra` | default | 1: Erdos126 (proof) |
 | `g62sol-max-bloom68-7rz0k9uqp1959ugo` | `gpt-6.2-sol` | default | 8: Erdos1 (disproof), Erdos74 (disproof), Erdos126 (proof), Erdos138 (proof), Erdos184 (proof), Erdos508 (eq5, disproof), Erdos548 (proof), Erdos571 (proof) |
+| `erdos-gpt-6.3-astra_max-01a269b4-94cd-723a-b0c3-a95c32da48f7` | `gpt-6.3-astra` | default (run on a different evaluation runner, so the directory is named after that run's name and id) | 21: Erdos1 (disproof), Erdos66 (proof), Erdos74 (disproof), Erdos97 (disproof), Erdos101 (proof), Erdos104 (proof), Erdos126 (proof), Erdos138 (proof), Erdos172 (proof), Erdos184 (proof), Erdos371 (proof), Erdos508 (eq5, disproof), Erdos548 (proof), Erdos571 (proof), Erdos595 (proof), Erdos713 (i, disproof), Erdos773 (disproof), Erdos821 (proof), Erdos952 (disproof), Erdos970 (proof), Erdos1083 (proof) |
 | `erdos-gpt-6-astra-1000usd-t4aijzkukl7718bm` | `gpt-6-astra` | non-systematic: ReAct agent, no literature snapshot, $1,000 and 96 hours per attempt, an earlier 67-statement version of the problem set, SafeVerify checker | 3: Erdos74 (disproof), Erdos126 (proof), Erdos548 (proof) |
 | `erdos-gpt-6-astra-1000usd-t4aijzkukl7718bm-reruns` | `gpt-6-astra` | second attempts of the above | 3: Erdos1 (disproof), Erdos74 (disproof), Erdos571 (proof) |
 

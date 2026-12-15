@@ -1,0 +1,24 @@
+{
+  "id": "Erdos508.HadwigerNelsonProblem.eq6",
+  "epoch": 1,
+  "uuid": "B2FHMAgcXGfU7aR6t7jUiG",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "custom",
+    "limit": 30.0,
+    "reason": "Repeated text limit reached: 30 consecutive turns with no tool call and identical text; limit: 30"
+  },
+  "model_usage": {
+    "epoch/claude-fable-5-2": {
+      "input_tokens": 802,
+      "output_tokens": 1660275,
+      "total_tokens": 61922811,
+      "input_tokens_cache_write": 4865337,
+      "input_tokens_cache_read": 55396397,
+      "reasoning_tokens": 1472170,
+      "total_cost": 157.68758175000005
+    }
+  },
+  "oeis_id": null
+}

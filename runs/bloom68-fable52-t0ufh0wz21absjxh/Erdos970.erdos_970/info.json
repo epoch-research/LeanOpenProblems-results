@@ -1,0 +1,24 @@
+{
+  "id": "Erdos970.erdos_970",
+  "epoch": 1,
+  "uuid": "iP6E4TRmmi5EAkTdTcSwHc",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "custom",
+    "limit": 100.0,
+    "reason": "Unproductive loop limit reached: 100 consecutive turns without a tool call other than resources; limit: 100"
+  },
+  "model_usage": {
+    "epoch/claude-fable-5-2": {
+      "input_tokens": 1472,
+      "output_tokens": 3183565,
+      "total_tokens": 89470741,
+      "input_tokens_cache_write": 9113186,
+      "input_tokens_cache_read": 77172518,
+      "reasoning_tokens": 2865193,
+      "total_cost": 292.40092449999986
+    }
+  },
+  "oeis_id": null
+}

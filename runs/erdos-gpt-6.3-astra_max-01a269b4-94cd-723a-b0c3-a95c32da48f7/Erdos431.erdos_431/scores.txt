@@ -1,0 +1,59 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (105s)
+  warning: run/Challenge.lean:15:8: declaration uses `sorry`
+  warning: run/Challenge.lean:22:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos431.erdos_431, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8949] Built Submission.Reduction (2.4s)
+  ✔ [8909/8949] Built Submission.LargerSieve (2.2s)
+  ✔ [8910/8949] Built Submission.PrimeWeights (1.0s)
+  ✔ [8911/8949] Built Submission.Balance (2.1s)
+  ✔ [8912/8949] Built Submission.Centered (1.8s)
+  ✔ [8913/8949] Built Submission.Packets (2.2s)
+  ✔ [8914/8949] Built Submission.Discrete (2.6s)
+  ✔ [8915/8949] Built Submission.LargeSieve (2.0s)
+  ✔ [8916/8949] Built Submission.SieveMass (2.3s)
+  ✔ [8917/8949] Built Submission.DoubleSieve (2.4s)
+  ✔ [8918/8949] Built Submission.Sections (2.0s)
+  ✔ [8919/8949] Built Submission.Penalty (3.2s)
+  ✔ [8920/8949] Built Submission.Gain (2.3s)
+  ✔ [8921/8949] Built Submission.Uniform (2.1s)
+  ✔ [8922/8949] Built Submission.Critical (2.2s)
+  ✔ [8923/8949] Built Submission.Rectangles (2.5s)
+  ✔ [8924/8949] Built Submission.Walsh (2.3s)
+  ✔ [8925/8949] Built Submission.Periods (2.5s)
+  ✔ [8926/8949] Built Submission.Vertical (2.3s)
+  ✔ [8927/8949] Built Submission.ShiftBound (2.9s)
+  ✔ [8928/8949] Built Submission.Elimination (2.5s)
+  ✔ [8929/8949] Built Submission.Samples (2.9s)
+  ✔ [8930/8949] Built Submission.Pairing (2.5s)
+  ✔ [8931/8949] Built Submission.Iteration (2.3s)
+  ✔ [8932/8949] Built Submission.ShiftSieve (3.8s)
+  ✔ [8933/8949] Built Submission.Descent (2.1s)
+  ✔ [8934/8949] Built Submission.Transfer (2.3s)
+  ✔ [8935/8949] Built Submission.Reciprocals (1.0s)
+  ✔ [8936/8949] Built Submission.Multiplier (2.4s)
+  ✔ [8937/8949] Built Submission.PrimeCube (2.3s)
+  ✔ [8938/8949] Built Submission.ThirdMoment (2.4s)
+  ✔ [8939/8949] Built Submission.Chaos (2.4s)
+  ✔ [8940/8949] Built Submission.Restriction (2.0s)
+  ✔ [8941/8949] Built Submission.SignMoment (2.4s)
+  ✔ [8942/8949] Built Submission.Masks (2.3s)
+  ✔ [8943/8949] Built Submission.Envelope (2.6s)
+  ✔ [8944/8949] Built Submission.Symbol (2.1s)
+  ✔ [8945/8949] Built Submission.Criterion (2.0s)
+  ✔ [8946/8949] Built Submission.Arcs (2.3s)
+  ✔ [8947/8949] Built Submission.Compression (2.5s)
+  ✔ [8948/8949] Built Submission.ArcCorrelations (2.1s)
+  ⚠ [8949/8949] Built Submission.Spec (3.9s)
+  warning: Submission/Spec.lean:16:8: declaration uses `sorry`
+  warning: Submission/Spec.lean:23:8: declaration uses `sorry`
+  Build completed successfully (8949 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos431.erdos_431, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  
+  uncaught exception: Illegal axiom detected: 'sorryAx'
+

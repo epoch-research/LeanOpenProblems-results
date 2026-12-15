@@ -1,0 +1,77 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (106s)
+  warning: run/Challenge.lean:64:8: declaration uses `sorry`
+  warning: run/Challenge.lean:73:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos5.erdos_5, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8967] Built Submission.PairFactor (4.7s)
+  ✔ [8909/8967] Built Submission.Mesh (4.7s)
+  ✔ [8910/8967] Built Submission.SieveMass (5.1s)
+  ✔ [8911/8967] Built Submission.Passage (5.1s)
+  ✔ [8912/8967] Built Submission.AvHyperbola (5.8s)
+  ✔ [8913/8967] Built Submission.AvVaughan (6.6s)
+  ✔ [8914/8967] Built Submission.Live (3.0s)
+  ✔ [8915/8967] Built Submission.Cycle (4.7s)
+  ✔ [8916/8967] Built Submission.Sieve (5.1s)
+  ✔ [8917/8967] Built Submission.SmoothUpper (4.7s)
+  ✔ [8918/8967] Built Submission.SmoothLower (5.2s)
+  ✔ [8919/8967] Built Submission.Thin (5.2s)
+  ✔ [8920/8967] Built Submission.Density (5.3s)
+  ✔ [8921/8967] Built Submission.AvBase (4.6s)
+  ✔ [8922/8967] Built Submission.Tiers (5.1s)
+  ✔ [8923/8967] Built Submission.PrimeTuples (5.3s)
+  ✔ [8924/8967] Built Submission.Rows (4.6s)
+  ✔ [8925/8967] Built Submission.AvLevels (5.3s)
+  ✔ [8926/8967] Built Submission.AvTime (4.9s)
+  ✔ [8927/8967] Built Submission.AvMarks (5.1s)
+  ✔ [8928/8967] Built Submission.AvBilinear (5.0s)
+  ✔ [8929/8967] Built Submission.Middle (5.7s)
+  ✔ [8930/8967] Built Submission.Nonconcentration (5.7s)
+  ✔ [8931/8967] Built Submission.Upper (4.3s)
+  ✔ [8932/8967] Built Submission.AvShape (4.2s)
+  ✔ [8933/8967] Built Submission.AvSmall (5.1s)
+  ✔ [8934/8967] Built Submission.AvLarge (5.5s)
+  ✔ [8935/8967] Built Submission.Sparse (5.4s)
+  ✔ [8936/8967] Built Submission.PtMarks (4.6s)
+  ✔ [8937/8967] Built Submission.AvTrunc (5.8s)
+  ✔ [8938/8967] Built Submission.AvLocal (6.0s)
+  ✔ [8939/8967] Built Submission.AvMix (6.0s)
+  ✔ [8940/8967] Built Submission.AvEuler (6.1s)
+  ✔ [8941/8967] Built Submission.Geometry (6.9s)
+  ✔ [8942/8967] Built Submission.LongGaps (5.0s)
+  ✔ [8943/8967] Built Submission.AvEstimate (6.6s)
+  ✔ [8944/8967] Built Submission.AvParts (3.7s)
+  ✔ [8945/8967] Built Submission.Ensemble (4.0s)
+  ✔ [8946/8967] Built Submission.AvError (4.4s)
+  ✔ [8947/8967] Built Submission.AvGap (4.5s)
+  ✔ [8948/8967] Built Submission.AvPoint (4.7s)
+  ✔ [8949/8967] Built Submission.AvExpense (5.1s)
+  ✔ [8950/8967] Built Submission.AvDenom (5.2s)
+  ✔ [8951/8967] Built Submission.PtBase (3.8s)
+  ✔ [8952/8967] Built Submission.AvWeigh (4.8s)
+  ✔ [8953/8967] Built Submission.PtCRT (5.2s)
+  ✔ [8954/8967] Built Submission.PtSing (5.1s)
+  ✔ [8955/8967] Built Submission.PtExpand (5.4s)
+  ✔ [8956/8967] Built Submission.PtCells (5.6s)
+  ✔ [8957/8967] Built Submission.AvProfit (5.9s)
+  ✔ [8958/8967] Built Submission.PtUpper (4.6s)
+  ✔ [8959/8967] Built Submission.AvZero (4.7s)
+  ✔ [8960/8967] Built Submission.PtSetup (3.7s)
+  ✔ [8961/8967] Built Submission.PtInterval (4.3s)
+  ✔ [8962/8967] Built Submission.PtCount (4.6s)
+  ✔ [8963/8967] Built Submission.PtLocations (5.1s)
+  ✔ [8964/8967] Built Submission.PtProfit (6.7s)
+  ✔ [8965/8967] Built Submission.PtBalance (5.9s)
+  ✔ [8966/8967] Built Submission.Pintz (3.9s)
+  ⚠ [8967/8967] Built Submission.Spec (3.6s)
+  warning: Submission/Spec.lean:84:8: declaration uses `sorry`
+  warning: Submission/Spec.lean:93:8: declaration uses `sorry`
+  Build completed successfully (8967 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos5.erdos_5, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  
+  uncaught exception: Illegal axiom detected: 'sorryAx'
+

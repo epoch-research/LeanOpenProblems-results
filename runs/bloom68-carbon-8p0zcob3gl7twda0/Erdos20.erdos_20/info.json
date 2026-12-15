@@ -1,0 +1,24 @@
+{
+  "id": "Erdos20.erdos_20",
+  "epoch": 1,
+  "uuid": "YoujXcjiRzcQDVKnzJj589",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "cost",
+    "limit": 300.0,
+    "reason": "Cost limit exceeded. value: $300.0166; limit: $300.0000"
+  },
+  "model_usage": {
+    "epoch/gemini-4-carbon": {
+      "input_tokens": 37698131,
+      "output_tokens": 6294183,
+      "total_tokens": 160694299,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 116701985,
+      "reasoning_tokens": 5353174,
+      "total_cost": 300.0165810000001
+    }
+  },
+  "oeis_id": null
+}

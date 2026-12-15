@@ -1,0 +1,83 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (3.4s)
+  warning: run/Challenge.lean:26:8: declaration uses `sorry`
+  warning: run/Challenge.lean:32:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos508.HadwigerNelsonProblem.eq5.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8973] Built Submission.Bound (3.2s)
+  ✔ [8909/8973] Built Submission.Represent (3.8s)
+  ✔ [8910/8973] Built Submission.RegCircle (4.2s)
+  ✔ [8911/8973] Built Submission.Harmonic (5.1s)
+  ✔ [8912/8973] Built Submission.TopoCut (3.9s)
+  ✔ [8913/8973] Built Submission.TopoGrid (4.3s)
+  ✔ [8914/8973] Built Submission.Angle (4.4s)
+  ✔ [8915/8973] Built Submission.RegOpen (4.1s)
+  ✔ [8916/8973] Built Submission.Cyc (5.1s)
+  ✔ [8917/8973] Built Submission.Model (4.0s)
+  ✔ [8918/8973] Built Submission.Means (4.0s)
+  ✔ [8919/8973] Built Submission.Prediction (4.3s)
+  ✔ [8920/8973] Built Submission.FieldRotations (6.9s)
+  ✔ [8921/8973] Built Submission.TopoFlux (5.0s)
+  ✔ [8922/8973] Built Submission.Paint (4.9s)
+  ✔ [8923/8973] Built Submission.RegPalette (5.0s)
+  ✔ [8924/8973] Built Submission.Rate (5.7s)
+  ✔ [8925/8973] Built Submission.Stationary (6.3s)
+  ✔ [8926/8973] Built Submission.MeanCenter (6.3s)
+  ✔ [8927/8973] Built Submission.Window (6.6s)
+  ✔ [8928/8973] Built Submission.LiftStep (6.4s)
+  ✔ [8929/8973] Built Submission.WindowsGrowth (6.8s)
+  ✔ [8930/8973] Built Submission.Modes (7.2s)
+  ✔ [8931/8973] Built Submission.AntiConcentration (7.0s)
+  ✔ [8932/8973] Built Submission.GaussAverage (8.5s)
+  ✔ [8933/8973] Built Submission.TopoLocal (5.5s)
+  ✔ [8934/8973] Built Submission.Transfer (6.3s)
+  ✔ [8935/8973] Built Submission.FlatJoining (6.3s)
+  ✔ [8936/8973] Built Submission.SpanSuccess (6.8s)
+  ✔ [8937/8973] Built Submission.Arc (6.4s)
+  ✔ [8938/8973] Built Submission.RegFreeze (5.0s)
+  ✔ [8939/8973] Built Submission.Books (5.2s)
+  ✔ [8940/8973] Built Submission.PredictionBlock (4.0s)
+  ✔ [8941/8973] Built Submission.Spectrum (5.6s)
+  ✔ [8942/8973] Built Submission.TopoSupport (4.3s)
+  ✔ [8943/8973] Built Submission.TopoWitness (4.5s)
+  ✔ [8944/8973] Built Submission.Trace (3.6s)
+  ✔ [8945/8973] Built Submission.ModeLimit (6.2s)
+  ✔ [8946/8973] Built Submission.Collision (5.0s)
+  ✔ [8947/8973] Built Submission.Regularize (3.0s)
+  ✔ [8948/8973] Built Submission.CheapRules (4.3s)
+  ✔ [8949/8973] Built Submission.RateBlocks (4.8s)
+  ✔ [8950/8973] Built Submission.Topology (3.6s)
+  ✔ [8951/8973] Built Submission.Binary (4.5s)
+  ✔ [8952/8973] Built Submission.Clash (4.7s)
+  ✔ [8953/8973] Built Submission.Dichotomy (5.2s)
+  ✔ [8954/8973] Built Submission.RateLimit (3.7s)
+  ✔ [8955/8973] Built Submission.Rarity (3.5s)
+  ✔ [8956/8973] Built Submission.Rigidity (3.6s)
+  ✔ [8957/8973] Built Submission.Wire (4.1s)
+  ✔ [8958/8973] Built Submission.Projected (3.7s)
+  ✔ [8959/8973] Built Submission.Qdefs (3.2s)
+  ✔ [8960/8973] Built Submission.Triangle (3.9s)
+  ✔ [8961/8973] Built Submission.Pentagon (4.0s)
+  ✔ [8962/8973] Built Submission.Picture (3.9s)
+  ✔ [8963/8973] Built Submission.QSystem (3.5s)
+  ✔ [8964/8973] Built Submission.Lock (3.6s)
+  ✔ [8965/8973] Built Submission.Swap (3.8s)
+  ✔ [8966/8973] Built Submission.QIntCore (3.8s)
+  ✔ [8967/8973] Built Submission.QIntOrder (3.6s)
+  ✔ [8968/8973] Built Submission.QBand (7.5s)
+  ✔ [8969/8973] Built Submission.QInterval (3.9s)
+  ✔ [8970/8973] Built Submission.Square (4.9s)
+  ✔ [8971/8973] Built Submission.Obstruction (3.3s)
+  ✔ [8972/8973] Built Submission.Extract (4.3s)
+  ⚠ [8973/8973] Built Submission.Spec (3.5s)
+  warning: Submission/Spec.lean:27:8: declaration uses `sorry`
+  Build completed successfully (8973 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos508.HadwigerNelsonProblem.eq5.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+
