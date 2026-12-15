@@ -1,0 +1,568 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (3.3s)
+  warning: run/Challenge.lean:29:8: declaration uses `sorry`
+  warning: run/Challenge.lean:39:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos713.erdos_713.parts.i.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/9003] Built Submission.Pattern (4.1s)
+  ⚠ [8909/9003] Built Submission.RainbowMoments (4.6s)
+  warning: Submission/RainbowMoments.lean:8:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8910/9003] Built Submission.RoundFrame (4.6s)
+  warning: Submission/RoundFrame.lean:12:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8911/9003] Built Submission.Cap (5.2s)
+  warning: Submission/Cap.lean:4:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8912/9003] Built Submission.PadDef (3.6s)
+  warning: Submission/PadDef.lean:8:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8913/9003] Built Submission.Polar (4.1s)
+  warning: Submission/Polar.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8914/9003] Built Submission.RoundNet (3.8s)
+  warning: Submission/RoundNet.lean:12:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8915/9003] Built Submission.Graph (4.3s)
+  warning: Submission/Graph.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8916/9003] Built Submission.RainbowWords (4.1s)
+  warning: Submission/RainbowWords.lean:9:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8917/9003] Built Submission.Host (3.6s)
+  warning: Submission/Host.lean:10:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8918/9003] Built Submission.Round (3.9s)
+  warning: Submission/Round.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8919/9003] Built Submission.Rainbow (3.9s)
+  warning: Submission/Rainbow.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8920/9003] Built Submission.Detour (4.8s)
+  warning: Submission/Detour.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8921/9003] Built Submission.World (3.4s)
+  warning: Submission/World.lean:17:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8922/9003] Built Submission.MixDef (3.2s)
+  warning: Submission/MixDef.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8923/9003] Built Submission.Cover (4.1s)
+  warning: Submission/Cover.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8924/9003] Built Submission.WingDef (3.8s)
+  warning: Submission/WingDef.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8925/9003] Built Submission.Tower (3.9s)
+  warning: Submission/Tower.lean:10:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8926/9003] Built Submission.PlaneDef (3.9s)
+  warning: Submission/PlaneDef.lean:8:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8927/9003] Built Submission.Mix (4.8s)
+  warning: Submission/Mix.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8928/9003] Built Submission.Calculus (4.9s)
+  warning: Submission/Calculus.lean:11:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ✔ [8929/9003] Built Submission.Segment (5.2s)
+  ⚠ [8930/9003] Built Submission.Comm (5.7s)
+  warning: Submission/Comm.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ✔ [8931/9003] Built Submission.Play (4.6s)
+  ⚠ [8932/9003] Built Submission.Stages (4.7s)
+  warning: Submission/Stages.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8933/9003] Built Submission.Cell (5.3s)
+  warning: Submission/Cell.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8934/9003] Built Submission.Tree (5.8s)
+  warning: Submission/Tree.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8935/9003] Built Submission.Flat (4.0s)
+  warning: Submission/Flat.lean:11:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8936/9003] Built Submission.TestDef (6.0s)
+  warning: Submission/TestDef.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8937/9003] Built Submission.Scatter (4.8s)
+  warning: Submission/Scatter.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8938/9003] Built Submission.Trim (6.0s)
+  warning: Submission/Trim.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8939/9003] Built Submission.CopyRoom (5.7s)
+  warning: Submission/CopyRoom.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8940/9003] Built Submission.Knows (5.7s)
+  warning: Submission/Knows.lean:11:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8941/9003] Built Submission.Resample (5.9s)
+  warning: Submission/Resample.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8942/9003] Built Submission.Chart (6.9s)
+  warning: Submission/Chart.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8943/9003] Built Submission.BasicRare (6.4s)
+  warning: Submission/BasicRare.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ✔ [8944/9003] Built Submission.Budget (4.7s)
+  ⚠ [8945/9003] Built Submission.Guards (4.0s)
+  warning: Submission/Guards.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8946/9003] Built Submission.Generic (4.1s)
+  warning: Submission/Generic.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8947/9003] Built Submission.Chain (4.4s)
+  warning: Submission/Chain.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ✔ [8948/9003] Built Submission.Realize (5.9s)
+  ⚠ [8949/9003] Built Submission.Canvas (3.0s)
+  warning: Submission/Canvas.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8950/9003] Built Submission.Transfer (4.9s)
+  warning: Submission/Transfer.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8951/9003] Built Submission.Route (4.4s)
+  warning: Submission/Route.lean:11:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8952/9003] Built Submission.Sound (7.3s)
+  warning: Submission/Sound.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8953/9003] Built Submission.Rank (3.9s)
+  warning: Submission/Rank.lean:9:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8954/9003] Built Submission.RouteOps (4.0s)
+  warning: Submission/RouteOps.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8955/9003] Built Submission.Loose (4.2s)
+  warning: Submission/Loose.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8956/9003] Built Submission.RouteCut (4.2s)
+  warning: Submission/RouteCut.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8957/9003] Built Submission.RayTile (4.6s)
+  warning: Submission/RayTile.lean:8:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8958/9003] Built Submission.Rectangle (5.1s)
+  warning: Submission/Rectangle.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8959/9003] Built Submission.Motion (5.7s)
+  warning: Submission/Motion.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8960/9003] Built Submission.Barrier (4.8s)
+  warning: Submission/Barrier.lean:24:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8961/9003] Built Submission.Extend (3.8s)
+  warning: Submission/Extend.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8962/9003] Built Submission.Tracks (4.2s)
+  warning: Submission/Tracks.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8963/9003] Built Submission.Rows (4.4s)
+  warning: Submission/Rows.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8964/9003] Built Submission.Stroke (3.5s)
+  warning: Submission/Stroke.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8965/9003] Built Submission.Select (4.2s)
+  warning: Submission/Select.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8966/9003] Built Submission.Small (3.7s)
+  warning: Submission/Small.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8967/9003] Built Submission.Mass (4.1s)
+  warning: Submission/Mass.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8968/9003] Built Submission.Grid (4.8s)
+  warning: Submission/Grid.lean:8:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8969/9003] Built Submission.Grow (5.1s)
+  warning: Submission/Grow.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8970/9003] Built Submission.Pivot (5.4s)
+  warning: Submission/Pivot.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8971/9003] Built Submission.Latent (5.6s)
+  warning: Submission/Latent.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8972/9003] Built Submission.Trace (5.3s)
+  warning: Submission/Trace.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  warning: Submission/Trace.lean:119:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8973/9003] Built Submission.TrackCut (5.8s)
+  warning: Submission/TrackCut.lean:12:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8974/9003] Built Submission.Hinge (5.6s)
+  warning: Submission/Hinge.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8975/9003] Built Submission.Cross (6.3s)
+  warning: Submission/Cross.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8976/9003] Built Submission.Skolem (4.7s)
+  warning: Submission/Skolem.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8977/9003] Built Submission.Replicate (4.8s)
+  warning: Submission/Replicate.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8978/9003] Built Submission.Restrict (4.7s)
+  warning: Submission/Restrict.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8979/9003] Built Submission.Switch (3.8s)
+  warning: Submission/Switch.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8980/9003] Built Submission.Wings (4.2s)
+  warning: Submission/Wings.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8981/9003] Built Submission.Paired (4.5s)
+  warning: Submission/Paired.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8982/9003] Built Submission.Wire (4.5s)
+  warning: Submission/Wire.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8983/9003] Built Submission.Density (4.5s)
+  warning: Submission/Density.lean:19:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8984/9003] Built Submission.Model (3.6s)
+  warning: Submission/Model.lean:19:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8985/9003] Built Submission.Echo (3.9s)
+  warning: Submission/Echo.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8986/9003] Built Submission.Stage (3.8s)
+  warning: Submission/Stage.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8987/9003] Built Submission.Guide (4.3s)
+  warning: Submission/Guide.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8988/9003] Built Submission.Balance (4.1s)
+  warning: Submission/Balance.lean:12:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8989/9003] Built Submission.Window (3.7s)
+  warning: Submission/Window.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8990/9003] Built Submission.Pentagon (8.1s)
+  warning: Submission/Pentagon.lean:8:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8991/9003] Built Submission.Side (3.8s)
+  warning: Submission/Side.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8992/9003] Built Submission.Wedge (4.9s)
+  warning: Submission/Wedge.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8993/9003] Built Submission.Reshoot (3.7s)
+  warning: Submission/Reshoot.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8994/9003] Built Submission.Peel (4.1s)
+  warning: Submission/Peel.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8995/9003] Built Submission.Unmarked (3.8s)
+  warning: Submission/Unmarked.lean:11:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8996/9003] Built Submission.Marked (3.9s)
+  warning: Submission/Marked.lean:12:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8997/9003] Built Submission.Long (4.4s)
+  warning: Submission/Long.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8998/9003] Built Submission.Sharp (3.1s)
+  warning: Submission/Sharp.lean:9:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8999/9003] Built Submission.Seed (3.8s)
+  warning: Submission/Seed.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [9000/9003] Built Submission.RayData (4.6s)
+  warning: Submission/RayData.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [9001/9003] Built Submission.Extract (3.2s)
+  warning: Submission/Extract.lean:7:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [9002/9003] Built Submission.Finale (3.3s)
+  warning: Submission/Finale.lean:18:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [9003/9003] Built Submission.Spec (3.4s)
+  warning: Submission/Spec.lean:31:8: declaration uses `sorry`
+  Build completed successfully (9003 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos713.erdos_713.parts.i.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

@@ -1,0 +1,32 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (3.7s)
+  warning: run/Challenge.lean:46:8: declaration uses `sorry`
+  warning: run/Challenge.lean:51:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos138.erdos_138, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8922] Built Submission.Torus (3.0s)
+  ✔ [8909/8922] Built Submission.Sparse (4.5s)
+  ✔ [8910/8922] Built Submission.Grid (4.6s)
+  ✔ [8911/8922] Built Submission.Balance (4.7s)
+  ✔ [8912/8922] Built Submission.Scales (4.7s)
+  ✔ [8913/8922] Built Submission.Approx (4.3s)
+  ✔ [8914/8922] Built Submission.Labels (3.9s)
+  ✔ [8915/8922] Built Submission.Curvature (4.8s)
+  ✔ [8916/8922] Built Submission.Macro (4.4s)
+  ✔ [8917/8922] Built Submission.Perturb (4.2s)
+  ✔ [8918/8922] Built Submission.Micro (4.6s)
+  ✔ [8919/8922] Built Submission.Separation (4.3s)
+  ✔ [8920/8922] Built Submission.Coloring (3.8s)
+  ✔ [8921/8922] Built Submission.Arithmetic (3.7s)
+  ⚠ [8922/8922] Built Submission.Spec (3.8s)
+  warning: Submission/Spec.lean:66:8: declaration uses `sorry`
+  Build completed successfully (8922 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos138.erdos_138, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

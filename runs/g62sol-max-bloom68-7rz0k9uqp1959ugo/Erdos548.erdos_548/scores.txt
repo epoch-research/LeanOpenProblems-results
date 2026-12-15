@@ -1,0 +1,42 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (4.3s)
+  warning: run/Challenge.lean:30:8: declaration uses `sorry`
+  warning: run/Challenge.lean:37:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos548.erdos_548, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ⚠ [8908/8912] Built Submission.PermutationBudget.Rank (1.8s)
+  warning: Submission/PermutationBudget/Rank.lean:36:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8909/8912] Built Submission.PermutationBudget.Marker (1.8s)
+  warning: Submission/PermutationBudget/Marker.lean:11:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8910/8912] Built Submission.PermutationBudget.Budget (1.0s)
+  warning: Submission/PermutationBudget/Budget.lean:12:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8911/8912] Built Submission.PermutationBudget.Tree (2.0s)
+  warning: Submission/PermutationBudget/Tree.lean:14:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ⚠ [8912/8912] Built Submission.Spec (3.5s)
+  warning: Submission/Spec.lean:53:8: declaration uses `sorry`
+  Build completed successfully (8912 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos548.erdos_548, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

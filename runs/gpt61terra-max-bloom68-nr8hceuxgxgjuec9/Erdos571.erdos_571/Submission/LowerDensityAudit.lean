@@ -1,0 +1,37 @@
+import Submission.LowerDensityExamples
+
+/-!
+# Axiom audit for the finite-field density and its consequences
+
+All of these declarations are kernel-checked. The downstream rooted-power
+consequences use the existing non-effective integral certificate; none uses
+or proves a matching graph upper bound.
+-/
+
+#print axioms E571LowerInterpolation.evalFamily_zero_card
+#print axioms E571LowerDensity.coefficient_vanishing_card
+#print axioms E571LowerDensity.single_indicator_sum
+#print axioms E571LowerDensity.pair_indicator_sum
+#print axioms E571LowerDensity.pairwise_indicator_centered_second_moment
+#print axioms E571LowerDensity.low_edge_count_bound
+#print axioms E571LowerDensity.exists_good_dense_of_pairwise
+#print axioms E571LowerCertificate.finiteField_zero_assignment_fraction_le
+#print axioms E571LowerDensity.exists_integer_nonvanishing_many_vanishing_points
+#print axioms E571LowerDensity.vanishingPoint_card_eq_host_edges
+#print axioms E571LowerDensity.exists_dense_genericHost_avoiding_obstruction
+#print axioms E571LowerDensity.dense_host_outside_finitely_many_characteristics
+#print axioms E571LowerDensity.exists_comparable_prime_above
+#print axioms E571LowerDensity.exists_padded_dense_nonvanishing_host
+#print axioms E571LowerDensity.no_rootedPower_map_of_no_isolated
+#print axioms E571LowerDensity.balanced_dense_generic_host_and_rooted_certificate
+#print axioms E571LowerDensity.balanced_dense_no_rootedPower_all_n
+#print axioms E571LowerDensity.balanced_dense_uniform_root_fibres_all_n
+#print axioms E571LowerDensity.standardPowerGraph_isOverlapUnion
+#print axioms E571LowerDensity.standardPowerGraph_bipartite
+#print axioms E571LowerDensity.balanced_power_extremal_lower_note_degree
+#print axioms E571LowerDensity.canonical_tree_power_lower
+#print axioms E571LowerDensity.rational_bipartite_extremal_lower_closed
+#print axioms E571LowerDensityExamples.f2_single_event
+#print axioms E571LowerDensityExamples.f2_pair_event
+#print axioms E571LowerDensityExamples.f7_nonconstant_obstruction_dense
+#print axioms E571LowerDensityExamples.canonical_four_thirds_lower

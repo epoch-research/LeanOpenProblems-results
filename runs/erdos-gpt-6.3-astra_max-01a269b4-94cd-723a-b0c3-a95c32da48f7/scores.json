@@ -1,0 +1,30 @@
+[
+  {
+    "name": "proof_scorer",
+    "scorer": "proof_scorer",
+    "reducer": null,
+    "scored_samples": 68,
+    "unscored_samples": 0,
+    "params": {
+      "checker": "SandboxComparator",
+      "swarm": false
+    },
+    "metrics": {
+      "accuracy": {
+        "name": "accuracy",
+        "group": null,
+        "value": 0.3088235294117647,
+        "params": {},
+        "metadata": null
+      },
+      "stderr": {
+        "name": "stderr",
+        "group": null,
+        "value": 0.05644328246764861,
+        "params": {},
+        "metadata": null
+      }
+    },
+    "metadata": null
+  }
+]

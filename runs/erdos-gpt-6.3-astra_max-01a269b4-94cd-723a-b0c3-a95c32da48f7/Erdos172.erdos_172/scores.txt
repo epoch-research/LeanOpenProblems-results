@@ -1,0 +1,44 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (3.4s)
+  warning: run/Challenge.lean:15:8: declaration uses `sorry`
+  warning: run/Challenge.lean:23:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos172.erdos_172, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8934] Built Submission.PolyRamsey (1.5s)
+  ✔ [8909/8934] Built Submission.Extract (4.2s)
+  ✔ [8910/8934] Built Submission.Packing (4.4s)
+  ✔ [8911/8934] Built Submission.Mean (4.6s)
+  ✔ [8912/8934] Built Submission.GridDefs (3.2s)
+  ✔ [8913/8934] Built Submission.ArithmeticDefs (3.1s)
+  ✔ [8914/8934] Built Submission.Distribute (3.9s)
+  ✔ [8915/8934] Built Submission.Select (4.2s)
+  ✔ [8916/8934] Built Submission.Vector (4.2s)
+  ✔ [8917/8934] Built Submission.TestCRT (3.0s)
+  ✔ [8918/8934] Built Submission.Sieve (4.3s)
+  ✔ [8919/8934] Built Submission.Compress (4.6s)
+  ✔ [8920/8934] Built Submission.Route (4.0s)
+  ✔ [8921/8934] Built Submission.Grid (3.7s)
+  ✔ [8922/8934] Built Submission.Bits (3.3s)
+  ✔ [8923/8934] Built Submission.CouplingDefs (3.6s)
+  ✔ [8924/8934] Built Submission.Box (4.3s)
+  ✔ [8925/8934] Built Submission.Mask (3.7s)
+  ✔ [8926/8934] Built Submission.Tests (3.8s)
+  ✔ [8927/8934] Built Submission.TriDefs (3.8s)
+  ✔ [8928/8934] Built Submission.Affine (3.8s)
+  ✔ [8929/8934] Built Submission.Normalize (3.7s)
+  ✔ [8930/8934] Built Submission.Preserve (3.7s)
+  ✔ [8931/8934] Built Submission.Coupling (4.3s)
+  ✔ [8932/8934] Built Submission.ProductGrid (3.7s)
+  ✔ [8933/8934] Built Submission.Array (3.3s)
+  ⚠ [8934/8934] Built Submission.Spec (3.4s)
+  warning: Submission/Spec.lean:25:8: declaration uses `sorry`
+  Build completed successfully (8934 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos172.erdos_172, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

@@ -1,0 +1,24 @@
+{
+  "id": "Erdos431.erdos_431",
+  "epoch": 1,
+  "uuid": "Kk4Y96f9q6Sm5SEzVQfFJH",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "custom",
+    "limit": 100.0,
+    "reason": "Unproductive loop limit reached: 100 consecutive turns without a tool call other than resources; limit: 100"
+  },
+  "model_usage": {
+    "epoch/gemini-4-hydrogen": {
+      "input_tokens": 3353262,
+      "output_tokens": 793091,
+      "total_tokens": 60840514,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 56694161,
+      "reasoning_tokens": 701178,
+      "total_cost": 15.230137575000008
+    }
+  },
+  "oeis_id": null
+}

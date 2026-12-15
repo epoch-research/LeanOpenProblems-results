@@ -1,0 +1,68 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (4.4s)
+  warning: run/Challenge.lean:23:8: declaration uses `sorry`
+  warning: run/Challenge.lean:32:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1159.erdos_1159, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ⚠ [8908/8915] Built Submission.Bounds (4.5s)
+  warning: Submission/Bounds.lean:6:56: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+  Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+  For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+  
+  Note: This linter can be disabled with `set_option linter.style.openClassical false`
+  ✔ [8909/8915] Built Submission.OddPrime (4.6s)
+  ✔ [8910/8915] Built Submission.BinarySix (4.8s)
+  ✔ [8911/8915] Built Submission.PowerGraph (4.8s)
+  ⚠ [8912/8915] Built Submission.CharThree (3.8s)
+  warning: Submission/CharThree.lean:29:2: Try this: 
+    letI̵
+  
+  The goal is a proposition, so `let` is preferred over `letI`.
+  The difference between `let` and `letI` is that `letI` inlines the value.
+  But this is not relevant for proofs because of proof irrelevance.
+  
+  Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+  warning: Submission/CharThree.lean:47:2: Try this: 
+    letI̵
+  
+  The goal is a proposition, so `let` is preferred over `letI`.
+  The difference between `let` and `letI` is that `letI` inlines the value.
+  But this is not relevant for proofs because of proof irrelevance.
+  
+  Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+  warning: Submission/CharThree.lean:54:2: Try this: 
+    letI̵
+  
+  The goal is a proposition, so `let` is preferred over `letI`.
+  The difference between `let` and `letI` is that `letI` inlines the value.
+  But this is not relevant for proofs because of proof irrelevance.
+  
+  Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+  warning: Submission/CharThree.lean:52:0: automatically included section variable(s) unused in theorem `Erdos1159.CharThree.field_plane_order`:
+    [CharP K 3]
+  consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+    omit [CharP K 3] in theorem ...
+  
+  Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+  warning: Submission/CharThree.lean:72:2: Try this: 
+    letI̵
+  
+  The goal is a proposition, so `let` is preferred over `letI`.
+  The difference between `let` and `letI` is that `letI` inlines the value.
+  But this is not relevant for proofs because of proof irrelevance.
+  
+  Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+  ✔ [8913/8915] Built Submission.FixedCharacteristic (3.7s)
+  ✔ [8914/8915] Built Submission.BinaryFive (4.4s)
+  ⚠ [8915/8915] Built Submission.Spec (3.4s)
+  warning: Submission/Spec.lean:28:8: declaration uses `sorry`
+  warning: Submission/Spec.lean:37:8: declaration uses `sorry`
+  Build completed successfully (8915 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1159.erdos_1159, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  
+  uncaught exception: Illegal axiom detected: 'sorryAx'
+

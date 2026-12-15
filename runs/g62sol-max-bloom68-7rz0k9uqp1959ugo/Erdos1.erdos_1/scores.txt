@@ -1,0 +1,27 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (4.5s)
+  warning: run/Challenge.lean:29:8: declaration uses `sorry`
+  warning: run/Challenge.lean:43:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8917] Built Submission.Rotor.Core (3.7s)
+  ✔ [8909/8917] Built Submission.Rotor.Heights (3.8s)
+  ✔ [8910/8917] Built Submission.Rotor.Period (4.6s)
+  ✔ [8911/8917] Built Submission.Rotor.Cycle (4.6s)
+  ✔ [8912/8917] Built Submission.Rotor.Compression (4.7s)
+  ✔ [8913/8917] Built Submission.Rotor.Assembly (4.9s)
+  ✔ [8914/8917] Built Submission.Rotor.WordGraph (5.3s)
+  ✔ [8915/8917] Built Submission.Rotor.Flow (5.4s)
+  ✔ [8916/8917] Built Submission.Rotor.Blocks (4.7s)
+  ⚠ [8917/8917] Built Submission.Spec (3.6s)
+  warning: Submission/Spec.lean:31:8: declaration uses `sorry`
+  Build completed successfully (8917 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos1.erdos_1.disproof, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

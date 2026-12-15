@@ -1,0 +1,24 @@
+{
+  "id": "Erdos1003.erdos_1003",
+  "epoch": 1,
+  "uuid": "9nYQYQm4bsKrvs8TVCgeoT",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "cost",
+    "limit": 300.0,
+    "reason": "Cost limit exceeded. value: $300.0361; limit: $300.0000"
+  },
+  "model_usage": {
+    "epoch/gpt-6.3-astra": {
+      "input_tokens": 477339,
+      "output_tokens": 3326778,
+      "total_tokens": 214887231,
+      "input_tokens_cache_write": 8199272,
+      "input_tokens_cache_read": 202883842,
+      "reasoning_tokens": 2469991,
+      "total_cost": 300.0360888
+    }
+  },
+  "oeis_id": null
+}

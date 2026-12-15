@@ -1,0 +1,46 @@
+import Submission.Erdos672FiniteVDW
+import Submission.Erdos672Rank23
+import Submission.Erdos672CubicRankNine
+import Submission.Erdos672FourAPZeroSum
+import Submission.Erdos672MonomialObstruction
+import Submission.Erdos672Birational
+import Submission.Erdos672FiniteField
+import Submission.Erdos672FrobeniusArithmetic
+
+/-! A dependency audit only; no admitted specification values are invoked. -/
+
+#print axioms ExploreAP.erdos_formula_iff
+#print axioms ExploreAP.disproof_iff_formula
+#print axioms ConcordantDescent.erdos672_four_even
+#print axioms Erdos672CubicApplications.positive_three_term_nat_product_not_multiple_three
+#print axioms Erdos672Shortening.witness_reduces_to_prime_exponent
+#print axioms Erdos672Shortening.all_exponents_iff_prime_exponents
+#print axioms Erdos672Shortening.normalized_AP_product_iff
+#print axioms Erdos672Shortening.minimal_witness_no_power_cut
+#print axioms Erdos672ZeroSum.subproduct_power_of_small_row_sums
+#print axioms Erdos672RankZeroSum.hypothetical_power_partition_rank
+#print axioms Erdos672Classes.hypothetical_cubic_rank_lower
+#print axioms Erdos672Classes.hypothetical_square_rank_lower
+#print axioms Erdos672FiniteVDW.finite_vdw
+#print axioms Erdos672FiniteVDW.bounded_rank_reduces_to_multiple_length
+#print axioms Erdos672FiniteVDW.bounded_rank_reduces_to_prime_length
+#print axioms Erdos672FiniteVDW.bounded_rank_excludes_long_cubic
+#print axioms Erdos672FiniteVDW.bounded_rank_excludes_long_square
+#print axioms Erdos672RankSeven.hypothetical_square_rank_at_least_two
+#print axioms Erdos672CubicRankNine.hypothetical_cubic_rank_at_least_two
+#print axioms Erdos672Rank23.sharp22_no_four_AP
+#print axioms Erdos672Rank23.sharp22_no_first_eight
+#print axioms Erdos672Rank23.sharp22_no_second_eight
+#print axioms Erdos672Rank23.normalized_implies_full
+#print axioms Erdos672Rank23.hypothetical_square_rank_at_least_three_of_normalized_lemma
+#print axioms Erdos672FourAPZeroSum.hypothetical_square_rank_at_least_three_of_finite_lemma
+#print axioms Erdos672SparseBlockRows.grouped_eight_second_not_square
+#print axioms Erdos672ReductionObstruction.two_variable_cube_rigid
+#print axioms Erdos672ReductionObstruction.no_new_coprime_degree_powers
+#print axioms Erdos672MonomialObstruction.coprime_root_monomial_criterion
+#print axioms Erdos672Birational.gcd_chart_to_witness
+#print axioms Erdos672Birational.witness_to_gcd_chart
+#print axioms Erdos672Birational.gcd_chart_recover
+#print axioms Erdos672FiniteField.affine_and_infinity_slopes_count
+#print axioms Erdos672FrobeniusArithmetic.fifth_counts_7_extensions
+#print axioms Erdos672FrobeniusArithmetic.frobenius_polynomial_expansion

@@ -1,0 +1,91 @@
+import Submission.Quasipolynomial970
+import Mathlib.Util.AssertNoSorry
+
+/-!
+# Transitive dependency audit for the quasipolynomial Jacobsthal bound
+
+Every public declaration in the new files is checked.  Only `propext`,
+`Classical.choice`, and `Quot.sound` are allowed; in particular no
+sorry-backed conjecture, `sorryAx`, or other added axiom can occur in the
+transitive closure.  The main results additionally use `assert_no_sorry`.
+-/
+
+open Lean Elab Command
+
+elab "assert_quasi_standard_axioms " n:ident : command => do
+  let name ← liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axioms ← Lean.collectAxioms name
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for ax in axioms do
+    unless allowed.contains ax do
+      throwError "{n} depends on nonstandard axiom {ax}"
+
+-- Submission/QuasiSieve970.lean
+assert_quasi_standard_axioms Erdos970Quasi.smallSubsets
+assert_quasi_standard_axioms Erdos970Quasi.smallSubsets_alternating
+assert_quasi_standard_axioms Erdos970Quasi.odd_bonferroni
+assert_quasi_standard_axioms Erdos970Quasi.odd_bonferroni_real
+assert_quasi_standard_axioms Erdos970Quasi.smallSubsets_card_le
+assert_quasi_standard_axioms Erdos970Quasi.realDensity
+assert_quasi_standard_axioms Erdos970Quasi.reciprocalMass
+assert_quasi_standard_axioms Erdos970Quasi.weightedProduct
+assert_quasi_standard_axioms Erdos970Quasi.truncatedDensity
+assert_quasi_standard_axioms Erdos970Quasi.omittedMass
+assert_quasi_standard_axioms Erdos970Quasi.weightedProduct_pos
+assert_quasi_standard_axioms Erdos970Quasi.realDensity_nonneg
+assert_quasi_standard_axioms Erdos970Quasi.density_mul_weightedProduct_ge_one
+assert_quasi_standard_axioms Erdos970Quasi.weightedProduct_le_exp
+assert_quasi_standard_axioms Erdos970Quasi.realDensity_ge_exp_neg_two
+assert_quasi_standard_axioms Erdos970Quasi.omittedMass_nonneg
+assert_quasi_standard_axioms Erdos970Quasi.omittedMass_geometric
+assert_quasi_standard_axioms Erdos970Quasi.realDensity_expansion
+assert_quasi_standard_axioms Erdos970Quasi.density_sub_truncated_le_omitted
+assert_quasi_standard_axioms Erdos970Quasi.pointwise_bonferroni
+assert_quasi_standard_axioms Erdos970Quasi.survivors_truncated_lower
+assert_quasi_standard_axioms Erdos970Quasi.truncatedDensity_lower
+assert_quasi_standard_axioms Erdos970Quasi.isBound_of_weight
+
+-- Submission/QuasiMertens970.lean
+assert_quasi_standard_axioms Erdos970Quasi.logScale
+assert_quasi_standard_axioms Erdos970Quasi.logScale_ge_two
+assert_quasi_standard_axioms Erdos970Quasi.reciprocalMass_mertens
+assert_quasi_standard_axioms Erdos970Quasi.reciprocalMass_loglog
+assert_quasi_standard_axioms Erdos970Quasi.realDensity_log_square
+assert_quasi_standard_axioms Erdos970Quasi.log_le_logScale
+assert_quasi_standard_axioms Erdos970Quasi.weightedProduct_mertens
+
+-- Submission/Quasipolynomial970.lean
+assert_quasi_standard_axioms Erdos970Quasi.logHeight
+assert_quasi_standard_axioms Erdos970Quasi.sieveOrder
+assert_quasi_standard_axioms Erdos970Quasi.quasipolyLength
+assert_quasi_standard_axioms Erdos970Quasi.logHeight_pos
+assert_quasi_standard_axioms Erdos970Quasi.sieveOrder_odd
+assert_quasi_standard_axioms Erdos970Quasi.sieveOrder_power
+assert_quasi_standard_axioms Erdos970Quasi.exists_quasipoly_interval
+assert_quasi_standard_axioms Erdos970Quasi.exists_quasipoly_natural
+assert_quasi_standard_axioms Erdos970Quasi.quasipolyLength_le_power
+assert_quasi_standard_axioms Erdos970Quasi.log_two_ge_half
+assert_quasi_standard_axioms Erdos970Quasi.logHeight_le
+assert_quasi_standard_axioms Erdos970Quasi.quasipolynomial_exp_bound
+assert_quasi_standard_axioms Erdos970Quasi.quasipolynomial_exp_interval
+
+assert_quasi_standard_axioms Erdos970Mertens.prime_reciprocal_mertens
+assert_quasi_standard_axioms Erdos970MertensSieve.arbitrary_tail_mertens
+assert_quasi_standard_axioms Erdos970Kanold.count_dvd_discrepancy
+assert_quasi_standard_axioms Erdos970Audit.bound_iff_function_le
+
+assert_no_sorry Erdos970Quasi.odd_bonferroni
+assert_no_sorry Erdos970Quasi.survivors_truncated_lower
+assert_no_sorry Erdos970Quasi.isBound_of_weight
+assert_no_sorry Erdos970Quasi.reciprocalMass_loglog
+assert_no_sorry Erdos970Quasi.realDensity_log_square
+assert_no_sorry Erdos970Quasi.weightedProduct_mertens
+assert_no_sorry Erdos970Quasi.exists_quasipoly_interval
+assert_no_sorry Erdos970Quasi.quasipolynomial_exp_bound
+assert_no_sorry Erdos970Quasi.quasipolynomial_exp_interval
+
+#print axioms Erdos970Quasi.reciprocalMass_loglog
+#print axioms Erdos970Quasi.realDensity_log_square
+#print axioms Erdos970Quasi.exists_quasipoly_interval
+#print axioms Erdos970Quasi.quasipolynomial_exp_bound
+#print axioms Erdos970Quasi.quasipolynomial_exp_interval

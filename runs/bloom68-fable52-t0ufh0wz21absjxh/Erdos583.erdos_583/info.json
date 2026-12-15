@@ -1,0 +1,24 @@
+{
+  "id": "Erdos583.erdos_583",
+  "epoch": 1,
+  "uuid": "GH535pVMUosAMBgtjVK3JS",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "cost",
+    "limit": 300.0,
+    "reason": "Cost limit exceeded. value: $300.0028; limit: $300.0000"
+  },
+  "model_usage": {
+    "epoch/claude-fable-5-2": {
+      "input_tokens": 2026,
+      "output_tokens": 2407268,
+      "total_tokens": 88347613,
+      "input_tokens_cache_write": 12908940,
+      "input_tokens_cache_read": 73029379,
+      "reasoning_tokens": 1988927,
+      "total_cost": 300.00275474999967
+    }
+  },
+  "oeis_id": null
+}

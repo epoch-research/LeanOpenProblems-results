@@ -1,0 +1,91 @@
+import Submission.Polynomial970
+import Submission.MultiLogAudit970
+import Mathlib.Util.AssertNoSorry
+
+/-!
+# Transitive dependency audit for the fixed-polynomial bound
+
+Every public declaration in the variable-order sieve and its specialization
+is checked.  `Lean.collectAxioms` traverses dependencies and rejects all but
+the three standard axioms.  The imported audits check both earlier bounds.
+In particular, neither sorry-backed statement in `Submission.Spec` may be a
+dependency of any declaration audited here.
+-/
+
+open Lean Elab Command
+
+elab "assert_polynomial_standard_axioms " n:ident : command => do
+  let name ← liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
+  let axioms ← Lean.collectAxioms name
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for ax in axioms do
+    unless allowed.contains ax do
+      throwError "{n} depends on nonstandard axiom {ax}"
+
+-- Submission/VariableSieve970.lean
+assert_polynomial_standard_axioms Erdos970Variable.choices
+assert_polynomial_standard_axioms Erdos970Variable.corner
+assert_polynomial_standard_axioms Erdos970Variable.sievePoint
+assert_polynomial_standard_axioms Erdos970Variable.sieveDensity
+assert_polynomial_standard_axioms Erdos970Variable.sievePoint_le_indicator
+assert_polynomial_standard_axioms Erdos970Variable.correlationPoint_upper
+assert_polynomial_standard_axioms Erdos970Variable.correlationDensity_upper
+assert_polynomial_standard_axioms Erdos970Variable.correlationPoint_corner
+assert_polynomial_standard_axioms Erdos970Variable.correlationDensity_corner
+assert_polynomial_standard_axioms Erdos970Variable.corner_abs
+assert_polynomial_standard_axioms Erdos970Variable.cover_inequality
+assert_polynomial_standard_axioms Erdos970Variable.sieveDensity_lower
+assert_polynomial_standard_axioms Erdos970Variable.isBound_of_variable_blocks
+
+-- Submission/VariableBins970.lean
+assert_polynomial_standard_axioms Erdos970Variable.binDistance
+assert_polynomial_standard_axioms Erdos970Variable.binOrder
+assert_polynomial_standard_axioms Erdos970Variable.budgetDenominator
+assert_polynomial_standard_axioms Erdos970Variable.budgetNumerator
+assert_polynomial_standard_axioms Erdos970Variable.binDistance_add
+assert_polynomial_standard_axioms Erdos970Variable.binOrder_odd
+assert_polynomial_standard_axioms Erdos970Variable.budgetDenominator_pos
+assert_polynomial_standard_axioms Erdos970Variable.budgetNumerator_sum
+assert_polynomial_standard_axioms Erdos970Variable.binOrder_budget_power
+assert_polynomial_standard_axioms Erdos970Variable.weighted_geom_le
+assert_polynomial_standard_axioms Erdos970Variable.regular_size_sum
+assert_polynomial_standard_axioms Erdos970Variable.regular_weighted_cost
+assert_polynomial_standard_axioms Erdos970Variable.bin_cost_sum
+assert_polynomial_standard_axioms Erdos970Variable.primeBlock_variable_choices_le
+
+-- Submission/Polynomial970.lean
+assert_polynomial_standard_axioms Erdos970Variable.polynomialLength
+assert_polynomial_standard_axioms Erdos970Variable.exists_polynomial_length_interval
+assert_polynomial_standard_axioms Erdos970Variable.polynomialLength_le_power
+assert_polynomial_standard_axioms Erdos970Variable.two_pow_baseLog_le_square
+assert_polynomial_standard_axioms Erdos970Variable.polynomial_interval_bound
+assert_polynomial_standard_axioms Erdos970Variable.polynomial_function_bound
+assert_polynomial_standard_axioms Erdos970Variable.polynomial_standard_bound
+assert_polynomial_standard_axioms Erdos970Variable.polynomial_exp_bound
+
+assert_no_sorry Erdos970Variable.sievePoint_le_indicator
+assert_no_sorry Erdos970Variable.cover_inequality
+assert_no_sorry Erdos970Variable.sieveDensity_lower
+assert_no_sorry Erdos970Variable.isBound_of_variable_blocks
+assert_no_sorry Erdos970Variable.budgetNumerator_sum
+assert_no_sorry Erdos970Variable.binOrder_budget_power
+assert_no_sorry Erdos970Variable.bin_cost_sum
+assert_no_sorry Erdos970Variable.primeBlock_variable_choices_le
+assert_no_sorry Erdos970Variable.exists_polynomial_length_interval
+assert_no_sorry Erdos970Variable.polynomial_interval_bound
+assert_no_sorry Erdos970Variable.polynomial_function_bound
+assert_no_sorry Erdos970Variable.polynomial_standard_bound
+assert_no_sorry Erdos970Variable.polynomial_exp_bound
+
+#print axioms Erdos970Variable.sievePoint_le_indicator
+#print axioms Erdos970Variable.cover_inequality
+#print axioms Erdos970Variable.sieveDensity_lower
+#print axioms Erdos970Variable.isBound_of_variable_blocks
+#print axioms Erdos970Variable.binOrder_budget_power
+#print axioms Erdos970Variable.bin_cost_sum
+#print axioms Erdos970Variable.primeBlock_variable_choices_le
+#print axioms Erdos970Variable.exists_polynomial_length_interval
+#print axioms Erdos970Variable.polynomial_interval_bound
+#print axioms Erdos970Variable.polynomial_function_bound
+#print axioms Erdos970Variable.polynomial_standard_bound
+#print axioms Erdos970Variable.polynomial_exp_bound

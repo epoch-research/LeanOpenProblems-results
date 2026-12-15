@@ -1,0 +1,32 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (7.1s)
+  warning: run/Challenge.lean:33:8: declaration uses `sorry`
+  warning: run/Challenge.lean:45:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos184.erdos_184, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8922] Built Submission.Basic (12s)
+  ✔ [8909/8922] Built Submission.Potential (11s)
+  ✔ [8910/8922] Built Submission.PathDecomp (13s)
+  ✔ [8911/8922] Built Submission.WeightedPosa (13s)
+  ✔ [8912/8922] Built Submission.CutDense (34s)
+  ✔ [8913/8922] Built Submission.TopDownCut (9.1s)
+  ✔ [8914/8922] Built Submission.ProbTools (31s)
+  ✔ [8915/8922] Built Submission.SparseDecomp (18s)
+  ✔ [8916/8922] Built Submission.ClusterProb (26s)
+  ✔ [8917/8922] Built Submission.ClusterAbsorb (14s)
+  ✔ [8918/8922] Built Submission.ClusterDecomp (6.0s)
+  ✔ [8919/8922] Built Submission.CutLifting (48s)
+  ✔ [8920/8922] Built Submission.LargeParams (21s)
+  ✔ [8921/8922] Built Submission.VirtualCutDense (21s)
+  ⚠ [8922/8922] Built Submission.Spec (3.8s)
+  warning: Submission/Spec.lean:60:8: declaration uses `sorry`
+  Build completed successfully (8922 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos184.erdos_184, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

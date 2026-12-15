@@ -1,0 +1,24 @@
+{
+  "id": "Erdos242.erdos_242",
+  "epoch": 1,
+  "uuid": "DLH93CLz7GkFPAQpHKcu2Y",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "custom",
+    "limit": 30.0,
+    "reason": "Repeated text limit reached: 30 consecutive turns with no tool call and identical text; limit: 30"
+  },
+  "model_usage": {
+    "epoch/gemini-4-neon": {
+      "input_tokens": 8991677,
+      "output_tokens": 2097389,
+      "total_tokens": 82237882,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 71148816,
+      "reasoning_tokens": 1809746,
+      "total_cost": 69.1081884
+    }
+  },
+  "oeis_id": null
+}

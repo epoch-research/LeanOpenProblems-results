@@ -1,0 +1,32 @@
+invisible [(2, 25), (3, 2), (5, 42), (7, 17), (11, 35), (13, 16), (17, 3), (19, 0), (23, 34), (29, 39), (31, 27), (37, 20), (41, 4), (47, 39)]
+satisfaction model '': (model_fingerprint: 0x21e5964babeb4c2)
+#Variables: 12'436 (12'418 primary variables)
+  - 856 Booleans in [0,1]
+  - 51 in [-51,51]
+  - 11'322 in [-2,2]
+  - 102 in [0,15]
+  - 105 in [0,42]
+#kBoolOr: 51 (#literals: 30'750)
+#kExactlyOne: 17 (#literals: 856)
+#kLinear1: 52 (#enforced: 52)
+#kLinear2: 51 (#enforced: 51)
+#kLinear3: 11'323 (#enforced: 11'323)
+#kLinearN: 152 (#enforced: 50) (#terms: 8'661)
+STATUS UNKNOWN seconds 240.1225826740265
+CpSolverResponse summary:
+status: UNKNOWN
+objective: 0
+best_bound: 0
+integers: 11962
+booleans: 1067
+conflicts: 2082298
+branches: 11441344
+propagations: 161967020
+integer_propagations: 356246742
+restarts: 6290
+lp_iterations: 0
+walltime: 240.115
+usertime: 240.115
+deterministic_time: 2612.15
+gap_integral: 0
+

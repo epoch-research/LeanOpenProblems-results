@@ -1,0 +1,49 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (3.3s)
+  warning: run/Challenge.lean:32:8: declaration uses `sorry`
+  warning: run/Challenge.lean:39:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos101.erdos_101, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8939] Built Submission.Geometry (3.0s)
+  ✔ [8909/8939] Built Submission.Additive (4.3s)
+  ✔ [8910/8939] Built Submission.Planar (4.7s)
+  ✔ [8911/8939] Built Submission.Dynamics (5.8s)
+  ✔ [8912/8939] Built Submission.Coordinates (4.2s)
+  ✔ [8913/8939] Built Submission.GridLimits (4.9s)
+  ✔ [8914/8939] Built Submission.Normalization (5.9s)
+  ✔ [8915/8939] Built Submission.Sampling (5.7s)
+  ✔ [8916/8939] Built Submission.Spacetime (5.9s)
+  ✔ [8917/8939] Built Submission.RankLaws (6.5s)
+  ✔ [8918/8939] Built Submission.Optimizer (5.6s)
+  ✔ [8919/8939] Built Submission.Separation (5.3s)
+  ✔ [8920/8939] Built Submission.Palette (5.8s)
+  ✔ [8921/8939] Built Submission.Reduction (6.2s)
+  ✔ [8922/8939] Built Submission.Processes (5.4s)
+  ✔ [8923/8939] Built Submission.Cores (5.3s)
+  ✔ [8924/8939] Built Submission.Labels (5.0s)
+  ✔ [8925/8939] Built Submission.Extensions (5.5s)
+  ✔ [8926/8939] Built Submission.JetSampling (6.3s)
+  ✔ [8927/8939] Built Submission.Transfer (4.9s)
+  ✔ [8928/8939] Built Submission.Differential (4.8s)
+  ✔ [8929/8939] Built Submission.Distributions (4.9s)
+  ✔ [8930/8939] Built Submission.Tangent (4.0s)
+  ✔ [8931/8939] Built Submission.Projection (5.5s)
+  ✔ [8932/8939] Built Submission.Projective (4.8s)
+  ✔ [8933/8939] Built Submission.Windows (12s)
+  ✔ [8934/8939] Built Submission.Templates (9.5s)
+  ✔ [8935/8939] Built Submission.Propagation (5.3s)
+  ✔ [8936/8939] Built Submission.Charts (9.2s)
+  ✔ [8937/8939] Built Submission.Arithmetic (11s)
+  ✔ [8938/8939] Built Submission.Contradiction (4.0s)
+  ⚠ [8939/8939] Built Submission.Spec (3.5s)
+  warning: Submission/Spec.lean:42:8: declaration uses `sorry`
+  Build completed successfully (8939 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos101.erdos_101, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

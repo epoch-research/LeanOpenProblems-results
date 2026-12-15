@@ -1,0 +1,24 @@
+{
+  "id": "Erdos508.HadwigerNelsonProblem.eq7",
+  "epoch": 1,
+  "uuid": "diRcJhywk5YdHiUUh4baha",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "working",
+    "limit": 259200.0,
+    "reason": "Working time limit exceeded. limit: 259200 seconds"
+  },
+  "model_usage": {
+    "epoch/gemini-4-hydrogen": {
+      "input_tokens": 70169169,
+      "output_tokens": 13450279,
+      "total_tokens": 756853445,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 673233997,
+      "reasoning_tokens": 8453520,
+      "total_cost": 256.62339577500035
+    }
+  },
+  "oeis_id": null
+}

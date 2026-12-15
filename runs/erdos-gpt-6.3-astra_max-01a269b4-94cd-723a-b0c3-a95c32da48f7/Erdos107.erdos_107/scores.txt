@@ -1,0 +1,24 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (106s)
+  warning: run/Challenge.lean:30:8: declaration uses `sorry`
+  warning: run/Challenge.lean:37:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos107.erdos_107, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8913] Built Submission.Lower (5.8s)
+  ✔ [8909/8913] Built Submission.UpperGeo (6.2s)
+  ✔ [8910/8913] Built Submission.Paths (4.1s)
+  ✔ [8911/8913] Built Submission.Hook (4.8s)
+  ✔ [8912/8913] Built Submission.Five (8.0s)
+  ⚠ [8913/8913] Built Submission.Spec (3.6s)
+  warning: Submission/Spec.lean:170:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+  warning: Submission/Spec.lean:185:8: declaration uses `sorry`
+  warning: Submission/Spec.lean:192:8: declaration uses `sorry`
+  Build completed successfully (8913 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos107.erdos_107, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  
+  uncaught exception: Illegal axiom detected: 'sorryAx'
+

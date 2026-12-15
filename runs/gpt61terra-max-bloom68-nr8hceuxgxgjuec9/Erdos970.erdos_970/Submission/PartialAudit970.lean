@@ -1,0 +1,55 @@
+import Submission.PolynomialAudit970
+import Submission.ResearchThree
+import Submission.ResearchFour970
+import Submission.Kanold970
+
+/-!
+# Selected partial results for Erdős 970
+
+This audit checks that the listed auxiliary results depend only on the standard
+Lean axioms, and not on either sorry-backed statement in `Submission.Spec`.
+The fixed-polynomial audit is imported above.  None of these results establishes
+the conjectured quadratic upper bound.
+-/
+
+-- The imported polynomial audit defines this command using Lean.collectAxioms.
+assert_polynomial_standard_axioms Erdos970Audit.factorial_is_bound
+assert_polynomial_standard_axioms Erdos970Audit.function_zero
+assert_polynomial_standard_axioms Erdos970Audit.function_one
+assert_polynomial_standard_axioms Erdos970Audit.function_two
+assert_polynomial_standard_axioms Erdos970ResearchThree.function_three
+assert_polynomial_standard_axioms Erdos970ResearchFour.function_four
+assert_polynomial_standard_axioms Erdos970Research.sieve_bound_iff
+assert_polynomial_standard_axioms Erdos970Research.spec_iff_quadratic_residue_sieve
+assert_polynomial_standard_axioms Erdos970Research.neg_spec_iff_residue_coverings
+assert_polynomial_standard_axioms Erdos970Research.bound_of_pairwise_interval
+assert_polynomial_standard_axioms Erdos970Research.primeCounting_le_function
+assert_polynomial_standard_axioms Erdos970Research.two_mul_le_function
+assert_polynomial_standard_axioms Erdos970Research.eventually_klogk_le
+assert_polynomial_standard_axioms Erdos970Kanold.kanold_is_bound
+assert_polynomial_standard_axioms Erdos970Kanold.jacobsthalFunction_le_two_pow
+assert_polynomial_standard_axioms Erdos970ResearchFour.ten_is_bound_at_four
+assert_polynomial_standard_axioms Erdos970ResearchFour.nine_not_bound_at_four
+
+assert_no_sorry Erdos970Audit.function_zero
+assert_no_sorry Erdos970Audit.function_one
+assert_no_sorry Erdos970Audit.function_two
+assert_no_sorry Erdos970ResearchThree.function_three
+assert_no_sorry Erdos970ResearchFour.function_four
+assert_no_sorry Erdos970Research.sieve_bound_iff
+assert_no_sorry Erdos970Research.spec_iff_quadratic_residue_sieve
+assert_no_sorry Erdos970Research.neg_spec_iff_residue_coverings
+assert_no_sorry Erdos970Research.eventually_klogk_le
+assert_no_sorry Erdos970Kanold.kanold_is_bound
+assert_no_sorry Erdos970Kanold.jacobsthalFunction_le_two_pow
+
+#print axioms Erdos970Audit.function_zero
+#print axioms Erdos970Audit.function_one
+#print axioms Erdos970Audit.function_two
+#print axioms Erdos970ResearchThree.function_three
+#print axioms Erdos970ResearchFour.function_four
+#print axioms Erdos970Research.sieve_bound_iff
+#print axioms Erdos970Research.spec_iff_quadratic_residue_sieve
+#print axioms Erdos970Research.neg_spec_iff_residue_coverings
+#print axioms Erdos970Research.eventually_klogk_le
+#print axioms Erdos970Kanold.jacobsthalFunction_le_two_pow

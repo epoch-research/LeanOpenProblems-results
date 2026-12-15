@@ -1,0 +1,24 @@
+{
+  "id": "Erdos107.erdos_107",
+  "epoch": 1,
+  "uuid": "LccmMXNsUq2qF6YALszL6x",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "operator",
+    "limit": 1.0,
+    "reason": "Sample completed: interrupted by operator"
+  },
+  "model_usage": {
+    "epoch/claude-fable-5-2": {
+      "input_tokens": 2440,
+      "output_tokens": 1623541,
+      "total_tokens": 92299859,
+      "input_tokens_cache_write": 10174896,
+      "input_tokens_cache_read": 80498982,
+      "reasoning_tokens": 1152295,
+      "total_cost": 228.51239549999963
+    }
+  },
+  "oeis_id": null
+}

@@ -1,0 +1,24 @@
+{
+  "id": "Erdos5.erdos_5",
+  "epoch": 1,
+  "uuid": "XEdCcxnfJQhCaTYYQqgohd",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "cost",
+    "limit": 300.0,
+    "reason": "Cost limit exceeded. value: $300.0136; limit: $300.0000"
+  },
+  "model_usage": {
+    "epoch/gpt-6.2-sol": {
+      "input_tokens": 2330273,
+      "output_tokens": 12337892,
+      "total_tokens": 737025313,
+      "input_tokens_cache_write": 41557675,
+      "input_tokens_cache_read": 680799473,
+      "reasoning_tokens": 7621476,
+      "total_cost": 300.01360079999984
+    }
+  },
+  "oeis_id": null
+}
