@@ -1,0 +1,24 @@
+{
+  "id": "Erdos723.erdos_723",
+  "epoch": 1,
+  "uuid": "kVjujwxYCDpAFNPiyWyeaW",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "working",
+    "limit": 259200.0,
+    "reason": "Working time limit exceeded. limit: 259200 seconds"
+  },
+  "model_usage": {
+    "epoch/gemini-4-hydrogen": {
+      "input_tokens": 55806527,
+      "output_tokens": 14160579,
+      "total_tokens": 663337342,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 593370236,
+      "reasoning_tokens": 8023373,
+      "total_cost": 234.41690069999981
+    }
+  },
+  "oeis_id": null
+}

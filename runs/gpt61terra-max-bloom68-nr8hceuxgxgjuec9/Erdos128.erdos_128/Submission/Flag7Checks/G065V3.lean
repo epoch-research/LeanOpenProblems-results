@@ -1,0 +1,16 @@
+import Submission.Flag7Groups
+import Submission.Flag7Checks.G064V5
+
+set_option Elab.async false
+
+/-! Exact finite arithmetic checks for representative 65, first-position orbit 3. -/
+namespace FiniteFlagAlgebra.Flag7Checks.G065V3
+open FiniteFlagAlgebra.Flag7Groups FiniteFlagAlgebra.Flag7SubsetTarget
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+/-- Integer SOS numerator for this first-position group. -/
+theorem group_exact : groupNumerator (Flag7Catalog.representative 65) 3 = -3764137913659220360912914787278939988795808412597421049492834182580423277056 := by
+  decide +kernel
+
+end FiniteFlagAlgebra.Flag7Checks.G065V3

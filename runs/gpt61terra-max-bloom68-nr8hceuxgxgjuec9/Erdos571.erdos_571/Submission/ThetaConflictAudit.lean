@@ -1,0 +1,467 @@
+import Submission.ThetaTwoConflictExtremal
+import Submission.ConflictThetaPathSelection
+import Submission.ThetaConflictCounterexample
+import Submission.ConflictPathObstruction
+import Submission.ThetaTwoJointConflictExtremal
+import Submission.ThetaOneConflictUpper
+import Submission.ThetaConflictCoarseUpper
+import Submission.ThetaConflictImprovedExtremal
+import Submission.ThetaConflictSharpExtremal
+
+/-!
+# Kernel and interface audit for conflict-robust theta progress
+
+The sharp all-length locally edge- and vertex-conflict-robust bounds,
+the two-edge and one-branch refinements, and the diameter-two extremal
+transfer are unconditional apart from their displayed finite-host,
+local-boundedness, and symmetry hypotheses.  The all-length global-conflict
+bound and path-packing criterion have the stronger or numerical hypotheses
+displayed in their types.
+-/
+
+#check @E571EdgeConflict.CleanCopy
+#check @E571EdgeConflict.LocallyBounded
+#check @E571EdgeConflict.exists_independent_subset
+#check @E571ThetaTwoConflict.theta_of_many_clean_centers
+#check @E571ThetaTwoConflict.four_edges_sq_le
+#check @E571ThetaTwoConflict.edges_le_rpow
+#check @E571ThetaTwoConflict.exists_clean_theta_of_edges_gt
+#check @E571ThetaTwoConflict.robustExtremal_isBigO
+#check @E571ThetaTwoConflict.robustExtremal_isTheta
+#check @E571ThetaTwoConflict.robustExtremal_zero_eq
+#check @E571ThetaTwoConflict.proper_coloring_edges_le_rpow
+#check @E571VertexEdgeConflict.LocallyVertexBounded
+#check @E571VertexEdgeConflict.JointCleanCopy
+#check @E571VertexEdgeConflict.DiameterTwo
+#check @E571VertexEdgeConflict.combined_locally_bounded
+#check @E571VertexEdgeConflict.joint_of_clean_diameterTwo
+#check @E571VertexEdgeConflict.joint_of_edge_clean_locally_vertex_zero
+#check @E571VertexEdgeConflict.edges_le_vertexClean_add
+#check @E571DiameterTwoConflict.jointExtremal_le_edgeExtremal_add
+#check @E571DiameterTwoConflict.joint_isBigO_of_edge_isBigO
+#check @E571DiameterTwoConflict.jointExtremal_vertex_zero_eq
+#check @E571ThetaTwoJointConflict.edges_sq_le
+#check @E571ThetaTwoJointConflict.edges_le_rpow
+#check @E571ThetaTwoJointConflict.exists_joint_theta_of_edges_gt
+#check @E571ThetaTwoJointConflict.robustExtremal_isBigO
+#check @E571ThetaTwoJointConflict.robustExtremal_isTheta
+#check @E571ThetaTwoJointConflict.robustExtremal_vertex_zero_eq
+#check @E571ThetaTwoJointConflict.robustExtremal_zero_eq
+#check @E571ThetaTwoJointConflict.joint_bigO_via_generic_transfer
+#check @E571LocalConflictExtension.exists_safe_neighbor
+#check @E571ConflictTree.extendLeaf_supported
+#check @E571ConflictTree.supported_tree_of_min_degree
+#check @E571ConflictTree.edges_le_of_joint_tree_free
+#check @E571ConflictTree.joint_tree_of_edges_gt
+#check @E571ConflictTree.jointExtremal_le_linear
+#check @E571ConflictTree.jointExtremal_isTheta_linear_of_card_ge_three
+#check @E571ConflictTree.edgeExtremal_isTheta_linear_of_card_ge_three
+#check @E571ThetaOneConflict.threadOneIso
+#check @E571ThetaOneConflict.thetaOneFin_isTree
+#check @E571ThetaOneConflict.edges_le_linear
+#check @E571ThetaOneConflict.theta_one_of_edges_gt
+#check @E571ThetaOneConflict.edgeExtremal_bounds
+#check @E571ThetaOneConflict.jointExtremal_bounds
+#check @E571ThetaOneConflict.edgeExtremal_isTheta_linear
+#check @E571ThetaOneConflict.jointExtremal_isTheta_linear
+#check @E571ThetaOneConflict.edgeExtremal_isBigO_theta_exponent
+#check @E571ThetaOneConflict.jointExtremal_isBigO_theta_exponent
+#check @E571ConflictTuple.card_filter_le_of_update_fiber
+#check @E571ConflictTuple.card_vertex_filter_le
+#check @E571ConflictTuple.card_edge_filter_le
+#check @E571ConflictBiclique.card_vertexBad_le
+#check @E571ConflictBiclique.card_edgeBad_le
+#check @E571ConflictBiclique.card_allBad_le
+#check @E571ConflictBiclique.joint_of_biclique_copy
+#check @E571ConflictBipartite.biclique_free_of_joint_free
+#check @E571ConflictBipartite.edges_pow_le
+#check @E571ConflictBipartite.edges_le_rpow
+#check @E571ConflictBipartite.jointExtremal_le_bicliqueExtremal
+#check @E571ConflictBipartite.jointExtremal_isBigO
+#check @E571ConflictBipartite.coarse_exponent_lt_two
+#check @E571ThetaConflictCoarse.theta_exponent_lt_two
+#check @E571ThetaConflictCoarse.biclique_free_of_theta_joint_free
+#check @E571ThetaConflictCoarse.edges_pow_le
+#check @E571ThetaConflictCoarse.edges_le_rpow
+#check @E571ThetaConflictCoarse.theta_joint_of_edges_gt
+#check @E571ThetaConflictCoarse.edge_only_edges_le_rpow
+#check @E571ThetaConflictCoarse.jointExtremal_isBigO
+#check @E571ThetaConflictCoarse.edgeExtremal_isBigO
+#check @E571ConflictSelectionAverage.exists_pairwise_good_of_few_bad
+#check @E571ConflictThetaPaths.clean_theta_of_disjoint_paths
+#check @E571ConflictThetaPaths.clean_theta_of_few_bad_path_pairs
+#check @E571ThetaGlobalConflict.GloballyBounded
+#check @E571ThetaGlobalConflict.edges_le_rpow
+#check @E571ThetaConflictCounterexample.proper_local_not_global
+#check @E571ConflictPathObstruction.color_proper
+#check @E571ConflictPathObstruction.conflict_locally_one
+#check @E571ConflictPathObstruction.bad_pairs_card
+#check @E571ConflictPathObstruction.exists_clean_theta_three
+
+#print axioms E571EdgeConflict.cleanCopy_of_copy
+#print axioms E571EdgeConflict.exists_independent_subset
+#print axioms E571EdgeConflict.exists_large_independent_subset
+#print axioms E571ThetaTwoConflict.card_conflicting_centers_le
+#print axioms E571ThetaTwoConflict.clean_K_of_arms
+#print axioms E571ThetaTwoConflict.theta_of_many_clean_centers
+#print axioms E571ThetaTwoConflict.degree_sq_le_cleanPairs_add
+#print axioms E571ThetaTwoConflict.sum_cleanPairs_eq_sum_cleanCenters
+#print axioms E571ThetaTwoConflict.four_edges_sq_le
+#print axioms E571ThetaTwoConflict.edges_le_rpow
+#print axioms E571ThetaTwoConflict.exists_clean_theta_of_edges_gt
+#print axioms E571ThetaTwoConflict.robustExtremal_isBigO
+#print axioms E571ThetaTwoConflict.robustExtremal_isTheta
+#print axioms E571ThetaTwoConflict.robustExtremal_zero_eq
+#print axioms E571ThetaTwoConflict.cleanCopy_of_locally_zero
+#print axioms E571ThetaTwoConflict.proper_coloring_edges_le_rpow
+#print axioms E571VertexEdgeConflict.incident_conflict_cases
+#print axioms E571VertexEdgeConflict.combined_locally_bounded
+#print axioms E571VertexEdgeConflict.diameterTwo_of_iso
+#print axioms E571VertexEdgeConflict.joint_of_clean_diameterTwo
+#print axioms E571VertexEdgeConflict.joint_of_edge_clean_locally_vertex_zero
+#print axioms E571VertexEdgeConflict.edges_le_vertexClean_add
+#print axioms E571DiameterTwoConflict.jointExtremal_le_edgeExtremal_add
+#print axioms E571DiameterTwoConflict.edgeExtremal_le_jointExtremal
+#print axioms E571DiameterTwoConflict.ordinaryExtremal_le_edgeExtremal
+#print axioms E571DiameterTwoConflict.jointExtremal_vertex_zero_eq
+#print axioms E571DiameterTwoConflict.joint_isBigO_of_edge_isBigO
+#print axioms E571ThetaTwoJointConflict.diameterTwo_K
+#print axioms E571ThetaTwoJointConflict.derived_free
+#print axioms E571ThetaTwoJointConflict.edges_sq_le
+#print axioms E571ThetaTwoJointConflict.edges_le_rpow
+#print axioms E571ThetaTwoJointConflict.exists_joint_theta_of_edges_gt
+#print axioms E571ThetaTwoJointConflict.robustExtremal_le_rpow
+#print axioms E571ThetaTwoJointConflict.robustExtremal_isBigO
+#print axioms E571ThetaTwoJointConflict.edgeRobust_le_joint
+#print axioms E571ThetaTwoJointConflict.robustExtremal_vertex_zero_eq
+#print axioms E571ThetaTwoJointConflict.robustExtremal_zero_eq
+#print axioms E571ThetaTwoJointConflict.robustExtremal_isTheta
+#print axioms E571ThetaTwoJointConflict.diameterTwo_thetaFin
+#print axioms E571ThetaTwoJointConflict.generic_edgeExtremal_eq
+#print axioms E571ThetaTwoJointConflict.generic_jointExtremal_eq
+#print axioms E571ThetaTwoJointConflict.joint_bigO_via_generic_transfer
+#print axioms E571LocalConflictExtension.locallyVertexBounded_of_le
+#print axioms E571LocalConflictExtension.jointCleanCopy_of_le
+#print axioms E571LocalConflictExtension.exists_safe_neighbor
+#print axioms E571ConflictTree.edge_mem_usedEdges
+#print axioms E571ConflictTree.usedEdges_mem_host
+#print axioms E571ConflictTree.extendLeaf_supported
+#print axioms E571ConflictTree.supported_tree_of_min_degree
+#print axioms E571ConflictTree.edges_le_of_joint_tree_free
+#print axioms E571ConflictTree.joint_tree_of_edges_gt
+#print axioms E571ConflictTree.jointExtremal_le_linear
+#print axioms E571ConflictTree.edgeExtremal_le_linear
+#print axioms E571ConflictTree.jointExtremal_isBigO_linear
+#print axioms E571ConflictTree.edgeExtremal_isBigO_linear
+#print axioms E571ConflictTree.threePath_contained_of_tree_card_ge_three
+#print axioms E571ConflictTree.edgeExtremal_isTheta_linear_of_card_ge_three
+#print axioms E571ConflictTree.jointExtremal_isTheta_linear_of_card_ge_three
+#print axioms E571ThetaOneConflict.threadOneIso
+#print axioms E571ThetaOneConflict.thetaOneFin_isTree
+#print axioms E571ThetaOneConflict.edges_le_linear
+#print axioms E571ThetaOneConflict.theta_one_of_edges_gt
+#print axioms E571ThetaOneConflict.edgeExtremal_bounds
+#print axioms E571ThetaOneConflict.jointExtremal_bounds
+#print axioms E571ThetaOneConflict.edgeExtremal_isTheta_linear
+#print axioms E571ThetaOneConflict.jointExtremal_isTheta_linear
+#print axioms E571ThetaOneConflict.edgeExtremal_isBigO_theta_exponent
+#print axioms E571ThetaOneConflict.jointExtremal_isBigO_theta_exponent
+#print axioms E571ConflictTuple.card_filter_le_of_update_fiber
+#print axioms E571ConflictTuple.card_vertex_filter_le
+#print axioms E571ConflictTuple.card_edge_filter_le
+#print axioms E571ConflictBiclique.side_injective
+#print axioms E571ConflictBiclique.sample_adj
+#print axioms E571ConflictBiclique.sample_injective
+#print axioms E571ConflictBiclique.card_vertexBad_le
+#print axioms E571ConflictBiclique.distinct_edge_has_new_endpoint
+#print axioms E571ConflictBiclique.card_edge_event_le_of_fresh
+#print axioms E571ConflictBiclique.card_edgeBad_le
+#print axioms E571ConflictBiclique.card_allVertexBad_le
+#print axioms E571ConflictBiclique.card_allEdgeBad_le
+#print axioms E571ConflictBiclique.card_allBad_le
+#print axioms E571ConflictBiclique.joint_of_biclique_copy
+#print axioms E571ConflictBipartite.biclique_free_of_joint_free
+#print axioms E571ConflictBipartite.edges_pow_le
+#print axioms E571ConflictBipartite.edges_le_rpow
+#print axioms E571ConflictBipartite.jointExtremal_le_bicliqueExtremal
+#print axioms E571ConflictBipartite.jointExtremal_isBigO
+#print axioms E571ConflictBipartite.coarse_exponent_lt_two
+#print axioms E571ThetaConflictCoarse.theta_exponent_lt_two
+#print axioms E571ThetaConflictCoarse.biclique_free_of_theta_joint_free
+#print axioms E571ThetaConflictCoarse.edges_pow_le
+#print axioms E571ThetaConflictCoarse.edges_le_rpow
+#print axioms E571ThetaConflictCoarse.theta_joint_of_edges_gt
+#print axioms E571ThetaConflictCoarse.edge_only_edges_le_rpow
+#print axioms E571ThetaConflictCoarse.jointExtremal_isBigO
+#print axioms E571ThetaConflictCoarse.edgeExtremal_isBigO
+#print axioms E571ConflictSelectionAverage.exists_pairwise_good_of_few_bad
+#print axioms E571ConflictThetaPaths.clean_theta_of_disjoint_paths
+#print axioms E571ConflictThetaPaths.clean_theta_of_few_bad_path_pairs
+#print axioms E571ThetaGlobalConflict.edges_le_rpow
+#print axioms E571ThetaConflictCounterexample.constant_coloring_proper
+#print axioms E571ThetaConflictCounterexample.local_one_not_global
+#print axioms E571ThetaConflictCounterexample.proper_local_not_global
+#print axioms E571ConflictPathObstruction.host_edge_card
+#print axioms E571ConflictPathObstruction.conflict_locally_one
+#print axioms E571ConflictPathObstruction.color_proper
+#print axioms E571ConflictPathObstruction.path_individually_clean
+#print axioms E571ConflictPathObstruction.paths_intersect_only_at_endpoints
+#print axioms E571ConflictPathObstruction.bad_pairs_card
+#print axioms E571ConflictPathObstruction.bad_pair_condition_fails
+#print axioms E571ConflictPathObstruction.exists_clean_theta_three
+
+/-! ## Paired walks, bad-cycle moments, and improved theta bounds -/
+
+#check @E571ConflictFiberAverage.exists_good_fiber_of_few_bad
+#check @E571ConflictFiberAverage.totalPairs_eq_card
+#check @E571ConflictFiberAverage.badFiberPairs_eq_card
+#check @E571ConflictJointPaths.joint_theta_of_disjoint_paths
+#check @E571ConflictJointPaths.joint_theta_of_compatible_paths
+#check @E571ConflictWalkAverage.totalPairedWalks_eq_card
+#check @E571ConflictWalkAverage.badPairedWalks_eq_card
+#check @E571ConflictWalkAverage.joint_theta_of_few_bad_paired_walks
+#check @E571ConflictWalkAverage.many_bad_paired_walks_of_joint_theta_free
+#check @E571ConflictWalkAverage.pairedWalksEquivThetaHom
+#check @E571ConflictWalkAverage.thetaHomEquivCycleHom
+#check @E571ConflictWalkAverage.totalPairedWalks_eq_cycleHom_card
+#check @E571ConflictWalkAverage.badPairedWalks_eq_badCycleHomCount
+#check @E571ConflictWalkAverage.joint_theta_of_few_bad_cycle_homs
+#check @E571ConflictWalkAverage.many_bad_cycle_homs_of_joint_theta_free
+#check @E571ConflictWalkAverage.card_kWalks_ge
+#check @E571ConflictWalkAverage.card_kWalks_sq_le
+#check @E571ConflictWalkAverage.minDegree_pow_le_totalPairedWalks
+#check @E571ConflictWalkAverage.minDegree_pow_le_cycleHom_card
+#check @E571ConflictIncidence.sum_incidence_le
+#check @E571ConflictIncidence.sum_incidence_sq_le
+#check @E571ConflictIncidence.eligibleWeight_sq_le
+#check @E571ConflictIncidence.eligibleIncidence_sq_le
+#check @E571ConflictIncidence.weightedIncidence_sq_le
+#check @E571ConflictWalkAverage.card_walk_conflict_neighbors_le
+#check @E571ConflictWalkAverage.markedBadWalks_sq_le
+#check @E571ConflictWalkAverage.markedBadWalks_eq_config_card
+#check @E571ConflictWalkAverage.longCycleLabel_adj
+#check @E571ConflictWalkAverage.shortCycleLabel_adj
+#check @E571ConflictWalkAverage.exists_longCycleLabel
+#check @E571ConflictWalkAverage.exists_shortCycleLabel
+#check @E571ConflictWalkAverage.markedCycleToConfiguration_injective
+#check @E571ConflictWalkAverage.card_markedCycleHom_sq_le
+#check @E571ConflictWalkAverage.rotatedCycleHom_injective
+#check @E571ConflictWalkAverage.cyclic_short_order
+#check @E571ConflictWalkAverage.exists_long_edge_offset
+#check @E571ConflictWalkAverage.cyclicWalkEdge_of_adj
+#check @E571ConflictWalkAverage.exists_marked_rotation_of_edge_conflict
+#check @E571ConflictWalkAverage.edgeConflictCycleEncoding_injective
+#check @E571ConflictWalkAverage.card_edgeConflictCycleHom_sq_le
+#check @E571ConflictWalkAverage.card_walk_vertex_hit_neighbors_le
+#check @E571ConflictWalkAverage.markedVertexWalks_sq_le
+#check @E571ConflictWalkAverage.markedVertexWalks_eq_config_card
+#check @E571ConflictWalkAverage.vertexMarkedCycleToConfiguration_injective
+#check @E571ConflictWalkAverage.card_vertexMarkedCycleHom_sq_le
+#check @E571ConflictWalkAverage.exists_vertex_marked_rotation
+#check @E571ConflictWalkAverage.vertexDefectCycleEncoding_injective
+#check @E571ConflictWalkAverage.card_vertexDefectiveCycleHom_sq_le
+#check @E571ConflictWalkAverage.badCycle_vertex_or_edge
+#check @E571ConflictWalkAverage.badCycleToDefectSum_injective
+#check @E571ConflictWalkAverage.badCycleHomCount_le_defects
+#check @E571ConflictWalkAverage.badCycleHomCount_sq_le
+#check @E571ConflictWalkAverage.pairedWalks_le_of_joint_theta_free
+#check @E571ConflictWalkAverage.joint_theta_of_pairedWalks_growth
+#check @E571ConflictWalkAverage.walkFromSequence_length
+#check @E571ConflictWalkAverage.walkFromSequence_getVert
+#check @E571ConflictWalkAverage.fiberFromMathlib_injective
+#check @E571ConflictWalkAverage.fiberFromMathlib_surjective
+#check @E571ConflictWalkAverage.mathlibWalkEquivFiber
+#check @E571ConflictWalkAverage.card_fromToWalks_eq_adjMatrix_pow
+#check @E571ConflictWalkAverage.totalPairedWalks_eq_sum_adjMatrix_sq
+#check @E571ConflictWalkAverage.sum_adjMatrix_pow_mul_eq_trace
+#check @E571ConflictWalkAverage.totalPairedWalks_zero
+#check @E571ConflictWalkAverage.totalPairedWalks_logConvex
+#check @E571ConflictWalkAverage.logConvex_last_ratio_pow
+#check @E571ConflictWalkAverage.totalPairedWalks_le_card_mul_pow
+#check @E571ThetaConflictMoment.pairedWalks_le_card_mul_degree_pow
+#check @E571ThetaConflictMoment.minDegree_power_le
+#check @E571ThetaConflictMoment.almostRegular_minDegree_pow_le
+#check @E571ThetaConflictMoment.almostRegular_edges_power_le
+#check @E571ThetaConflictMoment.almostRegular_edges_le_rpow
+#check @E571ConflictCopyPullback.copy_map_edge_mem
+#check @E571ConflictCopyPullback.vertexRel_locally_bounded
+#check @E571ConflictCopyPullback.edgeRel_locally_bounded
+#check @E571ConflictCopyPullback.vertexRel_symm
+#check @E571ConflictCopyPullback.edgeRel_symm
+#check @E571ConflictCopyPullback.jointCleanCopy_push
+#check @E571ThetaConflictImproved.exists_low_degree_in_support
+#check @E571ThetaConflictImproved.edges_le_threshold
+#check @E571ThetaConflictImproved.edges_power_le
+#check @E571ThetaConflictImproved.improved_exponent
+#check @E571ThetaConflictImproved.edges_le_rpow
+#check @E571ThetaConflictImproved.edges_power_le_all_p
+#check @E571ThetaConflictImproved.edges_le_rpow_all_p
+#check @E571ThetaConflictImproved.joint_theta_of_edges_gt
+#check @E571ThetaConflictImproved.edge_only_edges_le_rpow
+#check @E571ThetaConflictImproved.jointExtremal_power_le
+#check @E571ThetaConflictImproved.jointExtremal_le_rpow
+#check @E571ThetaConflictImproved.jointExtremal_isBigO
+#check @E571ThetaConflictImproved.edgeExtremal_isBigO
+#check @E571ThetaConflictImproved.exponent_lt_two
+
+#print axioms E571ConflictFiberAverage.exists_good_fiber_of_few_bad
+#print axioms E571ConflictFiberAverage.totalPairs_eq_card
+#print axioms E571ConflictFiberAverage.badFiberPairs_eq_card
+#print axioms E571ConflictJointPaths.joint_theta_of_disjoint_paths
+#print axioms E571ConflictJointPaths.joint_theta_of_compatible_paths
+#print axioms E571ConflictWalkAverage.totalPairedWalks_eq_card
+#print axioms E571ConflictWalkAverage.badPairedWalks_eq_card
+#print axioms E571ConflictWalkAverage.joint_theta_of_few_bad_paired_walks
+#print axioms E571ConflictWalkAverage.many_bad_paired_walks_of_joint_theta_free
+#print axioms E571ConflictWalkAverage.pairedWalksEquivThetaHom
+#print axioms E571ConflictWalkAverage.thetaHomEquivCycleHom
+#print axioms E571ConflictWalkAverage.totalPairedWalks_eq_cycleHom_card
+#print axioms E571ConflictWalkAverage.badPairedWalks_eq_badCycleHomCount
+#print axioms E571ConflictWalkAverage.joint_theta_of_few_bad_cycle_homs
+#print axioms E571ConflictWalkAverage.many_bad_cycle_homs_of_joint_theta_free
+#print axioms E571ConflictWalkAverage.card_kWalks_ge
+#print axioms E571ConflictWalkAverage.card_kWalks_sq_le
+#print axioms E571ConflictWalkAverage.minDegree_pow_le_totalPairedWalks
+#print axioms E571ConflictWalkAverage.minDegree_pow_le_cycleHom_card
+#print axioms E571ConflictIncidence.sum_incidence_le
+#print axioms E571ConflictIncidence.sum_incidence_sq_le
+#print axioms E571ConflictIncidence.eligibleWeight_sq_le
+#print axioms E571ConflictIncidence.eligibleIncidence_sq_le
+#print axioms E571ConflictIncidence.weightedIncidence_sq_le
+#print axioms E571ConflictWalkAverage.card_walk_conflict_neighbors_le
+#print axioms E571ConflictWalkAverage.markedBadWalks_sq_le
+#print axioms E571ConflictWalkAverage.markedBadWalks_eq_config_card
+#print axioms E571ConflictWalkAverage.longCycleLabel_adj
+#print axioms E571ConflictWalkAverage.shortCycleLabel_adj
+#print axioms E571ConflictWalkAverage.exists_longCycleLabel
+#print axioms E571ConflictWalkAverage.exists_shortCycleLabel
+#print axioms E571ConflictWalkAverage.markedCycleToConfiguration_injective
+#print axioms E571ConflictWalkAverage.card_markedCycleHom_sq_le
+#print axioms E571ConflictWalkAverage.rotatedCycleHom_injective
+#print axioms E571ConflictWalkAverage.cyclic_short_order
+#print axioms E571ConflictWalkAverage.exists_long_edge_offset
+#print axioms E571ConflictWalkAverage.cyclicWalkEdge_of_adj
+#print axioms E571ConflictWalkAverage.exists_marked_rotation_of_edge_conflict
+#print axioms E571ConflictWalkAverage.edgeConflictCycleEncoding_injective
+#print axioms E571ConflictWalkAverage.card_edgeConflictCycleHom_sq_le
+#print axioms E571ConflictWalkAverage.card_walk_vertex_hit_neighbors_le
+#print axioms E571ConflictWalkAverage.markedVertexWalks_sq_le
+#print axioms E571ConflictWalkAverage.markedVertexWalks_eq_config_card
+#print axioms E571ConflictWalkAverage.vertexMarkedCycleToConfiguration_injective
+#print axioms E571ConflictWalkAverage.card_vertexMarkedCycleHom_sq_le
+#print axioms E571ConflictWalkAverage.exists_vertex_marked_rotation
+#print axioms E571ConflictWalkAverage.vertexDefectCycleEncoding_injective
+#print axioms E571ConflictWalkAverage.card_vertexDefectiveCycleHom_sq_le
+#print axioms E571ConflictWalkAverage.badCycle_vertex_or_edge
+#print axioms E571ConflictWalkAverage.badCycleToDefectSum_injective
+#print axioms E571ConflictWalkAverage.badCycleHomCount_le_defects
+#print axioms E571ConflictWalkAverage.badCycleHomCount_sq_le
+#print axioms E571ConflictWalkAverage.pairedWalks_le_of_joint_theta_free
+#print axioms E571ConflictWalkAverage.joint_theta_of_pairedWalks_growth
+#print axioms E571ConflictWalkAverage.walkFromSequence_length
+#print axioms E571ConflictWalkAverage.walkFromSequence_getVert
+#print axioms E571ConflictWalkAverage.fiberFromMathlib_injective
+#print axioms E571ConflictWalkAverage.fiberFromMathlib_surjective
+#print axioms E571ConflictWalkAverage.mathlibWalkEquivFiber
+#print axioms E571ConflictWalkAverage.card_fromToWalks_eq_adjMatrix_pow
+#print axioms E571ConflictWalkAverage.totalPairedWalks_eq_sum_adjMatrix_sq
+#print axioms E571ConflictWalkAverage.sum_adjMatrix_pow_mul_eq_trace
+#print axioms E571ConflictWalkAverage.totalPairedWalks_zero
+#print axioms E571ConflictWalkAverage.totalPairedWalks_logConvex
+#print axioms E571ConflictWalkAverage.logConvex_last_ratio_pow
+#print axioms E571ConflictWalkAverage.totalPairedWalks_le_card_mul_pow
+#print axioms E571ThetaConflictMoment.pairedWalks_le_card_mul_degree_pow
+#print axioms E571ThetaConflictMoment.minDegree_power_le
+#print axioms E571ThetaConflictMoment.almostRegular_minDegree_pow_le
+#print axioms E571ThetaConflictMoment.almostRegular_edges_power_le
+#print axioms E571ThetaConflictMoment.almostRegular_edges_le_rpow
+#print axioms E571ConflictCopyPullback.copy_map_edge_mem
+#print axioms E571ConflictCopyPullback.vertexRel_locally_bounded
+#print axioms E571ConflictCopyPullback.edgeRel_locally_bounded
+#print axioms E571ConflictCopyPullback.vertexRel_symm
+#print axioms E571ConflictCopyPullback.edgeRel_symm
+#print axioms E571ConflictCopyPullback.jointCleanCopy_push
+#print axioms E571ThetaConflictImproved.exists_low_degree_in_support
+#print axioms E571ThetaConflictImproved.edges_le_threshold
+#print axioms E571ThetaConflictImproved.edges_power_le
+#print axioms E571ThetaConflictImproved.improved_exponent
+#print axioms E571ThetaConflictImproved.edges_le_rpow
+#print axioms E571ThetaConflictImproved.edges_power_le_all_p
+#print axioms E571ThetaConflictImproved.edges_le_rpow_all_p
+#print axioms E571ThetaConflictImproved.joint_theta_of_edges_gt
+#print axioms E571ThetaConflictImproved.edge_only_edges_le_rpow
+#print axioms E571ThetaConflictImproved.jointExtremal_power_le
+#print axioms E571ThetaConflictImproved.jointExtremal_le_rpow
+#print axioms E571ThetaConflictImproved.jointExtremal_isBigO
+#print axioms E571ThetaConflictImproved.edgeExtremal_isBigO
+#print axioms E571ThetaConflictImproved.exponent_lt_two
+
+/-! ## Deterministic regularization and the sharp all-host theorem -/
+
+#check @E571ConflictRegularization.exists_high_degree_core
+#check @E571ConflictRegularization.exists_bounded_block_cover
+#check @E571ConflictRegularization.edges_le_complement_add_patches
+#check @E571ConflictRegularization.exists_dense_patch
+#check @E571ConflictRegularization.highVertices_card_mul_le
+#check @E571ConflictRegularization.exists_max_normalized_density
+#check @E571ConflictRegularization.no_small_dense_patch
+#check @E571ConflictRegularization.half_edges_after_high_deletion
+#check @E571ConflictRegularization.exists_almost_regular_subgraph
+#check @E571ThetaConflictSharp.edgePowerConstant
+#check @E571ThetaConflictSharp.edgeConstant
+#check @E571ThetaConflictSharp.edgePowerConstant_eq_pow
+#check @E571ThetaConflictSharp.le_rpow_of_perfect_power_bound
+#check @E571ThetaConflictSharp.edges_power_le
+#check @E571ThetaConflictSharp.edges_power_le_all_p
+#check @E571ThetaConflictSharp.edges_le_rpow_two_branches
+#check @E571ThetaConflictSharp.edges_le_rpow
+#check @E571ThetaConflictSharp.joint_theta_of_edges_gt
+#check @E571ThetaConflictSharp.edge_only_edges_power_le_two_branches
+#check @E571ThetaConflictSharp.edge_only_edges_le_rpow_two_branches
+#check @E571ThetaConflictSharp.edge_only_edges_power_le
+#check @E571ThetaConflictSharp.edge_only_edges_le_rpow
+#check @E571ThetaConflictSharp.edge_theta_of_edges_gt_two_branches
+#check @E571ThetaConflictSharp.edge_thetaFin_of_edges_gt_two_branches
+#check @E571ThetaConflictSharp.edge_theta_of_edges_gt
+#check @E571ThetaConflictSharp.edge_theta_of_edges_power_gt
+#check @E571ThetaConflictSharp.edge_thetaFin_of_edges_gt
+#check @E571ThetaConflictSharp.joint_thetaFin_of_edges_gt
+#check @E571ThetaConflictSharp.jointExtremal_power_le
+#check @E571ThetaConflictSharp.jointExtremal_le_rpow
+#check @E571ThetaConflictSharp.edgeExtremal_power_le
+#check @E571ThetaConflictSharp.edgeExtremal_le_rpow
+#check @E571ThetaConflictSharp.jointExtremal_isBigO
+#check @E571ThetaConflictSharp.edgeExtremal_isBigO
+
+#print axioms E571ConflictRegularization.exists_high_degree_core
+#print axioms E571ConflictRegularization.exists_bounded_block_cover
+#print axioms E571ConflictRegularization.edges_le_complement_add_patches
+#print axioms E571ConflictRegularization.exists_dense_patch
+#print axioms E571ConflictRegularization.highVertices_card_mul_le
+#print axioms E571ConflictRegularization.exists_max_normalized_density
+#print axioms E571ConflictRegularization.no_small_dense_patch
+#print axioms E571ConflictRegularization.half_edges_after_high_deletion
+#print axioms E571ConflictRegularization.exists_almost_regular_subgraph
+#print axioms E571ThetaConflictSharp.edgePowerConstant_eq_pow
+#print axioms E571ThetaConflictSharp.le_rpow_of_perfect_power_bound
+#print axioms E571ThetaConflictSharp.edges_power_le
+#print axioms E571ThetaConflictSharp.edges_power_le_all_p
+#print axioms E571ThetaConflictSharp.edges_le_rpow_two_branches
+#print axioms E571ThetaConflictSharp.edges_le_rpow
+#print axioms E571ThetaConflictSharp.joint_theta_of_edges_gt
+#print axioms E571ThetaConflictSharp.edge_only_edges_power_le_two_branches
+#print axioms E571ThetaConflictSharp.edge_only_edges_le_rpow_two_branches
+#print axioms E571ThetaConflictSharp.edge_only_edges_power_le
+#print axioms E571ThetaConflictSharp.edge_only_edges_le_rpow
+#print axioms E571ThetaConflictSharp.edge_theta_of_edges_gt_two_branches
+#print axioms E571ThetaConflictSharp.edge_thetaFin_of_edges_gt_two_branches
+#print axioms E571ThetaConflictSharp.edge_theta_of_edges_gt
+#print axioms E571ThetaConflictSharp.edge_theta_of_edges_power_gt
+#print axioms E571ThetaConflictSharp.edge_thetaFin_of_edges_gt
+#print axioms E571ThetaConflictSharp.joint_thetaFin_of_edges_gt
+#print axioms E571ThetaConflictSharp.jointExtremal_power_le
+#print axioms E571ThetaConflictSharp.jointExtremal_le_rpow
+#print axioms E571ThetaConflictSharp.edgeExtremal_power_le
+#print axioms E571ThetaConflictSharp.edgeExtremal_le_rpow
+#print axioms E571ThetaConflictSharp.jointExtremal_isBigO
+#print axioms E571ThetaConflictSharp.edgeExtremal_isBigO

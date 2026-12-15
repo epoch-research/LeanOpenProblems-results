@@ -1,0 +1,31 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (4.3s)
+  warning: run/Challenge.lean:24:8: declaration uses `sorry`
+  warning: run/Challenge.lean:30:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8921] Built Submission.Basic (3.2s)
+  ✔ [8909/8921] Built Submission.Anchors (5.5s)
+  ✔ [8910/8921] Built Submission.Asymptotic (5.4s)
+  ✔ [8911/8921] Built Submission.ProductSingle (5.9s)
+  ✔ [8912/8921] Built Submission.ProductGrid (5.0s)
+  ✔ [8913/8921] Built Submission.DescentAnalysis (6.0s)
+  ✔ [8914/8921] Built Submission.BoundedHeight (8.1s)
+  ✔ [8915/8921] Built Submission.Trim (8.2s)
+  ✔ [8916/8921] Built Submission.CliqueBridge (3.8s)
+  ✔ [8917/8921] Built Submission.VandermondeFinish (11s)
+  ✔ [8918/8921] Built Submission.DescentIteration (4.3s)
+  ✔ [8919/8921] Built Submission.PositiveBound (3.4s)
+  ✔ [8920/8921] Built Submission.Main (3.4s)
+  ⚠ [8921/8921] Built Submission.Spec (3.5s)
+  warning: Submission/Spec.lean:31:8: declaration uses `sorry`
+  Build completed successfully (8921 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos126.erdos_126, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

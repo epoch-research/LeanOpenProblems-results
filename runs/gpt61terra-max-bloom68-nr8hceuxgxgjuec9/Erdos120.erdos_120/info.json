@@ -1,0 +1,24 @@
+{
+  "id": "Erdos120.erdos_120",
+  "epoch": 1,
+  "uuid": "oAWpnUHvjDi7zVF8BnU6HY",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "working",
+    "limit": 259200.0,
+    "reason": "Working time limit exceeded. limit: 259200 seconds"
+  },
+  "model_usage": {
+    "epoch/gpt-6.1-terra": {
+      "input_tokens": 705288,
+      "output_tokens": 14050755,
+      "total_tokens": 792090995,
+      "input_tokens_cache_write": 42550795,
+      "input_tokens_cache_read": 734784157,
+      "reasoning_tokens": 10377715,
+      "total_cost": 160.8867645999995
+    }
+  },
+  "oeis_id": null
+}

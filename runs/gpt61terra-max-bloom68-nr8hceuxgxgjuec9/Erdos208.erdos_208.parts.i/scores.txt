@@ -1,0 +1,90 @@
+=== SCORES ===
+proof_scorer: I
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (5.0s)
+  warning: run/Challenge.lean:21:8: declaration uses `sorry`
+  warning: run/Challenge.lean:26:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos208.erdos_208.parts.i, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8926] Built Submission.Partial.DivisorBound (1.7s)
+  ✔ [8909/8926] Built Submission.Partial.Determinant (6.8s)
+  ⚠ [8910/8926] Built Submission.Partial.FivePoint (7.8s)
+  warning: Submission/Partial/FivePoint.lean:44:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+  
+  Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+  warning: Submission/Partial/FivePoint.lean:127:18: Variable name `hL` is not explicitly referenced.
+  
+  Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+    [apply] _hL
+  
+  Note: This linter can be disabled with `set_option linter.unusedVariables false`
+  warning: Submission/Partial/FivePoint.lean:177:5: Variable name `hD` is not explicitly referenced.
+  
+  Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+    [apply] _hD
+  
+  Note: This linter can be disabled with `set_option linter.unusedVariables false`
+  info: Submission/Partial/FivePoint.lean:278:27: Try this:
+    [apply] ring_nf
+    
+    The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+      
+    Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+  warning: Submission/Partial/FivePoint.lean:297:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+  
+  Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+  warning: Submission/Partial/FivePoint.lean:363:10: this tactic is never executed
+  
+  Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+  warning: Submission/Partial/FivePoint.lean:363:10: Unused tactic linter: `ring` does nothing
+  
+  Note: This linter can be disabled with `set_option linter.unusedTactic false`
+  ✔ [8911/8926] Built Submission.Partial.Cubic (10s)
+  ⚠ [8912/8926] Built Submission.Partial.FivePointGeometry (4.4s)
+  warning: Submission/Partial/FivePointGeometry.lean:107:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+  If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+  ```
+  open Lean.Parser.Tactic in
+  macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+    `(tactic| push $cfg:optConfig Not $[$loc]?)
+  ```
+  ✔ [8913/8926] Built Submission.Partial.FivePointScaling (4.5s)
+  ✔ [8914/8926] Built Submission.Partial.FivePointCells (3.8s)
+  ✔ [8915/8926] Built Submission.Partial.ResultantCount (4.3s)
+  ✔ [8916/8926] Built Submission.Partial.Quartic (6.8s)
+  ⚠ [8917/8926] Built Submission.Partial.FivePointHeight (5.9s)
+  warning: Submission/Partial/FivePointHeight.lean:121:36: try 'simp' instead of 'simpa'
+  
+  Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+  warning: Submission/Partial/FivePointHeight.lean:55:14: This simp argument is unused:
+    Pi.single_apply
+  
+  Hint: Omit it from the simp argument list.
+    [apply] simp [hji, Ne.symm hji]
+  
+  Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+  warning: Submission/Partial/FivePointHeight.lean:55:36: This simp argument is unused:
+    Ne.symm hji
+  
+  Hint: Omit it from the simp argument list.
+    [apply] simp [Pi.single_apply, hji]
+  
+  Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+  ✔ [8918/8926] Built Submission.Partial.FivePointHeightAuto (3.7s)
+  ✔ [8919/8926] Built Submission.Partial.FivePointCurveBound (3.5s)
+  ✔ [8920/8926] Built Submission.Partial.QuadraticSpacing (23s)
+  ✔ [8921/8926] Built Submission.Partial.FivePointGraphCount (38s)
+  ✔ [8922/8926] Built Submission.Partial.FivePointGraphPacking (4.8s)
+  ✔ [8923/8926] Built Submission.Partial.FivePointCluster (4.7s)
+  ✔ [8924/8926] Built Submission.Partial.FivePointDegenerateLinear (4.3s)
+  ✔ [8925/8926] Built Submission.Partial.FivePointDegenerate (4.4s)
+  ⚠ [8926/8926] Built Submission.Spec (3.6s)
+  warning: Submission/Spec.lean:31:8: declaration uses `sorry`
+  warning: Submission/Spec.lean:49:8: declaration uses `sorry`
+  Build completed successfully (8926 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos208.erdos_208.parts.i, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  
+  uncaught exception: Illegal axiom detected: 'sorryAx'
+

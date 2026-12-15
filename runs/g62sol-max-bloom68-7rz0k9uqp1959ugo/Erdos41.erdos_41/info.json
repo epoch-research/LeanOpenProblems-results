@@ -1,0 +1,24 @@
+{
+  "id": "Erdos41.erdos_41",
+  "epoch": 1,
+  "uuid": "3hLFS9NBLszWSxabhmSWHc",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "working",
+    "limit": 259200.0,
+    "reason": "Working time limit exceeded. limit: 259200 seconds"
+  },
+  "model_usage": {
+    "epoch/gpt-6.2-sol": {
+      "input_tokens": 616102,
+      "output_tokens": 12962588,
+      "total_tokens": 435858684,
+      "input_tokens_cache_write": 29949584,
+      "input_tokens_cache_read": 392330410,
+      "reasoning_tokens": 8888428,
+      "total_cost": 244.96508499999928
+    }
+  },
+  "oeis_id": null
+}

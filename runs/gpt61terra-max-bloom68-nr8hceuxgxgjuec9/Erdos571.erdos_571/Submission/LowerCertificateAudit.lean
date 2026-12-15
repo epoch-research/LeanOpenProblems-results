@@ -1,0 +1,22 @@
+import Submission.LowerCertificateExamples
+
+/-!
+# Axiom audit for the integral rooted-family certificate
+
+Building this module checks the complete chain, including the two directions
+of the witness/copy correspondence, the common-color certificate, the exact
+canonical bound, characteristic specialization, and the concrete example.
+-/
+
+#print axioms E571LowerCertificate.no_solution_span_eq_top
+#print axioms E571LowerCertificate.generic_no_solution_certificate
+#print axioms E571LowerCertificate.generic_no_solution_flat_certificate
+#print axioms E571LowerCertificate.witness_solution_gives_family
+#print axioms E571LowerCertificate.rooted_family_has_witness
+#print axioms E571LowerCertificate.common_witness_certificate_of_generic
+#print axioms E571LowerCertificate.integer_polynomial_good_outside_finite_set
+#print axioms E571LowerCertificate.canonical_bound_integral_obstruction
+#print axioms E571LowerCertificate.canonical_fixed_degree_integral_obstruction
+#print axioms E571LowerCertificate.canonical_good_coefficients_in_large_finite_fields
+#print axioms E571LowerCertificate.canonical_finite_field_fraction_and_obstruction
+#print axioms E571LowerCertificateExamples.oneEdge_generic_certificate

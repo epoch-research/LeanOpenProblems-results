@@ -1,0 +1,20 @@
+{
+  "id": "Erdos571.erdos_571",
+  "epoch": 1,
+  "uuid": "JXrrRrfh72dZGVqjpZonGr",
+  "target": "",
+  "error": null,
+  "limit": null,
+  "model_usage": {
+    "epoch/gemini-4-neon": {
+      "input_tokens": 10765112,
+      "output_tokens": 2608155,
+      "total_tokens": 96484521,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 83111254,
+      "reasoning_tokens": 1266784,
+      "total_cost": 83.88434910000002
+    }
+  },
+  "oeis_id": null
+}

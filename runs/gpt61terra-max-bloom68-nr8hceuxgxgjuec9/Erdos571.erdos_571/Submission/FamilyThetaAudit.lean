@@ -1,0 +1,63 @@
+import Submission.FamilyThetaExamples
+
+/-!
+# Statement and kernel-axiom audit
+
+This audit concerns finite families, not the original single-graph target.
+The full graph-distinct family, the separately constructed bipartite
+subfamily, the singleton endpoint, and the concrete non-bipartite overlap
+example are checked independently of `Submission.Spec`.
+-/
+
+#check @E571TreeCount.graphDistinctFamily_finite
+#check @E571FamilyTheta.canonical_family_member_exact
+#check @E571FamilyTheta.canonical_family_integral_lower
+#check @E571FamilyTheta.canonical_family_theta
+#check @E571FamilyTheta.rational_family_theta
+#check @E571FamilyTheta.familyExtremalNumber_graphDistinct
+#check @E571FamilyTheta.linear_singleton_exact
+#check @E571FamilyTheta.linear_singleton_theta
+#check @E571FamilyTheta.rational_finite_family_theta_closed
+#check @E571FamilyTheta.familyExtremalNumber_bipartitePart_theta
+#check @E571FamilyTheta.rational_bipartite_part_theta
+#check @E571FamilyTheta.rational_full_and_bipartite_family_theta
+#check @E571FamilyTheta.rational_bipartite_finite_family_theta_closed
+#check @E571FamilyThetaExamples.canonical_overlap_can_destroy_bipartiteness
+
+#print axioms E571TreeCount.graphDistinctFamily_finite
+#print axioms E571FamilyTheta.canonical_nonroots_compl
+#print axioms E571FamilyTheta.canonical_exponent
+#print axioms E571FamilyTheta.canonical_family_member_exact
+#print axioms E571FamilyTheta.canonical_family_integral_lower
+#print axioms E571FamilyTheta.canonical_family_theta
+#print axioms E571FamilyTheta.rational_family_theta
+#print axioms E571FamilyTheta.familyExtremalNumber
+#print axioms E571FamilyTheta.familyExtremalNumber_graphDistinct
+#print axioms E571FamilyTheta.familyExtremalNumber_singleton
+#print axioms E571FamilyTheta.familyExtremalNumber_antitone
+#print axioms E571FamilyTheta.linearMember
+#print axioms E571FamilyTheta.linear_singleton_exact
+#print axioms E571FamilyTheta.linear_singleton_theta
+#print axioms E571FamilyTheta.rational_finite_family_theta_closed
+#print axioms E571FamilyTheta.cutGraph
+#print axioms E571FamilyTheta.cutGraph_le
+#print axioms E571FamilyTheta.cutGraph_bipartite
+#print axioms E571FamilyTheta.flipColour
+#print axioms E571FamilyTheta.flipColour_involutive
+#print axioms E571FamilyTheta.twice_card_colourings_separating
+#print axioms E571FamilyTheta.exists_cutGraph_half
+#print axioms E571FamilyTheta.bipartitePart
+#print axioms E571FamilyTheta.bipartitePart_finite
+#print axioms E571FamilyTheta.familyExtremalNumber_le_bipartitePart
+#print axioms E571FamilyTheta.familyExtremalNumber_bipartitePart_le_twice
+#print axioms E571FamilyTheta.familyExtremalNumber_bipartitePart_theta
+#print axioms E571FamilyTheta.canonical_bipartite_part_theta
+#print axioms E571FamilyTheta.rational_bipartite_part_theta
+#print axioms E571FamilyTheta.rational_full_and_bipartite_family_theta
+#print axioms E571FamilyTheta.rational_bipartite_finite_family_theta_closed
+#print axioms E571FamilyThetaExamples.copyMap_injective
+#print axioms E571FamilyThetaExamples.copies_vertexImages_injective
+#print axioms E571FamilyThetaExamples.triangleUnion_mem
+#print axioms E571FamilyThetaExamples.triangleUnion_not_bipartite
+#print axioms E571FamilyThetaExamples.canonical_overlap_can_destroy_bipartiteness
+#print axioms E571FamilyThetaExamples.four_thirds_family_theta

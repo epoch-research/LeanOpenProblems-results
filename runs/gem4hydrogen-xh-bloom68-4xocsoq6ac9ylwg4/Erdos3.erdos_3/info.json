@@ -1,0 +1,24 @@
+{
+  "id": "Erdos3.erdos_3",
+  "epoch": 1,
+  "uuid": "C8jze6qGeGP2M3vWhxUTPT",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "custom",
+    "limit": 30.0,
+    "reason": "Repeated text limit reached: 30 consecutive turns with no tool call and identical text; limit: 30"
+  },
+  "model_usage": {
+    "epoch/gemini-4-hydrogen": {
+      "input_tokens": 19719573,
+      "output_tokens": 3621639,
+      "total_tokens": 394017990,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 370676778,
+      "reasoning_tokens": 2963491,
+      "total_cost": 84.54241034999994
+    }
+  },
+  "oeis_id": null
+}

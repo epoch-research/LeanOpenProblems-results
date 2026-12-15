@@ -1,0 +1,24 @@
+{
+  "id": "Erdos508.HadwigerNelsonProblem.eq5",
+  "epoch": 1,
+  "uuid": "2ho5vrmPjSuhLN58WUE9dQ",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "working",
+    "limit": 259200.0,
+    "reason": "Working time limit exceeded. limit: 259200 seconds"
+  },
+  "model_usage": {
+    "epoch/gpt-6.1-terra": {
+      "input_tokens": 239208,
+      "output_tokens": 15775968,
+      "total_tokens": 1889376003,
+      "input_tokens_cache_write": 61684053,
+      "input_tokens_cache_read": 1811676774,
+      "reasoning_tokens": 6720755,
+      "total_cost": 246.8079529499993
+    }
+  },
+  "oeis_id": null
+}

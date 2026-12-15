@@ -1,0 +1,24 @@
+{
+  "id": "Erdos508.HadwigerNelsonProblem.eq6",
+  "epoch": 1,
+  "uuid": "8D8qKeQCBzT7UZvVktS4sS",
+  "target": "",
+  "error": null,
+  "limit": {
+    "type": "cost",
+    "limit": 300.0,
+    "reason": "Cost limit exceeded. value: $300.0013; limit: $300.0000"
+  },
+  "model_usage": {
+    "epoch/gemini-4-neon": {
+      "input_tokens": 54022075,
+      "output_tokens": 7139947,
+      "total_tokens": 266734322,
+      "input_tokens_cache_write": null,
+      "input_tokens_cache_read": 205572300,
+      "reasoning_tokens": 4045129,
+      "total_cost": 300.001275
+    }
+  },
+  "oeis_id": null
+}

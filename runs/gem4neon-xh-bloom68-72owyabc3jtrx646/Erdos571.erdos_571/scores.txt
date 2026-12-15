@@ -1,0 +1,27 @@
+=== SCORES ===
+proof_scorer: C
+  stage: comparator
+  Building Challenge
+  ⚠ [8908/8909] Built Challenge (4.4s)
+  warning: run/Challenge.lean:36:8: declaration uses `sorry`
+  warning: run/Challenge.lean:46:8: declaration uses `sorry`
+  Build completed successfully (8909 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Challenge
+  Building Submission.Spec
+  ✔ [8908/8917] Built Submission.Regularization (13s)
+  ✔ [8909/8917] Built Submission.RootedGraph (19s)
+  ✔ [8910/8917] Built Submission.Bertini (23s)
+  ✔ [8911/8917] Built Submission.GoodPaths (23s)
+  ✔ [8912/8917] Built Submission.PsiOneUpper (5.2s)
+  ✔ [8913/8917] Built Submission.CurveBound (34s)
+  ✔ [8914/8917] Built Submission.PsiKUpper (11s)
+  ✔ [8915/8917] Built Submission.Dichotomy (28s)
+  ✔ [8916/8917] Built Submission.BukhConlon (9.2s)
+  ⚠ [8917/8917] Built Submission.Spec (3.0s)
+  warning: Submission/Spec.lean:144:8: declaration uses `sorry`
+  Build completed successfully (8917 jobs).
+  Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, Erdos571.erdos_571, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from Submission.Spec
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+

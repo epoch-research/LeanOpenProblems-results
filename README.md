@@ -44,7 +44,8 @@ settings on the full 492-conjecture set with the $50 cap.
 ### FrontierMath Erdős
 
 Runs for the evaluations reported in *FrontierMath Erdős* (Adamczewski and
-Bloom, 2026): 68 open Erdős conjectures selected by Thomas Bloom (the
+Bloom, 2026) and later runs on the same benchmark: 68 open Erdős conjectures
+selected by Thomas Bloom (the
 `bloom_selection` subsets of the `erdos` and `erdos_autoformalized` datasets),
 attempted in the default configuration of one attempt per conjecture by the
 `deepagent`-based agent with the offline literature snapshot, under $300 and 72
@@ -60,6 +61,11 @@ hours of working time per attempt. GPT-6 Astra is a pre-release model, named
 | `bloom68-0ov6a268920re3sz` | `claude-sonnet-5-5` | default | 2: Erdos74 (disproof), Erdos126 (proof) |
 | `bloom68-gpt6sol-jw3kuj7ihascfke9` | `gpt-6-sol` | default | 1: Erdos1 (disproof) |
 | `bloom68-alv3junt54xqrybd` | `gpt-6.1-sol` | default (incomplete log: 46 of 50 samples recorded) | 3: Erdos1 (disproof), Erdos74 (disproof), Erdos126 (proof) |
+| `bloom68-nhb6jkzaqrdr7pf8` | `gemini-4-argon` | default | 1: Erdos74 (disproof) |
+| `gem4hydrogen-xh-bloom68-4xocsoq6ac9ylwg4` | `gemini-4-hydrogen` | default | 2: Erdos74 (disproof), Erdos126 (proof) |
+| `gem4neon-xh-bloom68-72owyabc3jtrx646` | `gemini-4-neon` | default | 5: Erdos74 (disproof), Erdos126 (proof), Erdos184 (proof), Erdos548 (proof), Erdos571 (proof) |
+| `gpt61terra-max-bloom68-nr8hceuxgxgjuec9` | `gpt-6.1-terra` | default | 1: Erdos126 (proof) |
+| `g62sol-max-bloom68-7rz0k9uqp1959ugo` | `gpt-6.2-sol` | default | 8: Erdos1 (disproof), Erdos74 (disproof), Erdos126 (proof), Erdos138 (proof), Erdos184 (proof), Erdos508 (eq5, disproof), Erdos548 (proof), Erdos571 (proof) |
 | `erdos-gpt-6-astra-1000usd-t4aijzkukl7718bm` | `gpt-6-astra` | non-systematic: ReAct agent, no literature snapshot, $1,000 and 96 hours per attempt, an earlier 67-statement version of the problem set, SafeVerify checker | 3: Erdos74 (disproof), Erdos126 (proof), Erdos548 (proof) |
 | `erdos-gpt-6-astra-1000usd-t4aijzkukl7718bm-reruns` | `gpt-6-astra` | second attempts of the above | 3: Erdos1 (disproof), Erdos74 (disproof), Erdos571 (proof) |
 
@@ -73,6 +79,10 @@ Notes specific to these runs:
   2.0 times higher, and counts a benchmark resolution only if it cost at most
   $300 at actual prices, which excludes the Erdos1 disproof in
   `bloom68-gpt6astra-e1dhs43ykrmakree` ($405).
+- **Submissions.** 3 submissions of unaccepted samples in
+  `gpt61terra-max-bloom68-nr8hceuxgxgjuec9` (Erdos107, Erdos376 and Erdos952),
+  each over 16 MB of mostly Lean files, are omitted, as in the inference-scaling
+  experiments below. Their `info.json` and scores are kept.
 
 
 #### Inference-scaling experiments

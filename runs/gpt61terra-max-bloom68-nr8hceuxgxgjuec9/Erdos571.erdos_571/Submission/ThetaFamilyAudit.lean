@@ -1,0 +1,154 @@
+import Submission.ThetaFamily
+
+/-!
+# Kernel and interface audit for the theta-family development
+
+All results below are unconditional unless their printed types explicitly
+contain hypotheses (for example the prefix/suffix multiplicity bounds, or
+the sharp upper proposition in `all_large_p_exact_iff_upper`).
+-/
+
+#check @E571ThetaFamily.pathIso
+#check @E571ThetaFamily.path_balanced
+#check @E571ThetaFamily.theta_adj_iff
+#check @E571ThetaFamily.thread_eq_iff
+#check @E571ThetaFamily.theta_contained_iff_disjointPaths
+#check @E571ThetaFamily.theta_edge_card
+#check @E571ThetaFamily.cycleIsoThetaTwo
+#check @E571ThetaFamily.dense_theta_free_all_large_p
+#check @E571ThetaFamily.rpow_lower_all_large_p
+#check @E571ThetaFamily.theta_two_exact_all_p
+#check @E571ThetaFamilyThreeUpper.theta_three_upper
+#check @E571ThetaFamily.theta_three_exact_all_p
+#check @E571ThetaFamily.theta_five_lower_all_p
+#check @E571ThetaFamily.theta_free_rooted_paths_le_of_subpath_bounds
+#check @E571ThetaFamily.theta_coarse_upper
+#check @E571ThetaFamilyApex.contained_of_heavy_branches
+#check @E571ThetaFamilyApex.four_edges_sq_le_of_free
+#check @E571ThetaFamilyApex.theta_four_edges_sq_le
+#check @E571ThetaFamilyApex.theta_upper_three_halves
+#check @E571ThetaFamilyTreeEmbed.exists_rooted_tree_copy
+#check @E571ThetaFamily.spiderThread_eq_iff
+#check @E571ThetaFamily.spider_isTree
+#check @E571ThetaFamily.rooted_spider_copy
+#check @E571ThetaFamily.exists_rooted_disjoint_branches
+#check @E571ThetaFamily.theta_contained_of_joined_branches
+#check @E571ThetaFamily.theta_contained_of_dispersed_tips
+#check @E571ThetaFamily.star_interedges_le
+#check @E571ThetaFamily.dispersed_interedges_le
+#check @E571ThetaFamily.rooted_layer_interedges_le
+#check @E571ThetaFamilyBFS.min_degree_power_le
+#check @E571ThetaFamilySharpUpper.edges_power_le
+#check @E571ThetaFamilySharpUpper.theta_upper_all_p
+#check @E571ThetaFamily.theta_exact_all_large_p
+#check @E571ThetaFamily.exists_graph_exponent_one_add_inv
+#check @E571ThetaFamily.exists_graph_for_reciprocal_exponent
+#check @E571ThetaFamily.theta_five_exact_all_p
+#check @E571ThetaFamily.exists_graph_exponent_two_or_three
+#check @E571ThetaFamily.all_large_p_two_sided_bounds
+#check @E571ThetaFamily.all_large_p_exact_iff_upper
+
+#print axioms E571ThetaFamily.pathIso
+#print axioms E571ThetaFamily.path_edge_count
+#print axioms E571ThetaFamily.path_isTree
+#print axioms E571ThetaFamily.path_balanced
+#print axioms E571ThetaFamily.theta_adj_iff
+#print axioms E571ThetaFamily.thread_eq_iff
+#print axioms E571ThetaFamily.thetaFin_bipartite
+#print axioms E571ThetaFamily.theta_contained_iff_disjointPaths
+#print axioms E571RootedPower.power_contained
+#print axioms E571RootedPower.edge_card_le_copy_count
+#print axioms E571RootedPower.edge_card_eq_copy_count
+#print axioms E571ThetaFamily.theta_edge_card
+#print axioms E571ThetaFamily.cycleIsoThetaTwo
+#print axioms E571ThetaFamily.cycle_contained_thetaFin
+#print axioms E571ThetaFamily.theta_lower_from_cycle
+#print axioms E571ThetaFamily.dense_theta_free_all_large_p
+#print axioms E571ThetaFamily.integral_lower_all_large_p
+#print axioms E571ThetaFamily.rpow_lower_all_large_p
+#print axioms E571ThetaFamily.thetaTwoIso
+#print axioms E571ThetaFamily.theta_two_upper
+#print axioms E571ThetaFamily.theta_two_exact_all_p
+#print axioms E571ThetaFamilyThreeUpper.distinct_representatives_of_large_fibers
+#print axioms E571ThetaFamilyThreeUpper.card_heavyPartners_lt
+#print axioms E571ThetaFamilyThreeUpper.card_paths_le
+#print axioms E571ThetaFamilyThreeUpper.min_degree_path_count
+#print axioms E571ThetaFamilyThreeUpper.edges_cube_le
+#print axioms E571ThetaFamilyThreeUpper.theta_three_upper
+#print axioms E571ThetaFamily.theta_three_exact_all_p
+#print axioms E571ThetaFamily.theta_five_lower_all_p
+#print axioms E571ThetaFamily.dense_theta_three_all_p
+#print axioms E571ThetaFamily.dense_theta_five_all_p
+#print axioms E571ThetaFamilyPacking.exists_small_transversal
+#print axioms E571ThetaFamilyPacking.card_le_of_no_large_packing
+#print axioms E571ThetaFamily.theta_contained_of_path_packing
+#print axioms E571ThetaFamily.theta_free_rooted_paths_le_of_fiber_bound
+#print axioms E571ThetaFamily.theta_free_rooted_paths_le_of_position_bound
+#print axioms E571ThetaFamily.pathPrefixSuffix_injective
+#print axioms E571ThetaFamily.card_paths_at_position_le_prefix_mul_suffix
+#print axioms E571ThetaFamily.theta_free_rooted_paths_le_of_subpath_bounds
+#print axioms E571ThetaFamily.bipartite_contained_balanced_K
+#print axioms E571ThetaFamily.theta_coarse_upper
+#print axioms E571ThetaFamily.thread_mem_evenVertices
+#print axioms E571ThetaFamily.evenVertices_cross
+#print axioms E571ThetaFamily.internal_degree
+#print axioms E571ThetaFamily.firstTerminal_degree
+#print axioms E571ThetaFamily.lastTerminal_degree
+#print axioms E571ThetaFamily.degree_eq_two_of_not_terminal
+#print axioms E571ThetaFamilyApex.contained_of_heavy_branches
+#print axioms E571ThetaFamilyApex.theta_contained_of_heavy_branches
+#print axioms E571ThetaFamilyApex.cliqueFree_mul_edges_le
+#print axioms E571ThetaFamilyApex.degree_sq_le_lightPairs
+#print axioms E571ThetaFamilyApex.sum_lightPairs_le
+#print axioms E571ThetaFamilyApex.four_edges_sq_le_of_heavy_cliqueFree
+#print axioms E571ThetaFamilyApex.heavy_cliqueFree_of_free
+#print axioms E571ThetaFamilyApex.four_edges_sq_le_of_free
+#print axioms E571ThetaFamilyApex.extremalNumber_isBigO_three_halves
+#print axioms E571ThetaFamilyApex.theta_four_edges_sq_le
+#print axioms E571ThetaFamilyApex.theta_upper_three_halves
+#print axioms E571ThetaFamilyTreeEmbed.exists_leaf_ne_root
+#print axioms E571ThetaFamilyTreeEmbed.exists_rooted_tree_copy
+#print axioms E571ThetaFamily.spiderThread_eq_iff
+#print axioms E571ThetaFamily.spiderThread_adj
+#print axioms E571ThetaFamily.spider_connected
+#print axioms E571ThetaFamily.spider_vertex_count
+#print axioms E571ThetaFamily.spider_edge_count
+#print axioms E571ThetaFamily.spider_isTree
+#print axioms E571ThetaFamily.rooted_spider_copy
+#print axioms E571ThetaFamily.exists_rooted_disjoint_branches
+#print axioms E571ThetaFamily.disjointPaths_of_joined_branches
+#print axioms E571ThetaFamily.theta_contained_of_joined_branches
+#print axioms E571ThetaFamily.exists_rooted_branchData
+#print axioms E571ThetaFamilySelection.select_of_group_avoidance
+#print axioms E571ThetaFamilySelection.card_outside_groups_of_balanced_fibers
+#print axioms E571ThetaFamily.theta_contained_of_dispersed_tips
+#print axioms E571ThetaFamily.path_cut_parity
+#print axioms E571ThetaFamily.exists_bipartite_spider_tips_right
+#print axioms E571ThetaFamilyPeeling.edges_le_support_of_hereditary_low_degree
+#print axioms E571ThetaFamilyStarLayer.theta_of_star_layer_min_degree
+#print axioms E571ThetaFamilyStarLayer.star_layer_edges_le
+#print axioms E571ThetaFamily.theta_of_dispersed_layer_min_degree
+#print axioms E571ThetaFamily.dispersed_layer_edges_le
+#print axioms E571ThetaFamily.interedges_le_betweenGraph_edges
+#print axioms E571ThetaFamily.star_interedges_le
+#print axioms E571ThetaFamily.dispersed_interedges_le
+#print axioms E571ThetaFamily.interedges_le_mul_sum_chosen_classes
+#print axioms E571ThetaFamily.LayerPaths.tail
+#print axioms E571ThetaFamily.rooted_layer_interedges_le
+#print axioms E571ThetaFamilyBFS.exists_predecessor
+#print axioms E571ThetaFamilyBFS.layerPaths
+#print axioms E571ThetaFamilyBFS.min_degree_power_le
+#print axioms E571ThetaFamilySharpUpper.exists_low_degree_in_support
+#print axioms E571ThetaFamilySharpUpper.edges_le_threshold
+#print axioms E571ThetaFamilySharpUpper.edges_power_le
+#print axioms E571ThetaFamilySharpUpper.theta_upper
+#print axioms E571ThetaFamilySharpUpper.theta_upper_all_p
+#print axioms E571ThetaFamily.theta_exact_all_large_p
+#print axioms E571ThetaFamily.exists_graph_exponent_one_add_inv
+#print axioms E571ThetaFamily.exists_graph_for_reciprocal_exponent
+#print axioms E571ThetaFamily.theta_five_exact_all_p
+#print axioms E571ThetaFamily.all_large_p_two_sided_bounds
+#print axioms E571ThetaFamily.exists_graph_exponent_two
+#print axioms E571ThetaFamily.exists_graph_exponent_three
+#print axioms E571ThetaFamily.exists_graph_exponent_two_or_three
+#print axioms E571ThetaFamily.all_large_p_exact_iff_upper
